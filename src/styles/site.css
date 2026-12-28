@@ -2155,3 +2155,69 @@ html.motion-ok .chat-bubble:not(.is-typing) blockquote {
     gap: 20px;
   }
 }
+
+/* ===== 회사 설명 툴팁 ===== */
+.other-company {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.tip {
+  position: relative;
+  display: inline-flex;
+}
+
+.tip-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.tip-btn:hover,
+.tip-btn:focus-visible,
+.tip.is-open .tip-btn {
+  color: var(--brand);
+  background: var(--brand-soft);
+}
+
+.tip-box {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 20;
+  width: max-content;
+  max-width: min(320px, 80vw);
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--text);
+  color: var(--page);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+@media (hover: hover) {
+  .tip:hover .tip-box {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.tip-btn:focus-visible + .tip-box,
+.tip.is-open .tip-box {
+  opacity: 1;
+  transform: none;
+}

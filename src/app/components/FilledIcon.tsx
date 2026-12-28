@@ -9,6 +9,7 @@ import ArrowOutward from "@mui/icons-material/ArrowOutward";
 import ArrowUpward from "@mui/icons-material/ArrowUpward";
 import CalendarMonth from "@mui/icons-material/CalendarMonth";
 import Close from "@mui/icons-material/Close";
+import Info from "@mui/icons-material/Info";
 import Layers from "@mui/icons-material/Layers";
 import PlayCircle from "@mui/icons-material/PlayCircle";
 import Public from "@mui/icons-material/Public";
@@ -33,6 +34,7 @@ const SET = {
   ruler: Straighten,
   languages: Translate,
   badge: Verified,
+  info: Info,
 } as const;
 
 export type FilledIconName = keyof typeof SET;

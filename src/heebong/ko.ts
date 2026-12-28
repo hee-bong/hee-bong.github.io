@@ -195,6 +195,12 @@ export const ko = {
   },
   otherProjects: {
     title: "그 밖의 프로젝트",
+    // 회사 이름 옆 툴팁에 뜨는 한 줄 설명 (각 회사 공식 소개를 바탕으로 정리)
+    companyAbout: {
+      마이다스아이티: "건물, 교량, 지반 같은 구조물을 해석하고 설계하는 엔지니어링 소프트웨어를 만드는 회사",
+      엘라고코리아: "애플과 삼성 기기용 케이스와 액세서리를 만드는 브랜드 엘라고의 한국 회사",
+    } as Record<string, string>,
+    aboutLabel: "회사 소개",
     items: [
       {
         company: "마이다스아이티",

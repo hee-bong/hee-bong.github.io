@@ -190,6 +190,31 @@ export function Projects({
 }
 
 /* ===== 4. 그 밖의 프로젝트 ===== */
+/** 회사 이름 옆 정보 아이콘: 마우스를 올리거나, 누르거나, Tab으로 오면 한 줄 설명이 뜹니다. */
+function CompanyTip({ label, text }: { label: string; text: string }) {
+  const [open, setOpen] = useState(false);
+  const id = `tip-${label.replace(/\s+/g, "-")}`;
+  return (
+    <span className={`tip${open ? " is-open" : ""}`} onMouseLeave={() => setOpen(false)}>
+      <button
+        type="button"
+        className="tip-btn"
+        aria-label={label}
+        aria-describedby={id}
+        aria-expanded={open}
+        onClick={() => setOpen((v) => !v)}
+        onBlur={() => setOpen(false)}
+        onKeyDown={(e) => e.key === "Escape" && setOpen(false)}
+      >
+        <FilledIcon name="info" size={16} />
+      </button>
+      <span role="tooltip" id={id} className="tip-box">
+        {text}
+      </span>
+    </span>
+  );
+}
+
 export function OtherProjects() {
   const { t } = useLanguage();
   return (
@@ -203,7 +228,12 @@ export function OtherProjects() {
         {/* 회사별로 묶어 보여 줍니다. 순서는 문구 파일에 적힌 순서를 따릅니다. */}
         {Array.from(new Set(t.otherProjects.items.map((o) => o.company))).map((company) => (
           <Reveal key={company} className="other-group">
-            <h3 className="other-company">{company}</h3>
+            <h3 className="other-company">
+              {company}
+              {t.otherProjects.companyAbout[company] && (
+                <CompanyTip label={`${company} ${t.otherProjects.aboutLabel}`} text={t.otherProjects.companyAbout[company]} />
+              )}
+            </h3>
             <ul className="other-list">
               {t.otherProjects.items
                 .filter((o) => o.company === company)
