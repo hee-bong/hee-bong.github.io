@@ -1,50 +1,30 @@
 import { useMemo, useState } from "react";
 import { useLanguage } from "../../contexts/LanguageContext";
 
-/** 흩어진 점들이 하나의 구조로 모이는 도식 */
+/** 하나의 사이트를 네 가지 언어로: 언어 탭을 누르면 선택이 바뀌는 예시 화면 */
 export function MergeFigure() {
   const { t } = useLanguage();
   const f = t.figures.merge;
-  // 왼쪽에 흩어진 점 (나라와 제품마다 따로 있던 사이트)
-  const dots = [
-    [36, 28], [78, 52], [30, 86], [92, 104], [54, 134], [20, 150], [104, 18], [70, 168], [118, 146],
-  ];
-  const cx = 300;
-  const cy = 96;
+  const [lang, setLang] = useState(0);
   return (
-    <figure>
-      <svg
-        className="fig-merge"
-        viewBox="0 0 480 192"
-        role="img"
-        aria-label={f.caption}
-      >
-        {dots.map(([x, y], i) => (
-          <line
-            key={`l${i}`}
-            x1={x}
-            y1={y}
-            x2={cx - 56}
-            y2={cy}
-            stroke="var(--hairline)"
-            strokeWidth="1.5"
-          />
+    <figure className="fig-panel">
+      <span className="example-tag">{t.figures.example}</span>
+      <div className="seg" role="group" aria-label={f.caption} style={{ marginTop: 14 }}>
+        {f.languages.map((l, i) => (
+          <button type="button" key={l} className="chip" aria-pressed={lang === i} onClick={() => setLang(i)}>
+            {l}
+          </button>
         ))}
-        {dots.map(([x, y], i) => (
-          <circle key={`d${i}`} cx={x} cy={y} r="9" fill="var(--text-secondary)" opacity="0.55" />
-        ))}
-        <rect x={cx - 56} y={cy - 40} width="168" height="80" rx="22" fill="var(--brand)" />
-        <text
-          x={cx + 28}
-          y={cy + 6}
-          textAnchor="middle"
-          fill="var(--on-brand)"
-          fontSize="17"
-          fontWeight="700"
-        >
-          {f.center}
-        </text>
-      </svg>
+      </div>
+      <div className="mock" aria-hidden="true">
+        <span className="mock-line" style={{ width: "46%" }} />
+        <span className="mock-line soft" style={{ width: "30%" }} />
+        <div className="mock-tiles">
+          <span />
+          <span />
+          <span />
+        </div>
+      </div>
       <figcaption className="figure-caption">{f.caption}</figcaption>
     </figure>
   );
@@ -55,12 +35,18 @@ export function FlowFigure() {
   const { t } = useLanguage();
   const f = t.figures.flow;
   return (
-    <figure>
+    <figure className="fig-panel">
       <ol className="fig-flow" aria-label={f.caption}>
         {f.steps.map((s, i) => (
           <li key={s} className={i === f.steps.length - 1 ? "is-key" : ""}>
             <span className="step-dot" aria-hidden="true">
-              {i + 1}
+              {i === f.steps.length - 1 ? (
+                <svg width="20" height="20" viewBox="0 0 24 24">
+                  <path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              ) : (
+                i + 1
+              )}
             </span>
             <span>{s}</span>
           </li>
@@ -89,9 +75,9 @@ export function FilterFigure() {
   );
 
   return (
-    <figure>
+    <figure className="fig-panel">
       <div className="fig-filter">
-        <span className="example-tag" style={{ background: "var(--surface)" }}>
+        <span className="example-tag">
           {t.figures.example}
         </span>
         <div className="filter-groups" style={{ marginTop: 14 }}>
@@ -137,9 +123,16 @@ export function FilterFigure() {
           ) : (
             items.map((it) => (
               <li key={it.title}>
-                <span>{it.title}</span>
-                <span>
-                  {it.field}, {it.product}, {it.region}, {it.level}
+                <span className="thumb" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 24 24">
+                    <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />
+                  </svg>
+                </span>
+                <span className="filter-text">
+                  <span>{it.title}</span>
+                  <span className="muted">
+                    {it.field}, {it.product}, {it.region}, {it.level}
+                  </span>
                 </span>
               </li>
             ))
@@ -167,10 +160,10 @@ export function CalendarFigure() {
   ];
 
   return (
-    <figure>
+    <figure className="fig-panel">
       <div className="fig-cal">
         <div>
-          <span className="example-tag" style={{ background: "var(--surface)" }}>
+          <span className="example-tag">
             {t.figures.example}
           </span>
           <div className="cal-grid" style={{ marginTop: 14 }} role="group" aria-label={f.caption}>

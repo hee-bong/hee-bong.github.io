@@ -117,7 +117,7 @@ export const ko = {
     example: "예시 화면",
     merge: {
       caption: "나라와 제품마다 따로 있던 사이트가 하나의 구조로 모입니다.",
-      center: "하나의 사이트",
+      languages: ["한국어", "영어", "일본어", "스페인어"],
     },
     flow: {
       caption: "탐색에서 인증까지 네 단계로 이어지는 흐름",

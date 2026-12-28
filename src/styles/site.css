@@ -633,10 +633,83 @@ main {
   padding: 72px 32px 32px;
   background: linear-gradient(
     140deg,
-    color-mix(in srgb, var(--brand) 26%, var(--surface)) 0%,
-    color-mix(in srgb, var(--brand) 8%, var(--surface)) 60%,
-    var(--surface) 100%
+    color-mix(in srgb, var(--brand) 88%, #000000) 0%,
+    var(--brand) 50%,
+    color-mix(in srgb, var(--brand) 62%, #ffffff) 100%
   );
+}
+
+/* 상세 화면 그림: 카드 그림과 같은 흰 창 */
+.fig-panel {
+  background: var(--page);
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.fig-panel .fig-filter,
+.fig-panel .fig-cal {
+  padding: 0;
+  border-radius: 0;
+}
+
+.seg {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.mock {
+  margin-top: 18px;
+  display: grid;
+  gap: 10px;
+}
+
+.mock-line {
+  display: block;
+  height: 12px;
+  border-radius: 6px;
+  background: var(--hairline);
+}
+
+.mock-line.soft {
+  height: 10px;
+  background: var(--surface);
+}
+
+.mock-tiles {
+  margin-top: 6px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.mock-tiles span {
+  aspect-ratio: 4 / 3;
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.thumb {
+  flex: none;
+  width: 48px;
+  height: 36px;
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.filter-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.filter-text .muted {
+  font-size: 13px;
 }
 
 @media (max-width: 599px) {
@@ -698,7 +771,7 @@ main {
   display: inline-block;
   padding: 2px 10px;
   border-radius: 999px;
-  background: var(--page);
+  background: var(--surface);
   color: var(--text-secondary);
   font-size: 13px;
   font-weight: 600;
@@ -737,7 +810,7 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--page);
+  background: var(--surface);
   color: var(--text-secondary);
   font-size: 15px;
   font-weight: 700;
@@ -813,16 +886,10 @@ main {
 
 .filter-results li {
   display: flex;
-  justify-content: space-between;
+  align-items: center;
   gap: 12px;
   padding: 8px 0;
   font-size: 15px;
-}
-
-.filter-results li span:last-child {
-  color: var(--text-secondary);
-  font-size: 13px;
-  text-align: right;
 }
 
 /* 그림: 캘린더 */
