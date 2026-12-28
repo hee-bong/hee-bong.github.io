@@ -369,6 +369,10 @@ main {
   max-width: 820px;
 }
 
+.br-mobile {
+  display: none;
+}
+
 .hero-word {
   display: inline-block;
   white-space: nowrap;
@@ -2018,10 +2022,13 @@ html.motion-ok .chat-bubble:not(.is-typing) blockquote {
  * 예시 화면(mockups) 안의 글자는 따로 정해져 있어 여기서 바꾸지 않습니다.
  */
 @media (max-width: 599px) {
-  /* 첫 화면 제목은 모바일에서도 한 줄: 화면 폭에 맞춰 최대 28px까지 */
+  /* 첫 화면 제목: 모바일은 28px, "서비스를" 다음에서 두 줄 */
   .site .hero-title {
-    font-size: min(28px, calc((100vw - 40px) / 14));
-    white-space: nowrap;
+    font-size: 28px;
+  }
+
+  .site .br-mobile {
+    display: inline;
   }
 
   .site .section-title,

@@ -48,6 +48,7 @@ export function Hero() {
                 ) : wi < words.length - 1 ? (
                   " "
                 ) : null}
+                {wi === (h.headlineMobileBreakAfter ?? 0) - 1 && <br className="br-mobile" />}
               </span>
             ))}
           </span>
