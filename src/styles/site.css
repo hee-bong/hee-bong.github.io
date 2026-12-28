@@ -461,12 +461,17 @@ main {
 .project-grid {
   display: grid;
   gap: 16px;
-  grid-template-columns: 1fr;
+  /* minmax(0, 1fr): 안의 예시 화면(480px) 때문에 카드가 화면보다 넓어지지 않게 */
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.project-grid > li {
+  min-width: 0;
 }
 
 @media (min-width: 720px) {
   .project-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px;
   }
 }
@@ -496,6 +501,12 @@ main {
 /* 카드 위쪽: 480x320 예시 화면을 카드 너비에 맞춰 보여 줍니다. */
 .project-visual {
   position: relative;
+  overflow: hidden;
+}
+
+.mk-scaled {
+  width: 100%;
+  max-width: 100%;
   overflow: hidden;
 }
 
@@ -1884,17 +1895,15 @@ html.motion-ok .hero-char {
 /* ===== 말풍선 입력 중 표시 ===== */
 .chat-bubble {
   position: relative;
+  overflow: hidden;
 }
 
+/* 입력 중: 점 세 개만 든 작은 말풍선. 글이 들어오면 말풍선이 커집니다(크기 변화는 코드에서 움직임). */
 .chat-dots {
-  position: absolute;
-  left: 18px;
-  top: 50%;
-  display: flex;
+  display: none;
+  align-items: center;
   gap: 6px;
-  transform: translateY(-50%);
-  opacity: 0;
-  transition: opacity 0.2s ease;
+  height: 1.55em;
   pointer-events: none;
 }
 
@@ -1924,16 +1933,26 @@ html.motion-ok .hero-char {
   }
 }
 
-.chat-bubble blockquote {
-  transition: opacity 0.3s ease;
+@keyframes chat-text-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .chat-bubble.is-typing .chat-dots {
-  opacity: 1;
+  display: flex;
+  font-size: 17px;
 }
 
 .chat-bubble.is-typing blockquote {
-  opacity: 0;
+  display: none;
+}
+
+html.motion-ok .chat-bubble:not(.is-typing) blockquote {
+  animation: chat-text-in 0.35s ease 0.12s both;
 }
 
 /* ===== 대표 프로젝트 카드 호버 2안: 예시 화면 창이 다가오고 화살표가 밀립니다 ===== */
@@ -2044,5 +2063,37 @@ html.motion-ok .hero-char {
   .site .footer {
     margin-top: 48px;
     padding: 24px 0 32px;
+  }
+}
+
+/* ===== 모바일 카드 여백: 카드 안팎 여백을 줄여 화면을 덜 차지하게 ===== */
+@media (max-width: 599px) {
+  .site .project-body {
+    padding: 16px 20px 20px;
+    gap: 6px;
+  }
+
+  .site .work-card {
+    padding: 20px;
+  }
+
+  .site .work-card svg {
+    width: 28px !important;
+    height: 28px !important;
+    font-size: 28px !important;
+    margin-bottom: 12px;
+  }
+
+  .site .work-example {
+    margin-top: 8px !important;
+  }
+
+  .site .dialog-block {
+    padding: 16px 18px 18px;
+    border-radius: 16px;
+  }
+
+  .site .chat-dots {
+    font-size: 16px;
   }
 }

@@ -1,4 +1,4 @@
-import { MouseEvent, type ReactElement, useEffect, useState } from "react";
+import { MouseEvent, type ReactElement, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FilledIcon } from "./FilledIcon";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { motionEnabled, prefersReducedMotion, Reveal, useCountUp, useInView } from "../lib/motion";
@@ -166,7 +166,7 @@ export function Projects({
                 }}
               >
                 <div className="project-visual" aria-hidden="true">
-                  <Scaled width={480} height={320} minScale={0.85}>
+                  <Scaled width={480} height={320}>
                     {THUMBS[p.slug]?.()}
                   </Scaled>
                 </div>
@@ -267,14 +267,39 @@ function Marked({ text, mark }: { text: string; mark?: string }) {
  * 말풍선: 화면에 들어오면 점 세 개가 잠깐 보였다가 메시지로 바뀝니다. 한 번만.
  * 말풍선 크기는 처음부터 메시지 크기라 화면이 밀리지 않고, 글은 화면 읽기 도구에 늘 읽힙니다.
  */
+/**
+ * 말풍선: 처음에는 점 세 개만 든 작은 말풍선으로 나오고,
+ * 0.7초 뒤 글이 들어오면서 말풍선이 글 크기만큼 부드럽게 커집니다.
+ */
 function ChatBubble({ text, mark }: { text: string; mark?: string }) {
   const [ref, inView] = useInView<HTMLLIElement>();
   const [typing, setTyping] = useState(() => motionEnabled() && !prefersReducedMotion());
+  const from = useRef<DOMRect | null>(null);
+
   useEffect(() => {
     if (!inView || !typing) return;
-    const id = window.setTimeout(() => setTyping(false), 700);
+    const id = window.setTimeout(() => {
+      from.current = ref.current?.getBoundingClientRect() ?? null;
+      setTyping(false);
+    }, 700);
     return () => window.clearTimeout(id);
-  }, [inView, typing]);
+  }, [inView, typing, ref]);
+
+  useLayoutEffect(() => {
+    const el = ref.current;
+    const first = from.current;
+    if (typing || !el || !first || typeof el.animate !== "function") return;
+    from.current = null;
+    const last = el.getBoundingClientRect();
+    el.animate(
+      [
+        { width: `${first.width}px`, height: `${first.height}px` },
+        { width: `${last.width}px`, height: `${last.height}px` },
+      ],
+      { duration: 420, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+    );
+  }, [typing, ref]);
+
   return (
     <li ref={ref} className={`chat-bubble reveal${inView ? " is-in" : ""}${typing ? " is-typing" : ""}`}>
       <span className="chat-dots" aria-hidden="true">
