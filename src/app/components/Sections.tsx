@@ -57,9 +57,6 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container">
-        <p className="hero-meta">
-          <span className="hero-role font-en">{h.role}</span>
-        </p>
         <h1 id="hero-title" className="hero-title">
           <span className="sr-only">{h.headline}</span>
           <span aria-hidden="true">

@@ -15,6 +15,7 @@ export function Navbar({ showBrand = true }: { showBrand?: boolean }) {
           tabIndex={showBrand ? 0 : -1}
         >
           <span>{t.hero.name}</span>
+          <span className="nav-role font-en">{t.hero.role}</span>
         </a>
         <div className="nav-right">
           <nav aria-label={t.nav.menuLabel}>
