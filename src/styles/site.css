@@ -1248,3 +1248,59 @@ html.motion-ok .hero-char {
     animation-duration: 0.01ms !important;
   }
 }
+
+/* ===== 모바일 글씨 크기 (390px 기준, 첫 화면 이름 줄 15px에 맞춤) ===== */
+@media (max-width: 599px) {
+  body {
+    font-size: 16px;
+  }
+
+  .site .nav-brand {
+    font-size: 16px;
+  }
+
+  .site .hero-sub {
+    font-size: 17px;
+  }
+
+  .site .section-title {
+    font-size: 24px;
+  }
+
+  .site .section-lead,
+  .site .dialog-summary {
+    font-size: 17px;
+  }
+
+  .site .glance-num {
+    font-size: 40px;
+  }
+
+  .site .glance-label {
+    font-size: 15px;
+  }
+
+  .site .project-title {
+    font-size: 19px;
+  }
+
+  .site .project-period,
+  .site .other-period,
+  .site .timeline-label .muted,
+  .site .career-cell h3,
+  .site .footer {
+    font-size: 14px;
+  }
+
+  .site .dialog-title {
+    font-size: 24px;
+  }
+
+  .site .work-lead {
+    font-size: 18px;
+  }
+
+  .site .chat-bubble blockquote {
+    font-size: 16px;
+  }
+}
