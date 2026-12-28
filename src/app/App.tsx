@@ -9,7 +9,6 @@ import {
   Hero,
   HowIWork,
   OtherProjects,
-  Personal,
   Projects,
 } from "./components/Sections";
 import { ProjectDialog } from "./components/ProjectDialog";
@@ -140,7 +139,6 @@ export default function App() {
           <Projects onOpen={openProject} />
           <OtherProjects />
           <HowIWork />
-          <Personal />
           <Feedback />
           <Career />
         </main>

@@ -184,6 +184,11 @@ export const ko = {
         period: "2020.05-2021.05, 엘라고코리아",
         text: "광고와 프로모션, 상품 정보를 관리하고 현지 인플루언서와 영어, 프랑스어로 협업했습니다.",
       },
+      {
+        name: "AI로 만든 생활 도구 네 개",
+        period: "개인 프로젝트",
+        text: "내 집 마련의 꿈, remind tokyo, This Much, 내가해냄. 기획과 판단 기준은 제가 정하고, 화면 구현과 데이터 정리는 AI와 함께했습니다.",
+      },
     ],
   },
   howIWork: {
@@ -207,16 +212,6 @@ export const ko = {
       },
     ],
   },
-  personal: {
-    title: "개인 프로젝트",
-    description: "기획과 판단 기준은 제가 정하고, 화면 구현과 데이터 정리는 AI와 함께했습니다.",
-    items: [
-      { name: "내 집 마련의 꿈", text: "청약 공고를 비교하고 결정하는 보드", preview: "board" },
-      { name: "remind tokyo", text: "여행 지출을 기록하는 장부", preview: "ledger" },
-      { name: "This Much", text: "먹은 것을 기록하는 식단 앱", preview: "meals" },
-      { name: "내가해냄", text: "해낸 일을 모아 보는 기록 대시보드", preview: "dashboard" },
-    ],
-  },
   feedback: {
     title: "동료의 이야기",
     subtitle: "여러 팀과 협업하며 받은 소중한 피드백들입니다",
@@ -237,9 +232,13 @@ export const ko = {
       { company: "마이다스아이티", role: "Product Manager", start: "2021.08", end: null as string | null },
       { company: "엘라고코리아", role: "Europe Marketing Manager", start: "2020.05", end: "2021.05" as string | null },
     ],
-    education: "한국외국어대학교 프랑스어통번역, 경영학 이중전공. 프랑스 리옹 2대학교 교환학생",
+    education: [
+      { school: "한국외국어대학교", detail: "프랑스어통번역, 경영학 이중전공" },
+      { school: "프랑스 리옹 2대학교", detail: "교환학생" },
+    ],
     languages: ["영어 OPIc IH", "프랑스어 DELF B2"],
     contact: "LinkedIn",
+    email: "dubudubum@gmail.com",
   },
   footer: {
     backToTop: "맨 위로",

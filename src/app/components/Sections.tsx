@@ -327,117 +327,6 @@ export function HowIWork() {
   );
 }
 
-/* ===== 6. 개인 프로젝트 ===== */
-function PersonalPreview({ kind }: { kind: string }) {
-  // 점과 막대로 만든 예시 화면. 실제 데이터가 아닙니다.
-  if (kind === "board") {
-    return (
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 10, marginTop: 28 }}>
-        {[0, 1].map((c) => (
-          <div key={c} style={{ display: "grid", gap: 8 }}>
-            <div className={`pv-bar${c === 0 ? " pv-key" : ""}`} style={{ width: "70%", height: 10 }} />
-            <div className="pv-bar" style={{ width: "100%" }} />
-            <div className="pv-bar" style={{ width: c ? "60%" : "85%" }} />
-            <div className="pv-bar" style={{ width: c ? "80%" : "50%" }} />
-          </div>
-        ))}
-      </div>
-    );
-  }
-  if (kind === "ledger") {
-    return (
-      <div style={{ display: "grid", gap: 12, marginTop: 28 }}>
-        {[64, 40, 82].map((w, i) => (
-          <div key={i} style={{ display: "flex", alignItems: "center", gap: 10 }}>
-            <span className="pv-dot" style={i === 1 ? { background: "var(--brand)" } : undefined} />
-            <div className="pv-bar" style={{ width: `${w}%` }} />
-            <div className="pv-bar" style={{ width: 36, marginLeft: "auto" }} />
-          </div>
-        ))}
-      </div>
-    );
-  }
-  if (kind === "meals") {
-    return (
-      <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 20 }}>
-        <svg width="76" height="76" viewBox="0 0 76 76" aria-hidden="true" style={{ flex: "none" }}>
-          <circle cx="38" cy="38" r="30" fill="none" stroke="var(--hairline)" strokeWidth="8" />
-          <circle
-            cx="38"
-            cy="38"
-            r="30"
-            fill="none"
-            stroke="var(--brand)"
-            strokeWidth="8"
-            strokeLinecap="round"
-            strokeDasharray="120 189"
-            transform="rotate(-90 38 38)"
-          />
-        </svg>
-        <div style={{ display: "grid", gap: 10, flex: 1 }}>
-          <div className="pv-bar" style={{ width: "90%" }} />
-          <div className="pv-bar" style={{ width: "65%" }} />
-          <div className="pv-bar" style={{ width: "78%" }} />
-        </div>
-      </div>
-    );
-  }
-  // dashboard
-  const cells = Array.from({ length: 28 }, (_, i) => i);
-  return (
-    <div
-      style={{
-        display: "grid",
-        gridTemplateColumns: "repeat(14, 1fr)",
-        gap: 5,
-        marginTop: 34,
-      }}
-    >
-      {cells.map((i) => (
-        <span
-          key={i}
-          style={{
-            aspectRatio: "1 / 1",
-            borderRadius: 3,
-            background: i === 19 ? "var(--brand)" : "var(--hairline)",
-            opacity: i === 19 ? 1 : [0.35, 0.7, 1, 0.5][i % 4],
-          }}
-        />
-      ))}
-    </div>
-  );
-}
-
-export function Personal() {
-  const { t } = useLanguage();
-  return (
-    <section className="section" id="personal" aria-labelledby="personal-title">
-      <div className="container">
-        <Reveal className="section-head">
-          <h2 id="personal-title" className="section-title">
-            {t.personal.title}
-          </h2>
-          <p className="section-lead">{t.personal.description}</p>
-        </Reveal>
-        <ul className="personal-grid">
-          {t.personal.items.map((p, i) => (
-            <Reveal as="li" key={p.name} index={i} className="card personal-card">
-              <div className="personal-preview">
-                <span className="example-tag">{t.figures.example}</span>
-                <div aria-hidden="true">
-                  <PersonalPreview kind={p.preview} />
-                </div>
-              </div>
-              <h3 className="personal-name font-en-auto">{p.name}</h3>
-              <p className="personal-text">{p.text}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
 /* ===== 7. 동료의 이야기 ===== */
 // 메시지 앱처럼 연도별로 묶은 말풍선. 스크롤하면 하나씩 나타납니다.
 export function Feedback() {
@@ -547,7 +436,14 @@ export function Career() {
         <div className="career-grid">
           <Reveal className="card career-cell" index={0}>
             <h3>{c.educationTitle}</h3>
-            <p>{c.education}</p>
+            <ul className="edu-list">
+              {c.education.map((e) => (
+                <li key={e.school}>
+                  <strong>{e.school}</strong>
+                  <span className="muted">{e.detail}</span>
+                </li>
+              ))}
+            </ul>
           </Reveal>
           <Reveal className="card career-cell" index={1}>
             <h3>{c.languagesTitle}</h3>
@@ -569,6 +465,11 @@ export function Career() {
               {c.contact}
               <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
             </a>
+            <p className="contact-email">
+              <a className="link" href={`mailto:${c.email}`}>
+                {c.email}
+              </a>
+            </p>
           </Reveal>
         </div>
       </div>

@@ -958,68 +958,6 @@ main {
   color: var(--text-secondary);
 }
 
-/* ===== 개인 프로젝트 ===== */
-.personal-grid {
-  display: grid;
-  gap: 12px;
-}
-
-@media (min-width: 600px) {
-  .personal-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-  }
-}
-
-.personal-card {
-  padding: 20px;
-}
-
-.personal-preview {
-  position: relative;
-  height: 140px;
-  border-radius: 16px;
-  background: var(--page);
-  padding: 16px;
-  box-sizing: border-box;
-  overflow: hidden;
-}
-
-.personal-preview .example-tag {
-  position: absolute;
-  right: 12px;
-  top: 12px;
-  background: var(--surface);
-}
-
-.personal-name {
-  margin-top: 16px !important;
-  font-size: 19px;
-  font-weight: 700;
-}
-
-.personal-text {
-  color: var(--text-secondary);
-}
-
-.pv-bar {
-  height: 8px;
-  border-radius: 4px;
-  background: var(--hairline);
-}
-
-.pv-key {
-  background: var(--brand);
-}
-
-.pv-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--hairline);
-  flex: none;
-}
-
 /* ===== 동료의 이야기: 말풍선 ===== */
 .chat {
   display: grid;
@@ -1156,6 +1094,25 @@ main {
 
 .career-cell li + li {
   margin-top: 4px;
+}
+
+.edu-list li {
+  display: flex;
+  flex-direction: column;
+}
+
+.edu-list li + li {
+  margin-top: 12px;
+}
+
+.edu-list strong {
+  font-weight: 600;
+}
+
+.contact-email {
+  margin-top: 14px !important;
+  font-size: 15px;
+  overflow-wrap: anywhere;
 }
 
 /* ===== 푸터 ===== */
