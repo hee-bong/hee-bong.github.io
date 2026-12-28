@@ -147,85 +147,89 @@ export function Glance() {
 }
 
 /* ===== 3. 대표 프로젝트 ===== */
-const S = {
+const C = {
+  win: { fill: "var(--page)", stroke: "var(--hairline)", strokeWidth: 1 },
+  gray: { fill: "var(--surface)" },
+  line: { fill: "var(--hairline)" },
   brand: { fill: "var(--brand)" },
-  page: { fill: "var(--page)" },
-  line: { stroke: "var(--brand)", strokeOpacity: 0.35, strokeWidth: 2, fill: "none" },
 };
 
-/** 카드 그라데이션 안의 작은 그림. 상세 화면의 그림을 줄인 모양입니다. */
+/**
+ * 카드 그라데이션 안의 작은 화면 그림. 같은 크기의 흰 창 안에
+ * 회색 도형과 초록 강조 한 곳만 씁니다. 실제 데이터가 아닌 모양입니다.
+ */
 function CardArt({ kind }: { kind: string }) {
+  // 창: x 40, y 14, 240 x 124
   let body = null;
   if (kind === "merge") {
-    const dots = [
-      [34, 30], [70, 52], [28, 82], [84, 96], [46, 118], [104, 24], [110, 128],
-    ];
+    // 하나의 사이트, 네 가지 언어: 언어 탭 하나가 선택된 창
     body = (
       <>
-        {dots.map(([x, y], i) => (
-          <line key={`l${i}`} x1={x} y1={y} x2={190} y2={76} style={S.line} />
+        {[0, 1, 2, 3].map((i) => (
+          <rect key={i} x={58 + i * 36} y={30} width={30} height={14} rx={7} style={i === 0 ? C.brand : C.gray} />
         ))}
-        {dots.map(([x, y], i) => (
-          <circle key={`d${i}`} cx={x} cy={y} r={8} style={S.page} />
+        <rect x={58} y={58} width={120} height={10} rx={5} style={C.line} />
+        <rect x={58} y={76} width={84} height={8} rx={4} style={C.gray} />
+        {[0, 1, 2].map((i) => (
+          <rect key={`c${i}`} x={58 + i * 70} y={96} width={62} height={28} rx={8} style={C.gray} />
         ))}
-        <rect x={190} y={46} width={100} height={60} rx={18} style={S.brand} />
-        <rect x={210} y={66} width={44} height={6} rx={3} style={S.page} />
-        <rect x={210} y={80} width={60} height={6} rx={3} style={S.page} opacity={0.6} />
       </>
     );
   } else if (kind === "flow") {
-    const xs = [40, 120, 200, 280];
+    // 탐색, 제출, 검토, 인증: 마지막 단계가 끝난 흐름
+    const xs = [82, 134, 186, 238];
     body = (
       <>
-        <line x1={40} y1={76} x2={280} y2={76} style={S.line} />
-        {xs.map((x, i) =>
-          i === xs.length - 1 ? (
-            <circle key={x} cx={x} cy={76} r={20} style={S.brand} />
-          ) : (
-            <circle key={x} cx={x} cy={76} r={16} style={S.page} />
-          ),
-        )}
-        <path d="M271 76 l6 6 l12 -12" fill="none" stroke="var(--on-brand)" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+        <rect x={82} y={53} width={156} height={2} rx={1} style={C.line} />
+        {xs.map((x, i) => (
+          <circle key={x} cx={x} cy={54} r={i === 3 ? 13 : 9} style={i === 3 ? C.brand : C.gray} />
+        ))}
+        <path d="M232.5 54 l4 4 l7.5 -8" fill="none" stroke="var(--on-brand)" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" />
+        <rect x={58} y={88} width={150} height={10} rx={5} style={C.line} />
+        <rect x={58} y={106} width={104} height={8} rx={4} style={C.gray} />
       </>
     );
   } else if (kind === "filter") {
-    const chips = [
-      [20, 56],
-      [84, 48],
-      [140, 64],
-      [212, 52],
-    ];
+    // 필터 칩과 영상 목록
+    const chips = [[58, 40], [104, 52], [162, 36], [204, 44]];
     body = (
       <>
         {chips.map(([x, w], i) => (
-          <rect key={x} x={x} y={26} width={w} height={22} rx={11} style={i === 1 ? S.brand : S.page} />
+          <rect key={x} x={x} y={28} width={w} height={14} rx={7} style={i === 1 ? C.brand : C.gray} />
         ))}
-        {[64, 90, 116].map((y, i) => (
-          <rect key={y} x={20} y={y} width={[244, 200, 160][i]} height={16} rx={8} style={S.page} opacity={1 - i * 0.25} />
+        {[0, 1, 2].map((i) => (
+          <g key={i}>
+            <rect x={58 + i * 70} y={54} width={62} height={44} rx={8} style={C.gray} />
+            <path d={`M${85 + i * 70} 69 l10 7 l-10 7 z`} style={C.line} />
+            <rect x={58 + i * 70} y={106} width={44} height={7} rx={3.5} style={C.line} />
+          </g>
         ))}
       </>
     );
   } else {
+    // 날짜를 고르는 작은 달력과 행사 목록
     const cells = [];
     for (let r = 0; r < 4; r++) {
       for (let c = 0; c < 7; c++) {
         const k = r * 7 + c;
         cells.push(
-          <circle
-            key={k}
-            cx={70 + c * 30}
-            cy={28 + r * 30}
-            r={k === 16 ? 11 : 6}
-            style={k === 16 ? S.brand : S.page}
-            opacity={k === 16 ? 1 : [4, 9, 23].includes(k) ? 1 : 0.6}
-          />,
+          <rect key={k} x={58 + c * 18} y={30 + r * 24} width={14} height={14} rx={4} style={k === 17 ? C.brand : C.gray} />,
         );
       }
     }
-    body = <>{cells}</>;
+    body = (
+      <>
+        {cells}
+        <rect x={194} y={30} width={2} height={86} rx={1} style={C.line} />
+        <rect x={206} y={32} width={56} height={10} rx={5} style={C.line} />
+        <rect x={206} y={52} width={44} height={8} rx={4} style={C.gray} />
+        <rect x={206} y={68} width={50} height={8} rx={4} style={C.gray} />
+      </>
+    );
   }
   return (
     <svg className="card-art icon-pop" viewBox="0 0 320 152" focusable="false">
+      <rect x={40} y={14} width={240} height={124} rx={16} style={C.win} />
       {body}
     </svg>
   );
