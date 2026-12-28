@@ -324,9 +324,16 @@ main {
 }
 
 /* ===== 첫 화면 ===== */
+/* 물결 원이 첫 화면 아래 섹션까지 이어지도록 첫 화면에서는 자르지 않고,
+   페이지 전체에서 옆으로 넘치는 부분만 자릅니다. 원은 모든 글자와 칸보다 뒤에 깔립니다. */
+.site {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
 .hero {
   position: relative;
-  overflow: clip;
   padding: calc(var(--nav-h) + 96px) 0 0;
 }
 
@@ -348,6 +355,7 @@ main {
   right: 0;
   width: 0;
   height: 0;
+  z-index: -1;
   pointer-events: none;
 }
 

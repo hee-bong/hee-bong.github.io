@@ -9,7 +9,6 @@ import "./mock.css";
 export type MockTheme = "light" | "dark" | "system";
 
 const SAMPLE = "예시 화면";
-export const MOCK_CAPTION = "이해를 돕기 위해 새로 만든 예시 화면입니다.";
 
 /** 채운 아이콘. 크기 16px 또는 20px만 씁니다. */
 export function Icon({ as: As, size = 16, label }: { as: MockIcon; size?: 16 | 20; label?: string }) {
@@ -83,7 +82,6 @@ export function DetailCanvas({
           win
         )}
       </div>
-      <figcaption className="mk-caption">{MOCK_CAPTION}</figcaption>
     </figure>
   );
 }

@@ -4,7 +4,7 @@ import { useLanguage } from "../../contexts/LanguageContext";
 import { prefersReducedMotion } from "../lib/motion";
 import { EventDetail, LearnDetail, Scaled, SiteDetail, WebinarDetail } from "./mockups";
 
-/** 상세 화면의 예시 화면 (960x600, 아래 캡션 포함 624) */
+/** 상세 화면의 예시 화면 (960x600). 예시라는 표시는 창 안의 "예시 화면" 배지가 맡습니다. */
 const DETAILS: Record<string, () => ReactElement> = {
   "global-site": () => <SiteDetail />,
   "learning-platform": () => <LearnDetail />,
@@ -179,7 +179,7 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
             <p className="dialog-summary">{p.summary}</p>
           </header>
           <div className="dialog-visual">
-            <Scaled width={960} height={624} fluidBelow={640}>
+            <Scaled width={960} height={600} fluidBelow={640}>
               {DETAILS[p.slug]?.()}
             </Scaled>
           </div>
