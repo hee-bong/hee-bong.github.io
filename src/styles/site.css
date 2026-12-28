@@ -1489,9 +1489,9 @@ main {
   padding: 16px;
 }
 
-/* 제목은 아래 칸 안의 글자와 같은 선(칸 안쪽 12px)에서 시작합니다. */
+/* 제목은 아래 칸 상자 끝과 그 안 글자 사이(칸 안쪽 6px)에서 시작합니다. */
 .career-cell h3 {
-  padding: 0 12px;
+  padding: 0 6px;
 }
 
 .career-cell h3 {

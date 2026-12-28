@@ -8,7 +8,6 @@ import "./mock.css";
 
 export type MockTheme = "light" | "dark" | "system";
 
-const SAMPLE = "예시 화면";
 
 /** 채운 아이콘. 크기 16px 또는 20px만 씁니다. */
 export function Icon({ as: As, size = 16, label }: { as: MockIcon; size?: 16 | 20; label?: string }) {
@@ -36,7 +35,6 @@ export function BrowserWindow({
     <div className="mk-window" style={style}>
       <div className={`mk-bar mk-bar--badge-${badge}`}>
         <span className="mk-address mk-num">example.com</span>
-        <span className="mk-sample">{SAMPLE}</span>
       </div>
       <div className="mk-page">{children}</div>
     </div>
