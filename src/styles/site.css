@@ -2157,14 +2157,15 @@ html.motion-ok .chat-bubble:not(.is-typing) blockquote {
 }
 
 /* ===== 회사 설명 툴팁 ===== */
+/* 툴팁은 회사 이름 줄 왼쪽 끝에 맞춰 열려서, 좁은 화면에서도 밖으로 나가지 않습니다. */
 .other-company {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
 .tip {
-  position: relative;
   display: inline-flex;
 }
 
@@ -2195,7 +2196,8 @@ html.motion-ok .chat-bubble:not(.is-typing) blockquote {
   top: calc(100% + 6px);
   z-index: 20;
   width: max-content;
-  max-width: min(320px, 80vw);
+  /* 억지 줄바꿈 없이, 들어가는 만큼 한 줄로. 화면보다 길 때만 자연스럽게 넘어갑니다. */
+  max-width: min(640px, calc(100vw - 48px));
   padding: 10px 12px;
   border-radius: 12px;
   background: var(--text);
