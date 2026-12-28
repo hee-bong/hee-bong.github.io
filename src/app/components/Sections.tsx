@@ -1,4 +1,4 @@
-import { MouseEvent } from "react";
+import { MouseEvent, type ReactElement, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -8,14 +8,18 @@ import {
   AtSign,
   Globe,
   GraduationCap,
+  House,
   Languages,
   Layers,
+  Receipt,
   Ruler,
   Search,
+  Trophy,
+  Utensils,
 } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { Reveal, useCountUp, useInView } from "../lib/motion";
-import { CardArt } from "./CardArt";
+import { EventThumb, LearnThumb, Scaled, SiteThumb, WebinarThumb } from "./mockups";
 
 const ICONS = {
   globe: Globe,
@@ -25,7 +29,19 @@ const ICONS = {
   layers: Layers,
   search: Search,
   ruler: Ruler,
+  home: House,
+  receipt: Receipt,
+  utensils: Utensils,
+  trophy: Trophy,
 } as const;
+
+/** 대표 프로젝트 카드의 예시 화면 (480x320) */
+const THUMBS: Record<string, () => ReactElement> = {
+  "global-site": () => <SiteThumb />,
+  "learning-platform": () => <LearnThumb />,
+  "webinar-platform": () => <WebinarThumb />,
+  "event-calendar": () => <EventThumb />,
+};
 
 function Icon({ name, size = 40 }: { name: string; size?: number }) {
   const C = ICONS[name as keyof typeof ICONS] ?? Globe;
@@ -176,7 +192,9 @@ export function Projects({
                 }}
               >
                 <div className="project-visual" aria-hidden="true">
-                  <CardArt kind={p.figure} />
+                  <Scaled width={480} height={320}>
+                    {THUMBS[p.slug]?.()}
+                  </Scaled>
                 </div>
                 <div className="project-body">
                   <span className="project-period">{p.period}</span>
@@ -248,6 +266,33 @@ export function HowIWork() {
   );
 }
 
+/* ===== 6. 개인 프로젝트 ===== */
+export function Personal() {
+  const { t } = useLanguage();
+  const pp = t.personal;
+  return (
+    <section className="section" id="personal" aria-labelledby="personal-title">
+      <div className="container">
+        <Reveal className="section-head">
+          <h2 id="personal-title" className="section-title">
+            {pp.title}
+          </h2>
+          <p className="section-lead">{pp.lead}</p>
+        </Reveal>
+        <ul className="personal-grid">
+          {pp.items.map((x, i) => (
+            <Reveal as="li" key={x.name} index={i} className="card personal-card">
+              <Icon name={x.icon} size={28} />
+              <h3 className="personal-name">{x.name}</h3>
+              <p className="personal-text">{x.text}</p>
+            </Reveal>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* ===== 7. 동료의 이야기 ===== */
 /** 원문은 그대로 두고, 고른 구절에만 형광펜 표시를 합니다. */
 function Marked({ text, mark }: { text: string; mark?: string }) {
@@ -263,11 +308,16 @@ function Marked({ text, mark }: { text: string; mark?: string }) {
 }
 
 // 메시지 앱처럼 연도별로 묶은 말풍선. 스크롤하면 하나씩 나타납니다.
+// 고른 다섯 개를 먼저 보여 주고, 나머지는 "더 보기"로 펼칩니다.
 export function Feedback() {
   const { t } = useLanguage();
-  const groups: { year: string; items: { text: string; mark?: string }[] }[] = [];
+  const [all, setAll] = useState(false);
+  const featured = new Set<number>(t.featuredFeedback);
+  const hidden = t.feedbackData.length - featured.size;
+  const groups: { year: string; items: { idx: number; text: string; mark?: string }[] }[] = [];
   t.feedbackData.forEach((f, idx) => {
-    const item = { text: f.feedback, mark: t.feedbackHighlights[idx] };
+    if (!all && !featured.has(idx)) return;
+    const item = { idx, text: f.feedback, mark: t.feedbackHighlights[idx] };
     const last = groups[groups.length - 1];
     if (last && last.year === f.date) last.items.push(item);
     else groups.push({ year: f.date, items: [item] });
@@ -281,15 +331,15 @@ export function Feedback() {
             {t.feedback.title}
           </h2>
         </Reveal>
-        <div className="chat">
+        <div className="chat" id="feedback-list">
           {groups.map((g) => (
             <div className="chat-group" key={g.year}>
               <Reveal as="p" className="chat-date">
                 {g.year}
               </Reveal>
               <ul className="chat-list">
-                {g.items.map((it, i) => (
-                  <Reveal as="li" key={i} className="chat-bubble">
+                {g.items.map((it) => (
+                  <Reveal as="li" key={it.idx} className="chat-bubble">
                     <blockquote>
                       <p>
                         <Marked text={it.text} mark={it.mark} />
@@ -301,6 +351,19 @@ export function Feedback() {
             </div>
           ))}
         </div>
+        {hidden > 0 && (
+          <div className="chat-more">
+            <button
+              type="button"
+              className="btn btn-secondary"
+              aria-expanded={all}
+              aria-controls="feedback-list"
+              onClick={() => setAll((v) => !v)}
+            >
+              {all ? t.feedback.less : t.feedback.more}
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

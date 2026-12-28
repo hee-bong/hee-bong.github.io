@@ -1,5 +1,6 @@
 import { useLanguage } from "../../contexts/LanguageContext";
 import { LanguageSelector } from "./LanguageSelector";
+import { LANGUAGE_SWITCH_ENABLED } from "../../contexts/LanguageContext";
 
 export function Navbar({ showBrand = true }: { showBrand?: boolean }) {
   const { t } = useLanguage();
@@ -25,7 +26,7 @@ export function Navbar({ showBrand = true }: { showBrand?: boolean }) {
               ))}
             </ul>
           </nav>
-          <LanguageSelector />
+          {LANGUAGE_SWITCH_ENABLED && <LanguageSelector />}
         </div>
       </div>
     </header>

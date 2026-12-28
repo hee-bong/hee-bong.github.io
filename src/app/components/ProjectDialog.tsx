@@ -1,8 +1,16 @@
-import { useEffect, useLayoutEffect, useRef } from "react";
+import { type ReactElement, useEffect, useLayoutEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { prefersReducedMotion } from "../lib/motion";
-import { ProjectFigure } from "./Figures";
+import { EventDetail, LearnDetail, Scaled, SiteDetail, WebinarDetail } from "./mockups";
+
+/** 상세 화면의 예시 화면 (960x600, 아래 캡션 포함 624) */
+const DETAILS: Record<string, () => ReactElement> = {
+  "global-site": () => <SiteDetail />,
+  "learning-platform": () => <LearnDetail />,
+  "webinar-platform": () => <WebinarDetail />,
+  "event-calendar": () => <EventDetail />,
+};
 
 interface Props {
   slug: string;
@@ -153,15 +161,20 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
           <X size={22} strokeWidth={2} aria-hidden="true" />
         </button>
         <div className="dialog-content">
-          <div className="dialog-visual">
-            <ProjectFigure kind={p.figure} />
-          </div>
-          <div className="dialog-body">
+          {/* 열자마자 제목과 한 줄 설명이 보이도록 그림보다 위에 둡니다. */}
+          <header className="dialog-head">
             <span className="project-period">{p.period}</span>
             <h2 id={titleId} className="dialog-title">
               {p.title}
             </h2>
             <p className="dialog-summary">{p.summary}</p>
+          </header>
+          <div className="dialog-visual">
+            <Scaled width={960} height={624} fluidBelow={640}>
+              {DETAILS[p.slug]?.()}
+            </Scaled>
+          </div>
+          <div className="dialog-body">
             <div className="dialog-blocks">
               <section className="dialog-block">
                 <h3>{L.problem}</h3>

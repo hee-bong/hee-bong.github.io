@@ -279,7 +279,7 @@ main {
 
 .btn-primary {
   background: var(--brand-soft);
-  color: var(--brand);
+  color: var(--on-soft);
   font-weight: 600;
 }
 
@@ -483,19 +483,14 @@ main {
   border-radius: var(--radius-card);
 }
 
+/* 카드 위쪽: 480x320 예시 화면을 카드 너비에 맞춰 보여 줍니다. */
 .project-visual {
   position: relative;
-  height: 184px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 28px;
-  /* 파스텔 라벤더 두 톤 */
-  background: linear-gradient(
-    140deg,
-    var(--brand-soft-2) 0%,
-    var(--brand-soft) 100%
-  );
+  overflow: hidden;
+}
+
+.project-visual .mk-canvas--thumb {
+  display: block;
 }
 
 /* 카드 안의 작은 화면 (그림자 없이 1px 선과 바탕색으로 구분) */
@@ -836,7 +831,7 @@ main {
 .dialog-panel {
   position: relative;
   width: 100%;
-  max-width: 760px;
+  max-width: 1040px;
   max-height: calc(100dvh - 64px);
   overflow: auto;
   overscroll-behavior: contain;
@@ -881,13 +876,13 @@ main {
   background: color-mix(in srgb, var(--surface) 80%, var(--text));
 }
 
+/* 제목과 한 줄 설명: 닫기 버튼과 겹치지 않게 오른쪽을 비웁니다. */
+.dialog-head {
+  padding: 40px 80px 24px 40px;
+}
+
 .dialog-visual {
-  padding: 72px 32px 32px;
-  background: linear-gradient(
-    140deg,
-    var(--brand-soft-2) 0%,
-    var(--brand-soft) 100%
-  );
+  padding: 0 40px;
 }
 
 /* 상세 화면 그림: 카드 그림과 같은 흰 창 */
@@ -964,23 +959,27 @@ main {
 }
 
 @media (max-width: 599px) {
+  .dialog-head {
+    padding: 24px 72px 20px 20px;
+  }
+
   .dialog-visual {
-    padding: 72px 20px 24px;
+    padding: 0 16px;
   }
 }
 
 .dialog-body {
-  padding: 32px;
+  padding: 8px 40px 40px;
 }
 
 @media (max-width: 599px) {
   .dialog-body {
-    padding: 24px 20px 40px;
+    padding: 8px 20px 40px;
   }
 }
 
 .dialog-title {
-  margin-top: 6px !important;
+  margin-top: 4px !important;
   font-size: clamp(26px, 1.6vw + 18px, 34px);
   font-weight: 700;
   line-height: 1.25;
@@ -995,7 +994,7 @@ main {
 }
 
 .dialog-blocks {
-  margin-top: 32px;
+  margin-top: 24px;
   display: grid;
   gap: 0;
 }
@@ -1472,7 +1471,7 @@ main {
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--brand-soft);
-  color: var(--brand);
+  color: var(--on-soft);
   font-size: 13px;
   font-weight: 600;
 }
@@ -1518,9 +1517,9 @@ main {
 
 /* 피드백 형광펜: 글자 높이 전체에 파스텔 라벤더 */
 .hl {
-  color: inherit;
+  color: var(--on-soft);
   font-weight: 600;
-  background: var(--brand-soft-2);
+  background: var(--brand-soft);
   padding: 1px 3px;
   border-radius: 4px;
   -webkit-box-decoration-break: clone;
@@ -1739,4 +1738,49 @@ html.motion-ok .hero-char {
     font-size: 15px;
     color: var(--text);
   }
+}
+
+/* ===== 6. 개인 프로젝트 ===== */
+.personal-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .personal-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+  }
+}
+
+.personal-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 28px;
+}
+
+.personal-card svg {
+  color: var(--brand);
+  margin-bottom: 8px;
+}
+
+.personal-name {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.personal-text {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+/* 동료의 이야기 더 보기 */
+.chat-more {
+  margin-top: 32px;
+  display: flex;
+  justify-content: center;
 }

@@ -4,3 +4,4 @@ export { LearnDetail, LearnThumb, LEARN_ALT, LEARN_THUMB_ALT } from "./LearnMock
 export { WebinarDetail, WebinarThumb, WEBINAR_ALT, WEBINAR_THUMB_ALT } from "./WebinarMock";
 export { EventDetail, EventThumb, EVENT_ALT, EVENT_THUMB_ALT } from "./EventMock";
 export type { MockTheme } from "./Mock";
+export { Scaled } from "./Scaled";

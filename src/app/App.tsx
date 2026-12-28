@@ -8,6 +8,7 @@ import {
   Glance,
   Hero,
   HowIWork,
+  Personal,
   OtherProjects,
   Projects,
 } from "./components/Sections";
@@ -141,6 +142,7 @@ export default function App() {
           <Projects onOpen={openProject} />
           <OtherProjects />
           <HowIWork />
+          <Personal />
           <Feedback />
           <Career />
         </main>

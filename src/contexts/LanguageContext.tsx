@@ -9,9 +9,16 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
+/**
+ * 영어와 프랑스어 번역이 끝날 때까지 언어 버튼을 숨기고 한국어로 보여 줍니다.
+ * 저장된 언어 설정(localStorage의 language)은 지우지 않으니, true로 바꾸면 예전처럼 동작합니다.
+ */
+export const LANGUAGE_SWITCH_ENABLED = false;
+
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
     // 로컬 스토리지에서 언어 설정 불러오기
+    if (!LANGUAGE_SWITCH_ENABLED) return 'ko';
     const savedLang = localStorage.getItem('language') as Language;
     return savedLang || 'ko';
   });
