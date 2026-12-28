@@ -1,5 +1,12 @@
+import { ko } from "./ko";
+
+// 새 섹션의 FR 문구는 한국어 시안을 확인한 뒤에 작성합니다.
+// 그 전까지는 한국어 문구를 임시로 쓰고, 피드백 원문 번역만 이 파일의 것을 씁니다.
 export const fr = {
+  ...ko,
+  meta: { title: "Hee Sung Kim | Product Manager" },
   nav: {
+    ...ko.nav,
     home: "Accueil",
     feedback: "Retours",
   },
@@ -8,6 +15,9 @@ export const fr = {
     name: "Hee Sung Kim",
   },
   feedback: {
+    ...ko.feedback,
+    more: "Voir plus de retours",
+    less: "Réduire",
     title: "Témoignages de Mes Collègues",
     subtitle: "Précieux retours reçus lors de collaborations avec diverses équipes",
     total: "Total",

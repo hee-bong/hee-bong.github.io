@@ -1,112 +1,175 @@
-import { useState } from "react";
-import { motion } from "motion/react";
-import { FeedbackCard } from "./components/FeedbackCard";
-import { AsteriskDecoration } from "./components/AsteriskDecoration";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ArrowUp } from "lucide-react";
 import { Navbar } from "./components/Navbar";
-import { HomePage } from "./components/HomePage";
-import { Footer } from "./components/Footer";
+import {
+  Career,
+  Feedback,
+  Footer,
+  Glance,
+  Hero,
+  HowIWork,
+  OtherProjects,
+  Personal,
+  Projects,
+} from "./components/Sections";
+import { ProjectDialog } from "./components/ProjectDialog";
 import { useLanguage } from "../contexts/LanguageContext";
 
-function FeedbackPage() {
-  const { t } = useLanguage();
-  return (
-    <div className="min-h-screen bg-background relative overflow-hidden pt-24 pb-24">
-      {/* Background Asterisk Decorations */}
-      <div className="fixed inset-0 pointer-events-none opacity-20">
-        <AsteriskDecoration
-          variant="simple"
-          size="xl"
-          className="absolute top-20 left-10"
-        />
-        <AsteriskDecoration
-          variant="outlined"
-          size="lg"
-          className="absolute top-40 right-20"
-        />
-        <AsteriskDecoration
-          variant="filled"
-          size="md"
-          className="absolute bottom-40 left-1/4"
-        />
-        <AsteriskDecoration
-          variant="eight"
-          size="xl"
-          className="absolute bottom-20 right-1/3"
-        />
-      </div>
+// 프로젝트 상세 주소: #/projects/<slug>
+// 섹션 주소: #projects, #feedback 처럼 섹션 id
+const PROJECT_PREFIX = "#/projects/";
 
-      {/* Header Section */}
-      <section className="relative px-6 py-12 max-w-4xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <div className="inline-flex items-center gap-3 mb-4">
-            <AsteriskDecoration variant="eight" size="sm" animate={false} />
-            <span className="text-primary font-en">{t.nav.feedback}</span>
-          </div>
-          <h2 style={{ fontSize: "2.5rem", fontWeight: 600 }}>
-            {t.feedback.title}
-          </h2>
-          <p className="text-muted-foreground mt-4">
-            {t.feedback.subtitle}
-          </p>
-          <div className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-secondary rounded-full">
-            <span className="text-primary">{t.feedback.total}</span>
-            <span className="font-semibold text-primary" style={{ fontSize: "1.25rem" }}>
-              {t.feedbackData.length}
-            </span>
-            <span className="text-primary">{t.feedback.count}</span>
-          </div>
-        </motion.div>
-
-        {/* Scrollable Feedback Cards */}
-        <div className="space-y-8">
-          {t.feedbackData.map((feedback, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: -100 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ 
-                duration: 0.5,
-                ease: [0.34, 1.56, 0.64, 1],
-                delay: index * 0.05
-              }}
-            >
-              <FeedbackCard feedback={feedback} index={index} />
-            </motion.div>
-          ))}
-        </div>
-      </section>
-
-      {/* Footer */}
-      <Footer />
-    </div>
-  );
+function projectFromHash(hash: string) {
+  return hash.startsWith(PROJECT_PREFIX)
+    ? decodeURIComponent(hash.slice(PROJECT_PREFIX.length))
+    : null;
 }
 
 export default function App() {
-  const [currentView, setCurrentView] = useState<"home" | "feedback">("home");
   const { t } = useLanguage();
+  const pageRef = useRef<HTMLDivElement>(null);
+  const [openSlug, setOpenSlug] = useState<string | null>(() =>
+    projectFromHash(window.location.hash),
+  );
+  const [closing, setClosing] = useState(false);
+  const originRef = useRef<HTMLElement | null>(null);
+  const pushedRef = useRef(false);
+  const [showTop, setShowTop] = useState(false);
+
+  const validSlug =
+    openSlug && t.projects.items.some((p) => p.slug === openSlug) ? openSlug : null;
+
+  // 주소가 바뀌면 상세 화면을 열거나 닫습니다.
+  useEffect(() => {
+    const onHash = () => {
+      const slug = projectFromHash(window.location.hash);
+      if (slug) {
+        if (!originRef.current) {
+          originRef.current = document.querySelector<HTMLElement>(
+            `[data-project-card="${CSS.escape(slug)}"]`,
+          );
+        }
+        setClosing(false);
+        setOpenSlug(slug);
+      } else {
+        setOpenSlug((cur) => {
+          if (cur) setClosing(true);
+          return cur;
+        });
+      }
+    };
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
+
+  // 처음 열 때 섹션 주소면 그 섹션으로, 프로젝트 주소면 프로젝트 목록 위치로 갑니다.
+  useEffect(() => {
+    const hash = window.location.hash;
+    const slug = projectFromHash(hash);
+    const id = slug ? "projects" : hash.slice(1);
+    if (!id) return;
+    requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ behavior: "auto" });
+      if (slug) {
+        originRef.current = document.querySelector<HTMLElement>(
+          `[data-project-card="${CSS.escape(slug)}"]`,
+        );
+      }
+    });
+  }, []);
+
+  const openProject = useCallback((slug: string, from: HTMLElement) => {
+    originRef.current = from;
+    pushedRef.current = true;
+    window.location.hash = `${PROJECT_PREFIX}${slug}`;
+  }, []);
+
+  const requestClose = useCallback(() => {
+    if (pushedRef.current) {
+      // 사이트 안에서 연 경우: 뒤로 가기와 같게 처리합니다.
+      pushedRef.current = false;
+      window.history.back();
+    } else {
+      // 주소로 바로 연 경우: 프로젝트 목록 주소로 바꿉니다.
+      window.history.replaceState(null, "", "#projects");
+      setClosing(true);
+    }
+  }, []);
+
+  const onClosed = useCallback(() => {
+    const origin = originRef.current;
+    setOpenSlug(null);
+    setClosing(false);
+    originRef.current = null;
+    // 닫은 뒤에는 누른 카드로 선택 위치를 돌려줍니다.
+    requestAnimationFrame(() => origin?.focus({ preventScroll: true }));
+  }, []);
+
+  // 상세 화면이 열려 있는 동안 뒤쪽 화면은 누를 수 없게 둡니다.
+  useEffect(() => {
+    const page = pageRef.current;
+    if (!page) return;
+    if (validSlug) page.setAttribute("inert", "");
+    else page.removeAttribute("inert");
+  }, [validSlug]);
+
+  // 문서 제목은 언어와 열린 프로젝트에 맞춰 바뀝니다.
+  useEffect(() => {
+    const p = t.projects.items.find((x) => x.slug === validSlug);
+    document.title = p ? `${p.title} | ${t.meta.title}` : t.meta.title;
+  }, [t, validSlug]);
+
+  // 맨 위로 버튼
+  useEffect(() => {
+    const onScroll = () => setShowTop(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <>
-      <Navbar
-        currentPage={currentView}
-        onNavigate={setCurrentView}
-        feedbackCount={t.feedbackData.length}
-      />
-      {currentView === "home" ? (
-        <HomePage
-          onNavigateToFeedback={() => setCurrentView("feedback")}
-          feedbackCount={t.feedbackData.length}
+    <div className="site">
+      <div ref={pageRef} id="top">
+        <a className="skip-link" href="#projects">
+          {t.hero.ctaProjects}
+        </a>
+        <Navbar />
+        <main>
+          <Hero />
+          <Glance />
+          <Projects onOpen={openProject} />
+          <OtherProjects />
+          <HowIWork />
+          <Personal />
+          <Feedback />
+          <Career />
+        </main>
+        <Footer />
+        <button
+          type="button"
+          className="fab"
+          data-hidden={!showTop}
+          tabIndex={showTop ? 0 : -1}
+          aria-hidden={!showTop}
+          aria-label={t.footer.backToTop}
+          title={t.footer.backToTop}
+          onClick={() => {
+            window.scrollTo({ top: 0 });
+            document.querySelector<HTMLElement>(".nav-brand")?.focus({ preventScroll: true });
+          }}
+        >
+          <ArrowUp size={20} strokeWidth={2} aria-hidden="true" />
+        </button>
+      </div>
+      {validSlug && (
+        <ProjectDialog
+          slug={validSlug}
+          origin={originRef.current}
+          closing={closing}
+          onRequestClose={requestClose}
+          onClosed={onClosed}
         />
-      ) : (
-        <FeedbackPage />
       )}
-    </>
+    </div>
   );
 }

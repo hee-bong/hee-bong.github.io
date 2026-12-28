@@ -1,18 +1,249 @@
 export const ko = {
+  meta: {
+    title: "김희성 | Product Manager",
+  },
   nav: {
     home: "홈",
     feedback: "피드백",
+    menuLabel: "섹션 이동",
+    languageLabel: "언어 선택",
+    links: [
+      { id: "projects", label: "대표 프로젝트" },
+      { id: "how-i-work", label: "일하는 방식" },
+      { id: "feedback", label: "동료의 이야기" },
+      { id: "career", label: "경력과 연락처" },
+    ],
   },
   home: {
     role: "Product Manager",
     name: "Hee Sung Kim",
   },
+  hero: {
+    role: "Product Manager",
+    name: "김희성",
+    nameEn: "Hee Sung Kim",
+    headline: "글로벌 사용자의 경험에서 마찰을 해소하는 PM입니다.",
+    sub: "여러 나라에서 쓰는 웹 서비스를 기획하고, 출시한 뒤의 운영까지 맡고 있습니다.",
+    ctaProjects: "프로젝트 보기",
+    ctaLinkedIn: "LinkedIn",
+    linkedInUrl: "https://www.linkedin.com/in/kimheesung/",
+  },
+  glance: {
+    title: "한눈에 보기",
+    items: [
+      { num: 5, unit: "년", rest: " 넘게 글로벌 웹 서비스를 기획" },
+      { num: 10, unit: "개국 이상", rest: "의 해외 법인과 요구를 조율" },
+      { num: 4, unit: "개 언어", rest: "로 운영하는 브랜드 사이트를 기획" },
+    ],
+  },
+  projects: {
+    title: "대표 프로젝트",
+    open: "자세히 보기",
+    close: "닫기",
+    labels: {
+      problem: "문제",
+      decision: "판단",
+      work: "한 일",
+      result: "결과",
+      figure: "그림",
+    },
+    items: [
+      {
+        slug: "global-site",
+        icon: "globe",
+        title: "흩어진 해외 사이트를 하나로 통합",
+        period: "2021.12-2024.09",
+        summary: "제품과 나라마다 나뉘어 있던 사이트를 하나의 구조로 모았습니다.",
+        problem:
+          "제품 사이트가 8개 이상 따로 운영되고 국가별 사이트도 나뉘어 있었습니다. 나라와 언어에 따라 볼 수 있는 제품과 문의 창구가 달랐습니다.",
+        decision:
+          "공통 구조는 하나로 두고, 나라마다 달라야 하는 내용은 접속한 국가에 따라 다르게 보이도록 했습니다.",
+        work:
+          "통합 정보 구조와 국가별 노출 기준, 문의 경로를 기획했습니다. 해외 법인의 요구와 개발 여력을 함께 놓고 출시 순서를 정했습니다.",
+        result: "한국어, 영어, 일본어, 스페인어로 운영하는 하나의 사이트가 되었습니다.",
+        figure: "merge",
+      },
+      {
+        slug: "learning-platform",
+        icon: "badge",
+        title: "과제를 제출하고 인증받는 학습 플랫폼",
+        period: "2026.02-현재",
+        summary: "영상을 보는 데서 끝나지 않고, 직접 실습하고 인증서를 받는 흐름을 만들었습니다.",
+        problem: "영상만 제공할 때는 사용자가 로그인하거나 다시 방문할 이유가 부족했습니다.",
+        decision:
+          "과제형을 먼저 열고 퀴즈와 코스는 뒤에 여는 순서로 나누었습니다. 마케팅 효과와 개발할 수 있는 범위를 함께 따져 정했습니다.",
+        work:
+          "과제 탐색부터 제출, 전문가 검토, 보완 요청, 인증서 발급까지의 흐름을 기획했습니다. 상태마다 사용자와 운영자가 할 수 있는 일도 정했습니다.",
+        result: "2026년 8월에 과제형을, 12월에 퀴즈와 코스를 출시했습니다.",
+        figure: "flow",
+      },
+      {
+        slug: "webinar-platform",
+        icon: "play",
+        title: "웨비나 콘텐츠 플랫폼 개편",
+        period: "2026.02-현재",
+        summary:
+          "영상을 여러 기준으로 골라 볼 수 있게 바꾸면서, 담당자가 콘텐츠를 관리하는 방식도 함께 정리했습니다.",
+        problem:
+          "영상 시청 신청과 고객 정보가 서로 다른 도구에 있어 이어 보기 어렵다는 마케팅팀의 요청에서 시작했습니다. 살펴보니 연사 정보 수정과 추천 콘텐츠 선정도 사람이 하나씩 하고 있었습니다.",
+        decision: "요청받은 신청 폼만 연결하지 않고, 콘텐츠를 관리하는 방식까지 같은 개편에 담았습니다.",
+        work:
+          "콘텐츠와 연사 정보를 한곳에 모으고 분야, 제품, 지역, 난이도 필터를 만들었습니다. 주제가 비슷한 콘텐츠는 자동으로 추천되게 했습니다.",
+        result:
+          "세 단계로 나누어 열었고, 일본과 호주 법인이 콘텐츠를 직접 등록할 수 있도록 교육과 가이드를 제공했습니다. 한 국가에서 영상 재생이 막혔을 때는 하루 만에 대체 시청 경로를 마련했습니다.",
+        figure: "filter",
+      },
+      {
+        slug: "event-calendar",
+        icon: "calendar",
+        title: "날짜로 찾는 행사 페이지",
+        period: "2026.11",
+        summary: "큰 배너 중심이던 페이지를 캘린더와 검색으로 찾는 페이지로 바꾸었습니다.",
+        problem: "배너가 화면을 차지해 방문자가 원하는 날짜의 행사를 찾기 어려웠습니다.",
+        decision:
+          "결과를 본 뒤 유리한 숫자만 고르지 않도록, 배포하기 전에 가설 다섯 가지와 판정 기준을 먼저 적어 두었습니다.",
+        work:
+          "캘린더, 필터, 검색을 기획하고 행사 상태가 날짜에 맞춰 자동으로 바뀌게 했습니다. 아이디어 발굴부터 배포까지 맡았습니다.",
+        result:
+          "개편 전후를 4주씩 비교해 미리 정한 기준으로 판정했습니다. 기대에 못 미친 항목도 결과에 그대로 남겼습니다.",
+        figure: "calendar",
+      },
+    ],
+  },
+  figures: {
+    example: "예시 화면",
+    merge: {
+      caption: "나라와 제품마다 따로 있던 사이트가 하나의 구조로 모입니다.",
+      center: "하나의 사이트",
+    },
+    flow: {
+      caption: "탐색에서 인증까지 네 단계로 이어지는 흐름",
+      steps: ["탐색", "제출", "검토", "인증"],
+    },
+    filter: {
+      caption: "필터를 고르면 목록이 좁혀집니다. 실제 데이터가 아닌 예시입니다.",
+      groups: [
+        { key: "field", label: "분야", options: ["설계", "해석"] },
+        { key: "product", label: "제품", options: ["제품 A", "제품 B"] },
+        { key: "region", label: "지역", options: ["아시아", "유럽"] },
+        { key: "level", label: "난이도", options: ["입문", "심화"] },
+      ],
+      items: [
+        { title: "예시 웨비나 1", field: "설계", product: "제품 A", region: "아시아", level: "입문" },
+        { title: "예시 웨비나 2", field: "해석", product: "제품 B", region: "유럽", level: "심화" },
+        { title: "예시 웨비나 3", field: "설계", product: "제품 B", region: "유럽", level: "입문" },
+        { title: "예시 웨비나 4", field: "해석", product: "제품 A", region: "아시아", level: "심화" },
+        { title: "예시 웨비나 5", field: "설계", product: "제품 A", region: "유럽", level: "심화" },
+        { title: "예시 웨비나 6", field: "해석", product: "제품 B", region: "아시아", level: "입문" },
+      ],
+      all: "전체",
+      count: "개",
+      empty: "조건에 맞는 예시가 없습니다.",
+    },
+    calendar: {
+      caption: "날짜를 누르면 행사 목록이 바뀝니다. 행사 이름은 예시입니다.",
+      weekdays: ["일", "월", "화", "수", "목", "금", "토"],
+      dayLabel: "일",
+      empty: "이 날짜에는 예시 행사가 없습니다.",
+      events: [
+        { day: 4, title: "예시 행사 A" },
+        { day: 4, title: "예시 행사 B" },
+        { day: 11, title: "예시 행사 C" },
+        { day: 18, title: "예시 행사 D" },
+        { day: 18, title: "예시 행사 E" },
+        { day: 25, title: "예시 행사 F" },
+      ],
+    },
+  },
+  otherProjects: {
+    title: "그 밖의 프로젝트",
+    items: [
+      {
+        name: "통합 계정 전환",
+        period: "2022.11-2023.07",
+        text: "서비스마다 다르던 로그인 계정을 이메일 하나로 바꾸고, 사용자 유형별 전환 경로와 안내를 설계했습니다.",
+      },
+      {
+        name: "전사 운영 도구",
+        period: "2022.07-2023.07",
+        text: "회원과 상품, 약관을 한곳에서 관리하는 내부 도구를 기획했습니다.",
+      },
+      {
+        name: "엔지니어 커뮤니티",
+        period: "2024.09-2026.02",
+        text: "구조 엔지니어 60명 이상의 리서치를 바탕으로 경력을 보여 주는 포트폴리오 기능과 AI 콘텐츠 추천 시나리오를 기획했고, 베타 단계까지 진행했습니다.",
+      },
+      {
+        name: "참여형 캠페인 개선",
+        period: "2026.10",
+        text: "방문 데이터를 분석해 개선안 열 가지를 제안하고 직접 반영했습니다.",
+      },
+      {
+        name: "Amazon France 마켓 운영",
+        period: "2020.05-2021.05, 엘라고코리아",
+        text: "광고와 프로모션, 상품 정보를 관리하고 현지 인플루언서와 영어, 프랑스어로 협업했습니다.",
+      },
+    ],
+  },
+  howIWork: {
+    title: "일하는 방식",
+    items: [
+      {
+        icon: "layers",
+        lead: "서로 다른 요구를 같은 기준으로 정리합니다.",
+        example: "해외 법인마다 다른 요청을 공통 구조와 국가별 예외로 나누어 하나의 사이트에 담았습니다.",
+      },
+      {
+        icon: "search",
+        lead: "운영 속 불편을 먼저 찾습니다.",
+        example:
+          "해외 법인이 고객용 자료 목록을 엑셀로 주고받는 모습을 보고, 담당자가 직접 관리할 수 있는 자료 사이트를 만들었습니다.",
+      },
+      {
+        icon: "ruler",
+        lead: "결과를 보기 전에 기준을 정합니다.",
+        example: "행사 페이지를 배포하기 전에 가설과 판정 기준을 적고, 4주 뒤 그대로 평가했습니다.",
+      },
+    ],
+  },
+  personal: {
+    title: "개인 프로젝트",
+    description: "기획과 판단 기준은 제가 정하고, 화면 구현과 데이터 정리는 AI와 함께했습니다.",
+    items: [
+      { name: "내 집 마련의 꿈", text: "청약 공고를 비교하고 결정하는 보드", preview: "board" },
+      { name: "remind tokyo", text: "여행 지출을 기록하는 장부", preview: "ledger" },
+      { name: "This Much", text: "먹은 것을 기록하는 식단 앱", preview: "meals" },
+      { name: "내가해냄", text: "해낸 일을 모아 보는 기록 대시보드", preview: "dashboard" },
+    ],
+  },
   feedback: {
-    title: "함께 일한 동료들의 이야기",
+    title: "동료의 이야기",
     subtitle: "여러 팀과 협업하며 받은 소중한 피드백들입니다",
     total: "총",
     count: "개의 피드백",
     anonymous: "익명",
+    more: "피드백 더 보기",
+    less: "접기",
+  },
+  // 먼저 보여 줄 피드백 (feedbackData의 순서 번호)
+  featuredFeedback: [2, 3, 4, 5, 12],
+  career: {
+    title: "경력과 연락처",
+    experienceTitle: "경력",
+    educationTitle: "학력",
+    languagesTitle: "언어",
+    contactTitle: "연락처",
+    present: "현재",
+    experience: [
+      { company: "마이다스아이티", role: "Product Manager", start: "2021.08", end: null as string | null },
+      { company: "엘라고코리아", role: "Europe Marketing Manager", start: "2020.05", end: "2021.05" as string | null },
+    ],
+    education: "한국외국어대학교 프랑스어통번역, 경영학 이중전공. 프랑스 리옹 2대학교 교환학생",
+    languages: ["영어 OPIc IH", "프랑스어 DELF B2"],
+    contact: "LinkedIn",
+  },
+  footer: {
+    backToTop: "맨 위로",
   },
   feedbackData: [
     {
@@ -81,4 +312,3 @@ export const ko = {
     },
   ],
 };
-

@@ -1,0 +1,188 @@
+import { useEffect, useLayoutEffect, useRef } from "react";
+import { X } from "lucide-react";
+import { useLanguage } from "../../contexts/LanguageContext";
+import { prefersReducedMotion } from "../lib/motion";
+import { ProjectFigure } from "./Figures";
+
+interface Props {
+  slug: string;
+  /** 누른 카드. 상세 화면이 이 자리에서 열리고 닫힐 때 이 자리로 돌아갑니다. */
+  origin: HTMLElement | null;
+  closing: boolean;
+  onRequestClose: () => void;
+  onClosed: () => void;
+}
+
+const DURATION = 350;
+const EASE = "cubic-bezier(0.2, 0.7, 0.2, 1)";
+
+/** 카드 자리와 상세 화면 자리를 잇는 변환값 */
+function flipFrom(origin: HTMLElement, panel: HTMLElement) {
+  const a = origin.getBoundingClientRect();
+  const b = panel.getBoundingClientRect();
+  if (!a.width || !b.width) return null;
+  const sx = a.width / b.width;
+  const sy = a.height / b.height;
+  return `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${sx}, ${sy})`;
+}
+
+export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed }: Props) {
+  const { t } = useLanguage();
+  const p = t.projects.items.find((x) => x.slug === slug);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // 열기
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    const backdrop = backdropRef.current;
+    if (!panel || !backdrop) return;
+    if (prefersReducedMotion() || typeof panel.animate !== "function") return;
+    const from = origin && document.contains(origin) ? flipFrom(origin, panel) : null;
+    panel.animate(
+      [
+        { transform: from ?? "translateY(24px) scale(0.98)", opacity: from ? 1 : 0 },
+        { transform: "none", opacity: 1 },
+      ],
+      { duration: DURATION, easing: EASE },
+    );
+    // 내용은 자리를 잡은 뒤에 보입니다.
+    const content = panel.querySelector<HTMLElement>(".dialog-content");
+    content?.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 200,
+      delay: from ? 150 : 0,
+      easing: "ease-out",
+      fill: "backwards",
+    });
+    backdrop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DURATION, easing: "ease-out" });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // 닫기: 원래 카드 자리로 돌아갑니다.
+  useEffect(() => {
+    if (!closing) return;
+    const panel = panelRef.current;
+    const backdrop = backdropRef.current;
+    if (!panel || !backdrop || prefersReducedMotion() || typeof panel.animate !== "function") {
+      onClosed();
+      return;
+    }
+    const to = origin && document.contains(origin) ? flipFrom(origin, panel) : null;
+    const content = panel.querySelector<HTMLElement>(".dialog-content");
+    content?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
+    const anim = panel.animate(
+      [
+        { transform: "none", opacity: 1 },
+        { transform: to ?? "translateY(24px) scale(0.98)", opacity: to ? 1 : 0 },
+      ],
+      { duration: DURATION, easing: EASE, fill: "forwards" },
+    );
+    backdrop.animate([{ opacity: 1 }, { opacity: 0 }], {
+      duration: DURATION,
+      easing: "ease-out",
+      fill: "forwards",
+    });
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      onClosed();
+    };
+    anim.onfinish = finish;
+    const timer = window.setTimeout(finish, DURATION + 100);
+    return () => window.clearTimeout(timer);
+  }, [closing, origin, onClosed]);
+
+  // 처음 선택 위치, Esc, Tab 순환
+  useEffect(() => {
+    closeRef.current?.focus({ preventScroll: true });
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        onRequestClose();
+        return;
+      }
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const focusables = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      );
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [onRequestClose]);
+
+  if (!p) return null;
+  const L = t.projects.labels;
+  const titleId = `dialog-title-${p.slug}`;
+
+  return (
+    <div className="dialog-root">
+      <div ref={backdropRef} className="dialog-backdrop" onClick={onRequestClose} aria-hidden="true" />
+      <div
+        ref={panelRef}
+        className="dialog-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={titleId}
+      >
+        <button
+          ref={closeRef}
+          type="button"
+          className="dialog-close"
+          onClick={onRequestClose}
+          aria-label={t.projects.close}
+        >
+          <X size={22} strokeWidth={2} aria-hidden="true" />
+        </button>
+        <div className="dialog-content">
+          <div className="dialog-visual">
+            <ProjectFigure kind={p.figure} />
+          </div>
+          <div className="dialog-body">
+            <span className="project-period">{p.period}</span>
+            <h2 id={titleId} className="dialog-title">
+              {p.title}
+            </h2>
+            <p className="dialog-summary">{p.summary}</p>
+            <div className="dialog-blocks">
+              <section className="dialog-block">
+                <h3>{L.problem}</h3>
+                <p>{p.problem}</p>
+              </section>
+              <section className="dialog-block">
+                <h3>{L.decision}</h3>
+                <p>{p.decision}</p>
+              </section>
+              <section className="dialog-block">
+                <h3>{L.work}</h3>
+                <p>{p.work}</p>
+              </section>
+              <section className="dialog-block">
+                <h3>{L.result}</h3>
+                <p>{p.result}</p>
+              </section>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
