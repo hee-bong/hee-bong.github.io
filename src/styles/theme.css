@@ -4,8 +4,11 @@
   color-scheme: light dark;
   --font-size: 16px;
 
-  /* 사이트 색 (브리프 7번). 강조색은 --brand 하나로 관리합니다. */
-  --brand: #3d7a4f;
+  /* 사이트 색. 강조색은 라벤더: 글씨와 링크는 --brand(진한 보라),
+     면은 --brand-soft와 --brand-soft-2(파스텔)에만 씁니다. */
+  --brand: #5a48b8;
+  --brand-soft: #ece8fc;
+  --brand-soft-2: #d9d0f7;
   --page: #ffffff;
   --surface: #f2f2f7;
   --text: #000000;
@@ -54,7 +57,9 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --brand: #7cc492;
+    --brand: #c7bcff;
+    --brand-soft: #26213d;
+    --brand-soft-2: #352d57;
     --page: #000000;
     --surface: #1c1c1e;
     --text: #ffffff;
@@ -66,7 +71,9 @@
 
 /* 시스템 설정과 관계없이 다크를 강제할 때 (확인용) */
 .dark {
-  --brand: #7cc492;
+  --brand: #c7bcff;
+  --brand-soft: #26213d;
+  --brand-soft-2: #352d57;
   --page: #000000;
   --surface: #1c1c1e;
   --text: #ffffff;

@@ -1,6 +1,6 @@
 import { useLanguage } from "../../contexts/LanguageContext";
 
-/** 대표 프로젝트 카드 안의 작은 화면. 예시 문구만 쓰고, 초록은 한 곳에만 씁니다. */
+/** 대표 프로젝트 카드 안의 작은 화면. 예시 문구만 쓰고, 강조색은 한 곳에만 씁니다. */
 function Window({ children }: { children: React.ReactNode }) {
   return (
     <div className="mini icon-pop" aria-hidden="true">
