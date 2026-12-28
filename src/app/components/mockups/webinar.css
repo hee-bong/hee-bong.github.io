@@ -1,0 +1,179 @@
+/* 프로젝트 3. 웨비나 */
+.wb-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 16px 24px;
+}
+
+.wb-intro {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.wb-sub {
+  color: var(--mk-sub);
+}
+
+.wb-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+}
+
+.wb-filters {
+  display: flex;
+  flex-direction: column;
+}
+
+.wb-group {
+  padding: 8px 0;
+  border-top: 1px solid var(--mk-line);
+}
+
+.wb-group:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.wb-group-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+}
+
+.wb-group-head .mk-section {
+  font-size: 14px;
+  line-height: 20px;
+  flex: 1;
+}
+
+.wb-results {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.wb-result-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.wb-reset {
+  margin-left: auto;
+}
+
+.wb-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.wb-chips .mk-chip {
+  font-weight: 600;
+}
+
+.wb-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.wb-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 8px 12px;
+}
+
+.wb-card .mk-poster {
+  padding: 8px 12px;
+}
+
+.wb-card-title {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 0 4px;
+}
+
+.wb-card-meta {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 4px;
+}
+
+.wb-len {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.wb-tags {
+  display: flex;
+  gap: 4px;
+  padding: 0 4px;
+}
+
+.wb-similar {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.wb-similar-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.wb-similar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 16px 0 8px;
+}
+
+.wb-play {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--mk-face);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wb-similar-title {
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 썸네일 */
+.wb-thumb {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 24px;
+}
+
+.wb-cards--thumb {
+  grid-template-columns: 192px 192px;
+}

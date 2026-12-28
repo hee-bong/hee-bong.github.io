@@ -46,20 +46,44 @@ export function BrowserWindow({
   );
 }
 
-/** 상세 화면: 960x600, 사방 48px, 아래에 캡션. */
+/** 상세 화면: 960x600, 사방 48px, 아래에 캡션. aside가 있으면 창 왼쪽에 둡니다(1번 통합 전). */
 export function DetailCanvas({
   theme = "system",
   label,
+  aside,
+  windowTitle,
+  overlay,
   children,
 }: {
   theme?: MockTheme;
   label: string;
+  aside?: ReactNode;
+  windowTitle?: string;
+  overlay?: ReactNode;
   children: ReactNode;
 }) {
+  const win = (
+    <div className="mk-win-wrap">
+      <BrowserWindow badge="right">{children}</BrowserWindow>
+      {overlay}
+    </div>
+  );
   return (
-    <figure className="mk mk-figure" data-mock-theme={theme === "system" ? undefined : theme}>
-      <div className="mk-canvas mk-canvas--detail" role="img" aria-label={label}>
-        <BrowserWindow badge="right">{children}</BrowserWindow>
+    <figure className="mk mk-figure mk-figure--detail" data-mock-theme={theme === "system" ? undefined : theme}>
+      <div className={`mk-canvas mk-canvas--detail${aside ? " mk-canvas--split" : ""}`} role="img" aria-label={label}>
+        {aside ? (
+          <>
+            <div className="mk-aside" data-mk-hide-narrow>
+              {aside}
+            </div>
+            <div className="mk-split-main">
+              {windowTitle && <p className="mk-split-title mk-meta">{windowTitle}</p>}
+              {win}
+            </div>
+          </>
+        ) : (
+          win
+        )}
       </div>
       <figcaption className="mk-caption">{MOCK_CAPTION}</figcaption>
     </figure>
@@ -192,7 +216,7 @@ export function CheckItem({ checked = false, children }: { checked?: boolean; ch
   );
 }
 
-/** 목록 행: 앞(날짜 등), 가운데(제목과 보조 정보), 뒤(상태 등). */
+/** 목록 행: 앞(날짜 등), 가운데(제목과 보조 정보), 뒤(상태 등). compact는 40px 한 줄. */
 export function ListRow({
   lead,
   leadSub,
@@ -200,6 +224,7 @@ export function ListRow({
   meta,
   end,
   selected = false,
+  compact = false,
 }: {
   lead?: ReactNode;
   leadSub?: ReactNode;
@@ -207,9 +232,10 @@ export function ListRow({
   meta?: ReactNode;
   end?: ReactNode;
   selected?: boolean;
+  compact?: boolean;
 }) {
   return (
-    <li className="mk-row" aria-selected={selected}>
+    <li className={`mk-row${compact ? " mk-row--compact" : ""}`} aria-selected={selected}>
       <div className="mk-row-lead">
         {lead && <span className="mk-section mk-num">{lead}</span>}
         {leadSub && <span className="mk-meta">{leadSub}</span>}
@@ -218,7 +244,17 @@ export function ListRow({
         <span className="mk-body">{title}</span>
         {meta && <span className="mk-meta">{meta}</span>}
       </div>
-      <div>{end}</div>
+      <div className="mk-row-end">{end}</div>
     </li>
+  );
+}
+
+/** 사진이 들어갈 자리: 무채색 면과 제목 글자. */
+export function Poster({ title, sub, height }: { title: string; sub?: string; height: number }) {
+  return (
+    <div className="mk-poster" style={{ height }}>
+      <span className="mk-poster-title">{title}</span>
+      {sub && <span className="mk-meta">{sub}</span>}
+    </div>
   );
 }

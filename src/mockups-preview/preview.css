@@ -84,24 +84,59 @@ body {
   overflow-x: auto;
 }
 
-/* 공통 부품 견본의 배치 */
-.pv-sheet {
-  flex: 1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 40px;
-  padding: 24px;
+.pv-controls {
+  display: flex;
+  gap: 8px;
 }
 
-.pv-col {
+.pv-thumbs {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 480px);
+  gap: 32px;
+}
+
+.pv-details,
+.pv-mobiles {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.pv-mobiles {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.pv-mobile {
+  width: 358px;
+}
+
+.pv-item {
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
-.pv-line {
+.pv-label {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.pv-alts {
+  max-width: 960px;
+  margin: 0;
+  padding-left: 0;
+  list-style: none;
   display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.pv-alts li {
+  display: flex;
+  flex-direction: column;
 }
