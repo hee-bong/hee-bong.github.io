@@ -16,23 +16,34 @@ const PRODUCTS = [
   { name: "제품 C", text: "지반 해석" },
 ];
 
-/** 통합 전: 배치가 제각각인 작은 회색 창 8개. 글자 대신 회색 막대를 쓰는 유일한 곳입니다. */
-const BEFORE_LAYOUTS = [
-  "hero",
-  "split",
-  "list",
-  "grid",
-  "side",
-  "banner",
-  "cols",
-  "stack",
+/**
+ * 통합 전: 배치가 제각각인 작은 창 8개. 창마다 이름과 언어, 문의 창구가 달랐다는 것을 작은 표시로 보여 줍니다.
+ * 글자 대신 회색 막대를 쓰는 곳은 이 창들의 본문뿐입니다.
+ */
+const BEFORE = [
+  { layout: "hero", name: "제품 A", tags: ["영문"] },
+  { layout: "split", name: "제품 B", tags: ["국문"] },
+  { layout: "list", name: "제품 C", tags: ["영문", "문의 A"] },
+  { layout: "grid", name: "제품 D", tags: ["국문"] },
+  { layout: "side", name: "국가 A", tags: ["영문", "문의 B"] },
+  { layout: "banner", name: "국가 B", tags: ["현지어"] },
+  { layout: "cols", name: "국가 C", tags: ["영문"] },
+  { layout: "stack", name: "국가 D", tags: ["현지어", "문의 C"] },
 ] as const;
 
-function MiniWindow({ layout }: { layout: (typeof BEFORE_LAYOUTS)[number] }) {
+function MiniWindow({ layout, name, tags }: (typeof BEFORE)[number]) {
   return (
-    <div className={`st-mini st-mini--${layout}`} aria-hidden="true">
+    <div className={`st-mini st-mini--${layout}`}>
       <div className="st-mini-bar" />
-      <div className="st-mini-body">
+      <div className="st-mini-head">
+        <span className="st-mini-name">{name}</span>
+        <span className="st-mini-tags">
+          {tags.map((t) => (
+            <span key={t}>{t}</span>
+          ))}
+        </span>
+      </div>
+      <div className="st-mini-body" aria-hidden="true">
         <i />
         <i />
         <i />
@@ -47,8 +58,8 @@ function Before() {
     <div className="st-before">
       <p className="mk-meta st-before-title">통합 전</p>
       <div className="st-before-grid">
-        {BEFORE_LAYOUTS.map((l) => (
-          <MiniWindow key={l} layout={l} />
+        {BEFORE.map((m) => (
+          <MiniWindow key={m.name} {...m} />
         ))}
       </div>
       <span className="st-arrow">

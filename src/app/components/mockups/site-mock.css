@@ -44,11 +44,41 @@
   border-bottom: 1px solid var(--mk-line);
 }
 
+.st-mini-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 6px 0;
+}
+
+.st-mini-name {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+}
+
+.st-mini-tags {
+  display: flex;
+  gap: 4px;
+}
+
+.st-mini-tags span {
+  height: 20px;
+  padding: 0 4px;
+  border-radius: 4px;
+  border: 1px solid var(--mk-line);
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
 .st-mini-body {
   flex: 1;
   display: grid;
   gap: 4px;
-  padding: 8px;
+  padding: 6px;
+  min-height: 0;
 }
 
 .st-mini-body i {
@@ -115,8 +145,8 @@
   line-height: 20px;
 }
 
+/* 고른 언어: 면 없이 굵은 글씨와 체크만 */
 .st-lang-menu li[aria-selected="true"] {
-  background: var(--mk-face);
   font-weight: 600;
 }
 

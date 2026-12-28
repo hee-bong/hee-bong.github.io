@@ -1000,22 +1000,37 @@ main {
   color: var(--text-secondary);
 }
 
+/* 문제, 판단, 한 일, 결과: 선 대신 둥근 칸 네 개. 넓은 화면에서는 두 칸씩 놓습니다. */
 .dialog-blocks {
   margin-top: 24px;
   display: grid;
-  gap: 0;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .dialog-blocks {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
 }
 
 .dialog-block {
-  padding: 20px 0;
-  border-top: 1px solid var(--hairline);
+  padding: 20px 24px 24px;
+  border-radius: 20px;
+  background: var(--surface);
 }
 
 .dialog-block h3 {
-  font-size: 15px;
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 12px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--on-soft);
+  font-size: 14px;
   font-weight: 700;
-  color: var(--brand);
-  margin-bottom: 6px;
 }
 
 .figure-caption {

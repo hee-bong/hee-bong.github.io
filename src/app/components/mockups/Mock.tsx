@@ -124,7 +124,11 @@ export function MockNav({
 }) {
   return (
     <div className="mk-nav">
-      <span className="mk-brand">Sample</span>
+      {/* 서비스 이름 자리: 글자 대신 무채색 로고 모양만 둡니다. 예시라는 표시는 위쪽 배지가 맡습니다. */}
+      <span className="mk-logo" aria-hidden="true">
+        <i />
+        <i />
+      </span>
       <ul className="mk-menu">
         {items.map((m) => (
           <li key={m} aria-current={m === current ? "page" : undefined}>
