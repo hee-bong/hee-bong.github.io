@@ -2326,3 +2326,22 @@ html.motion-ok .glance-line.is-in .gg > * {
 .hero-actions .btn {
   gap: 8px;
 }
+
+/* 회사 설명: 데스크톱은 툴팁, 모바일은 이름 아래 작은 회색 한 줄 */
+.other-about {
+  display: none;
+}
+
+@media (max-width: 599px) {
+  .site .other-company .tip {
+    display: none;
+  }
+
+  .site .other-about {
+    display: block;
+    margin: -6px 0 12px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: var(--text-secondary);
+  }
+}

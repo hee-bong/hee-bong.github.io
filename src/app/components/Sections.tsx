@@ -284,6 +284,10 @@ export function OtherProjects() {
                 <CompanyTip label={`${company} ${t.otherProjects.aboutLabel}`} text={t.otherProjects.companyAbout[company]} />
               )}
             </h3>
+            {/* 모바일에서는 툴팁 대신 회사 이름 아래 한 줄 설명으로 보여 줍니다. */}
+            {t.otherProjects.companyAbout[company] && (
+              <p className="other-about">{t.otherProjects.companyAbout[company]}</p>
+            )}
             <ul className="other-list">
               {t.otherProjects.items
                 .filter((o) => o.company === company)
