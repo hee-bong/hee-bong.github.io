@@ -1485,9 +1485,9 @@ main {
   padding: 16px;
 }
 
-/* 제목은 아래 칸들의 왼쪽 끝과 같은 선에서 시작합니다. */
+/* 제목은 아래 칸 안의 글자와 같은 선(칸 안쪽 12px)에서 시작합니다. */
 .career-cell h3 {
-  padding: 0;
+  padding: 0 12px;
 }
 
 .career-cell h3 {
@@ -1509,7 +1509,7 @@ main {
 
 .cell-head svg {
   color: var(--brand);
-  /* 아이콘 그림 안쪽 여백(약 2px)만큼 당겨서, 보이는 모양이 칸 끝에 맞게 */
+  /* 아이콘 그림 안쪽 여백(약 2px)만큼 당겨서, 보이는 모양이 아래 글자 시작점에 맞게 */
   margin-left: -2px;
 }
 
