@@ -8,9 +8,6 @@ export function Navbar() {
     <header className="nav">
       <div className="container nav-inner">
         <a className="nav-brand" href="#top">
-          <span className="nav-mark" aria-hidden="true">
-            ✱
-          </span>
           <span>{t.hero.name}</span>
           <span className="nav-role font-en">{t.hero.role}</span>
         </a>

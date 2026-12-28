@@ -1,10 +1,9 @@
-import { MouseEvent, useId, useState } from "react";
+import { MouseEvent } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   BadgeCheck,
   CalendarDays,
-  ChevronDown,
   CirclePlay,
   Globe,
   Layers,
@@ -440,27 +439,15 @@ export function Personal() {
 }
 
 /* ===== 7. 동료의 이야기 ===== */
-function FeedbackItem({ text, year }: { text: string; year: string }) {
-  const { t } = useLanguage();
-  return (
-    <li className="card feedback-card">
-      <blockquote>
-        <p>{text}</p>
-      </blockquote>
-      <p className="feedback-meta">
-        <span>{t.feedback.anonymous}</span>
-        <span>{year}</span>
-      </p>
-    </li>
-  );
-}
-
+// 메시지 앱처럼 연도별로 묶은 말풍선. 스크롤하면 하나씩 나타납니다.
 export function Feedback() {
   const { t } = useLanguage();
-  const [open, setOpen] = useState(false);
-  const moreId = useId();
-  const featured = t.featuredFeedback.map((i) => t.feedbackData[i]).filter(Boolean);
-  const rest = t.feedbackData.filter((_, i) => !t.featuredFeedback.includes(i));
+  const groups: { year: string; items: string[] }[] = [];
+  for (const f of t.feedbackData) {
+    const last = groups[groups.length - 1];
+    if (last && last.year === f.date) last.items.push(f.feedback);
+    else groups.push({ year: f.date, items: [f.feedback] });
+  }
 
   return (
     <section className="section" id="feedback" aria-labelledby="feedback-title">
@@ -470,33 +457,25 @@ export function Feedback() {
             {t.feedback.title}
           </h2>
         </Reveal>
-        <Reveal as="ul" className="feedback-list">
-          {featured.map((f, i) => (
-            <FeedbackItem key={i} text={f.feedback} year={f.date} />
+        <div className="chat">
+          {groups.map((g) => (
+            <div className="chat-group" key={g.year}>
+              <Reveal as="p" className="chat-date">
+                {g.year}
+              </Reveal>
+              <p className="chat-sender">{t.feedback.anonymous}</p>
+              <ul className="chat-list">
+                {g.items.map((text, i) => (
+                  <Reveal as="li" key={i} className="chat-bubble">
+                    <blockquote>
+                      <p>{text}</p>
+                    </blockquote>
+                  </Reveal>
+                ))}
+              </ul>
+            </div>
           ))}
-        </Reveal>
-        {open && (
-          <ul className="feedback-list" id={moreId} style={{ marginTop: 16 }}>
-            {rest.map((f, i) => (
-              <FeedbackItem key={i} text={f.feedback} year={f.date} />
-            ))}
-          </ul>
-        )}
-        <button
-          type="button"
-          className="btn btn-secondary feedback-toggle"
-          aria-expanded={open}
-          aria-controls={moreId}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? t.feedback.less : `${t.feedback.more} (${rest.length})`}
-          <ChevronDown
-            size={18}
-            strokeWidth={2}
-            aria-hidden="true"
-            style={{ transform: open ? "rotate(180deg)" : "none" }}
-          />
-        </button>
+        </div>
       </div>
     </section>
   );
@@ -603,9 +582,6 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
-        <span className="footer-mark" aria-hidden="true">
-          ✱
-        </span>
         <span className="font-en">
           © {new Date().getFullYear()} {t.home.name}
         </span>

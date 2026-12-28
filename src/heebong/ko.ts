@@ -226,8 +226,6 @@ export const ko = {
     more: "피드백 더 보기",
     less: "접기",
   },
-  // 먼저 보여 줄 피드백 (feedbackData의 순서 번호)
-  featuredFeedback: [2, 3, 4, 5, 12],
   career: {
     title: "경력과 연락처",
     experienceTitle: "경력",
