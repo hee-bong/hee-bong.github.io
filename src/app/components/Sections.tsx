@@ -1,4 +1,4 @@
-import { MouseEvent, type ReactElement, useState } from "react";
+import { MouseEvent, type ReactElement, useEffect, useState } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -14,7 +14,7 @@ import {
   Search,
 } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
-import { Reveal, useCountUp, useInView } from "../lib/motion";
+import { motionEnabled, prefersReducedMotion, Reveal, useCountUp, useInView } from "../lib/motion";
 import { EventThumb, LearnThumb, Scaled, SiteThumb, WebinarThumb } from "./mockups";
 
 const ICONS = {
@@ -96,37 +96,36 @@ export function Hero() {
 }
 
 /* ===== 2. 한눈에 보기 ===== */
+// 한눈에 보기 C안: 문장을 크게 쓰고 숫자만 라벤더 면에 담습니다.
+// 숫자 면은 80ms 간격으로 하나씩 튀어나오고, 숫자는 0에서 올라갑니다.
 function GlanceItem({
   num,
   unit,
-  plus,
-  label,
   full,
   index,
 }: {
   num: number;
   unit: string;
-  plus: boolean;
-  label: string;
   full: string;
   index: number;
 }) {
   const [ref, inView] = useInView<HTMLLIElement>();
   const value = useCountUp(num, inView);
+  const head = `${num}${unit}`;
+  const rest = full.startsWith(head) ? full.slice(head.length) : ` ${full}`;
   return (
     <li
       ref={ref}
-      className={`glance-item reveal${inView ? " is-in" : ""}`}
+      className={`glance-line reveal${inView ? " is-in" : ""}`}
       style={{ ["--d" as string]: `${index * 80}ms` }}
     >
       <span className="sr-only">{full}</span>
       <span aria-hidden="true">
-        <span className="glance-num">
+        <span className="glance-pill">
           {value}
-          <span className="unit">{unit}</span>
-          {plus ? <span className="plus">+</span> : null}
+          {unit}
         </span>
-        <span className="glance-label">{label}</span>
+        {rest}
       </span>
     </li>
   );
@@ -142,9 +141,9 @@ export function Glance() {
             {t.glance.title}
           </h2>
         </Reveal>
-        <ul className="glance">
+        <ul className="glance-lines">
           {t.glance.items.map((g, i) => (
-            <GlanceItem key={i} index={i} {...g} />
+            <GlanceItem key={i} index={i} num={g.num} unit={g.unit} full={g.full} />
           ))}
         </ul>
       </div>
@@ -278,6 +277,34 @@ function Marked({ text, mark }: { text: string; mark?: string }) {
 }
 
 // 메시지 앱처럼 연도별로 묶은 말풍선. 스크롤하면 하나씩 나타납니다.
+/**
+ * 말풍선: 화면에 들어오면 점 세 개가 잠깐 보였다가 메시지로 바뀝니다. 한 번만.
+ * 말풍선 크기는 처음부터 메시지 크기라 화면이 밀리지 않고, 글은 화면 읽기 도구에 늘 읽힙니다.
+ */
+function ChatBubble({ text, mark }: { text: string; mark?: string }) {
+  const [ref, inView] = useInView<HTMLLIElement>();
+  const [typing, setTyping] = useState(() => motionEnabled() && !prefersReducedMotion());
+  useEffect(() => {
+    if (!inView || !typing) return;
+    const id = window.setTimeout(() => setTyping(false), 700);
+    return () => window.clearTimeout(id);
+  }, [inView, typing]);
+  return (
+    <li ref={ref} className={`chat-bubble reveal${inView ? " is-in" : ""}${typing ? " is-typing" : ""}`}>
+      <span className="chat-dots" aria-hidden="true">
+        <i />
+        <i />
+        <i />
+      </span>
+      <blockquote>
+        <p>
+          <Marked text={text} mark={mark} />
+        </p>
+      </blockquote>
+    </li>
+  );
+}
+
 // 고른 다섯 개를 먼저 보여 주고, 나머지는 "더 보기"로 펼칩니다.
 export function Feedback() {
   const { t } = useLanguage();
@@ -309,13 +336,7 @@ export function Feedback() {
               </Reveal>
               <ul className="chat-list">
                 {g.items.map((it) => (
-                  <Reveal as="li" key={it.idx} className="chat-bubble">
-                    <blockquote>
-                      <p>
-                        <Marked text={it.text} mark={it.mark} />
-                      </p>
-                    </blockquote>
-                  </Reveal>
+                  <ChatBubble key={it.idx} text={it.text} mark={it.mark} />
                 ))}
               </ul>
             </div>

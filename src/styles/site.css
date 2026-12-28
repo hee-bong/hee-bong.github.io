@@ -1769,3 +1769,175 @@ html.motion-ok .hero-char {
   display: flex;
   justify-content: center;
 }
+
+/* ===== 스크롤 진행 막대 ===== */
+.nav-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--brand);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+/* ===== 한눈에 보기 C안: 한 줄씩 큰 문장 ===== */
+.glance-lines {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.glance-line {
+  padding: 24px 0;
+  font-size: clamp(22px, 1.6vw + 14px, 34px);
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.glance-line + .glance-line {
+  border-top: 1px solid var(--hairline);
+}
+
+.glance-line:first-child {
+  padding-top: 8px;
+}
+
+.glance-pill {
+  display: inline-block;
+  padding: 0 12px;
+  margin-right: 2px;
+  border-radius: 12px;
+  background: var(--brand-soft);
+  color: var(--on-soft);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 숫자 면이 80ms 간격으로 튀어나옵니다. 스크립트가 있고 동작 줄이기를 끄지 않았을 때만. */
+.motion-ok .glance-pill {
+  transform: scale(0.6);
+  opacity: 0;
+  transition:
+    transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.3s ease;
+  transition-delay: calc(var(--d, 0ms) + 120ms);
+}
+
+.motion-ok .glance-line.is-in .glance-pill {
+  transform: none;
+  opacity: 1;
+}
+
+@media (max-width: 599px) {
+  .glance-line {
+    padding: 16px 0;
+  }
+
+  .glance-pill {
+    padding: 0 8px;
+    border-radius: 8px;
+  }
+}
+
+/* ===== 말풍선 입력 중 표시 ===== */
+.chat-bubble {
+  position: relative;
+}
+
+.chat-dots {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  display: flex;
+  gap: 6px;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.chat-dots i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--text-secondary);
+  animation: chat-typing 0.9s ease-in-out infinite;
+}
+
+.chat-dots i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.chat-dots i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes chat-typing {
+  0%,
+  100% {
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.chat-bubble blockquote {
+  transition: opacity 0.3s ease;
+}
+
+.chat-bubble.is-typing .chat-dots {
+  opacity: 1;
+}
+
+.chat-bubble.is-typing blockquote {
+  opacity: 0;
+}
+
+/* ===== 대표 프로젝트 카드 호버 2안: 예시 화면 창이 다가오고 화살표가 밀립니다 ===== */
+.project-visual .mk-window {
+  transform-origin: top left;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.project-more svg {
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .project-card:hover .project-visual .mk-window {
+    transform: scale(1.06);
+  }
+
+  .project-card:hover .project-more svg {
+    transform: translateX(6px);
+  }
+}
+
+.project-card:focus-visible .project-visual .mk-window {
+  transform: scale(1.06);
+}
+
+.project-card:focus-visible .project-more svg {
+  transform: translateX(6px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-visual .mk-window,
+  .project-more svg,
+  .chat-dots i {
+    transition: none;
+    animation: none;
+  }
+
+  .project-card:hover .project-visual .mk-window,
+  .project-card:focus-visible .project-visual .mk-window,
+  .project-card:hover .project-more svg,
+  .project-card:focus-visible .project-more svg {
+    transform: none;
+  }
+}
