@@ -1482,7 +1482,7 @@ main {
 /* 안에 작은 카드가 있으니 바깥 여백은 좁게 두고, 제목은 작은 카드의 글자와 줄을 맞춥니다. */
 /* 칸 안쪽 여백 16px: 제목과 아래 칸이 같은 선에서, 바깥 칸 끝과는 조금 떨어져 시작합니다. */
 .career-cell {
-  padding: 20px 16px;
+  padding: 16px;
 }
 
 /* 제목은 아래 칸들의 왼쪽 끝과 같은 선에서 시작합니다. */
@@ -1494,7 +1494,7 @@ main {
   font-size: 15px;
   font-weight: 700;
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .career-cell li + li {
@@ -1518,7 +1518,7 @@ main {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border-radius: 14px;
   background: var(--page);
 }
@@ -1538,7 +1538,7 @@ main {
 
 .edu-list li,
 .contact-list li {
-  padding: 10px 12px;
+  padding: 8px 12px;
   border-radius: 14px;
   background: var(--page);
 }
@@ -2018,8 +2018,10 @@ html.motion-ok .chat-bubble:not(.is-typing) blockquote {
  * 예시 화면(mockups) 안의 글자는 따로 정해져 있어 여기서 바꾸지 않습니다.
  */
 @media (max-width: 599px) {
+  /* 첫 화면 제목은 모바일에서도 한 줄: 화면 폭에 맞춰 최대 28px까지 */
   .site .hero-title {
-    font-size: 28px;
+    font-size: min(28px, calc((100vw - 40px) / 14));
+    white-space: nowrap;
   }
 
   .site .section-title,
