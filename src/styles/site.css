@@ -1514,15 +1514,15 @@ main {
   overflow-wrap: anywhere;
 }
 
-/* 피드백 형광펜: 글자 아래쪽 절반에만 옅은 초록 */
+/* 피드백 형광펜: 글자 높이 전체에 옅은 초록 */
 .hl {
   color: inherit;
   font-weight: 600;
-  background: linear-gradient(
-    transparent 55%,
-    color-mix(in srgb, var(--brand) 30%, transparent) 55%
-  );
-  padding: 0 1px;
+  background: color-mix(in srgb, var(--brand) 24%, transparent);
+  padding: 1px 3px;
+  border-radius: 4px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
 }
 
 /* ===== 푸터 ===== */
