@@ -2221,3 +2221,106 @@ html.motion-ok .chat-bubble:not(.is-typing) blockquote {
   opacity: 1;
   transform: none;
 }
+
+/* ===== 한눈에 보기 B안: 문장 오른쪽에 숫자를 다시 보여 주는 그림 ===== */
+.glance-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.glance-graphic {
+  flex: none;
+}
+
+@media (max-width: 599px) {
+  .glance-line {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+.gg {
+  display: inline-flex;
+  align-items: center;
+}
+
+.gg-bar {
+  gap: 4px;
+}
+
+.gg-bar i {
+  width: 24px;
+  height: 14px;
+  border-radius: 4px;
+  background: var(--brand);
+}
+
+/* "넘게": 점선 칸 하나 */
+.gg-bar .gg-more {
+  width: 14px;
+  background: transparent;
+  border: 2px dashed var(--brand);
+  box-sizing: border-box;
+}
+
+.gg-dots {
+  display: inline-grid;
+  grid-template-columns: repeat(5, 12px);
+  gap: 6px;
+}
+
+.gg-dots i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--brand);
+}
+
+.gg-langs {
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gg-langs span {
+  display: inline-flex;
+  align-items: center;
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  color: var(--on-soft);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+/* 줄이 나타난 뒤 그림 조각이 하나씩 톡 튀어나옵니다. 한 번만. */
+html.motion-ok .gg > * {
+  opacity: 0;
+  transform: scale(0.4);
+  transition:
+    transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.25s ease;
+  transition-delay: calc(var(--d, 0ms) + 450ms + var(--k, 0) * 70ms);
+}
+
+html.motion-ok .glance-line.is-in .gg > * {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ok .gg > * {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* 첫 화면 버튼: 앞쪽 아이콘 */
+.hero-actions .btn {
+  gap: 8px;
+}

@@ -56,6 +56,7 @@ export function Hero() {
         <p className="hero-sub">{h.sub}</p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#projects">
+            <FilledIcon name="grid" size={18} />
             {h.ctaProjects}
             <FilledIcon name="arrowRight" size={18} />
           </a>
@@ -65,6 +66,7 @@ export function Hero() {
             target="_blank"
             rel="noopener noreferrer"
           >
+            <FilledIcon name="linkedin" size={18} />
             {h.ctaLinkedIn}
             <FilledIcon name="arrowOut" size={18} />
           </a>
@@ -83,18 +85,54 @@ export function Hero() {
  */
 const GLANCE_STEP = 350;
 
+/** 한눈에 보기 줄 오른쪽 그림: 숫자를 다시 보여 줄 뿐, 새 사실은 없습니다. */
+function GlanceGraphic({ kind, num, langs }: { kind?: string; num: number; langs: string[] }) {
+  if (kind === "bar")
+    return (
+      <span className="gg gg-bar">
+        {Array.from({ length: num }, (_, k) => (
+          <i key={k} style={{ ["--k" as string]: k }} />
+        ))}
+        <i className="gg-more" style={{ ["--k" as string]: num }} />
+      </span>
+    );
+  if (kind === "dots")
+    return (
+      <span className="gg gg-dots">
+        {Array.from({ length: num }, (_, k) => (
+          <i key={k} style={{ ["--k" as string]: k }} />
+        ))}
+      </span>
+    );
+  if (kind === "langs")
+    return (
+      <span className="gg gg-langs">
+        {langs.map((l, k) => (
+          <span key={l} lang={["ko", "en", "ja", "es"][k]} style={{ ["--k" as string]: k }}>
+            {l}
+          </span>
+        ))}
+      </span>
+    );
+  return null;
+}
+
 function GlanceItem({
   num,
   unit,
   full,
   index,
   inView,
+  graphic,
+  langs,
 }: {
   num: number;
   unit: string;
   full: string;
   index: number;
   inView: boolean;
+  graphic?: string;
+  langs: string[];
 }) {
   const delay = index * GLANCE_STEP;
   const value = useCountUp(num, inView, delay + 200);
@@ -106,12 +144,15 @@ function GlanceItem({
       style={{ ["--d" as string]: `${delay}ms` }}
     >
       <span className="sr-only">{full}</span>
-      <span aria-hidden="true">
+      <span className="glance-text" aria-hidden="true">
         <span className="glance-pill">
           <span className="glance-big">{value}</span>
           <span className="glance-unit">{unit}</span>
         </span>
         <span className="glance-rest">{rest}</span>
+      </span>
+      <span className="glance-graphic" aria-hidden="true">
+        <GlanceGraphic kind={graphic} num={num} langs={langs} />
       </span>
     </li>
   );
@@ -130,7 +171,16 @@ export function Glance() {
         </Reveal>
         <ul className="glance-lines" ref={listRef}>
           {t.glance.items.map((g, i) => (
-            <GlanceItem key={i} index={i} num={g.num} unit={g.unit} full={g.full} inView={listIn} />
+            <GlanceItem
+              key={i}
+              index={i}
+              num={g.num}
+              unit={g.unit}
+              full={g.full}
+              graphic={g.graphic}
+              langs={t.glance.langs}
+              inView={listIn}
+            />
           ))}
         </ul>
       </div>
