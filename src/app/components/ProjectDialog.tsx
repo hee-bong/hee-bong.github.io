@@ -1,5 +1,5 @@
 import { type ReactElement, useEffect, useLayoutEffect, useRef } from "react";
-import { X } from "lucide-react";
+import { FilledIcon } from "./FilledIcon";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { prefersReducedMotion } from "../lib/motion";
 import { EventDetail, LearnDetail, Scaled, SiteDetail, WebinarDetail } from "./mockups";
@@ -167,7 +167,7 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
           onClick={onRequestClose}
           aria-label={t.projects.close}
         >
-          <X size={22} strokeWidth={2} aria-hidden="true" />
+          <FilledIcon name="close" size={22} />
         </button>
         <div className="dialog-content">
           {/* 열자마자 제목과 한 줄 설명이 보이도록 그림보다 위에 둡니다. */}

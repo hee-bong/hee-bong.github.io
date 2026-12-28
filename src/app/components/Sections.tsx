@@ -1,31 +1,10 @@
 import { MouseEvent, type ReactElement, useEffect, useState } from "react";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  BadgeCheck,
-  CalendarDays,
-  CirclePlay,
-  AtSign,
-  Globe,
-  GraduationCap,
-  Languages,
-  Layers,
-  Ruler,
-  Search,
-} from "lucide-react";
+import { FilledIcon } from "./FilledIcon";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { motionEnabled, prefersReducedMotion, Reveal, useCountUp, useInView } from "../lib/motion";
 import { EventThumb, LearnThumb, Scaled, SiteThumb, WebinarThumb } from "./mockups";
 
-const ICONS = {
-  globe: Globe,
-  badge: BadgeCheck,
-  play: CirclePlay,
-  calendar: CalendarDays,
-  layers: Layers,
-  search: Search,
-  ruler: Ruler,
-} as const;
+
 
 /** 대표 프로젝트 카드의 예시 화면 (480x320) */
 const THUMBS: Record<string, () => ReactElement> = {
@@ -36,8 +15,7 @@ const THUMBS: Record<string, () => ReactElement> = {
 };
 
 function Icon({ name, size = 40 }: { name: string; size?: number }) {
-  const C = ICONS[name as keyof typeof ICONS] ?? Globe;
-  return <C size={size} strokeWidth={1.5} aria-hidden="true" className="icon-pop" />;
+  return <FilledIcon name={name} size={size} className="icon-pop" />;
 }
 
 /* ===== 1. 첫 화면 ===== */
@@ -78,7 +56,7 @@ export function Hero() {
         <div className="hero-actions">
           <a className="btn btn-primary" href="#projects">
             {h.ctaProjects}
-            <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+            <FilledIcon name="arrowRight" size={18} />
           </a>
           <a
             className="btn btn-secondary font-en"
@@ -87,7 +65,7 @@ export function Hero() {
             rel="noopener noreferrer"
           >
             {h.ctaLinkedIn}
-            <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
+            <FilledIcon name="arrowOut" size={18} />
           </a>
         </div>
       </div>
@@ -190,7 +168,7 @@ export function Projects({
                   <p className="project-summary">{p.summary}</p>
                   <span className="project-more">
                     {t.projects.open}
-                    <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+                    <FilledIcon name="arrowRight" size={16} />
                   </span>
                 </div>
               </a>
@@ -426,13 +404,18 @@ export function Career() {
         <div className="career-grid">
           <Reveal className="card career-cell" index={0}>
             <h3 className="cell-head">
-              <GraduationCap size={18} strokeWidth={1.75} aria-hidden="true" />
+              <FilledIcon name="school" size={18} />
               {c.educationTitle}
             </h3>
             <ul className="edu-list">
               {c.education.map((e) => (
                 <li key={e.school}>
                   <strong>{e.school}</strong>
+                  {"schoolFr" in e && e.schoolFr ? (
+                    <span className="edu-fr" lang="fr">
+                      {e.schoolFr}
+                    </span>
+                  ) : null}
                   <span className="muted">{e.detail}</span>
                 </li>
               ))}
@@ -440,7 +423,7 @@ export function Career() {
           </Reveal>
           <Reveal className="card career-cell" index={1}>
             <h3 className="cell-head">
-              <Languages size={18} strokeWidth={1.75} aria-hidden="true" />
+              <FilledIcon name="languages" size={18} />
               {c.languagesTitle}
             </h3>
             <ul className="lang-list">
@@ -454,7 +437,7 @@ export function Career() {
           </Reveal>
           <Reveal className="card career-cell" index={2}>
             <h3 className="cell-head">
-              <AtSign size={18} strokeWidth={1.75} aria-hidden="true" />
+              <FilledIcon name="email" size={18} />
               {c.contactTitle}
             </h3>
             <ul className="contact-list">
@@ -462,7 +445,7 @@ export function Career() {
                 <span className="muted">{c.contact}</span>
                 <a className="link" href={t.hero.linkedInUrl} target="_blank" rel="noopener noreferrer">
                   {c.linkedInLabel}
-                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                  <FilledIcon name="arrowOut" size={15} />
                 </a>
               </li>
               <li>

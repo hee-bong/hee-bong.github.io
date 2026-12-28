@@ -1941,3 +1941,9 @@ html.motion-ok .hero-char {
     transform: none;
   }
 }
+
+/* 학력: 프랑스 학교의 원래 이름 */
+.edu-fr {
+  font-size: 14px;
+  color: var(--text-secondary);
+}

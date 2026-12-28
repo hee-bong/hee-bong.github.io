@@ -281,7 +281,7 @@ export const ko = {
     ],
     education: [
       { school: "한국외국어대학교", detail: "프랑스어통번역, 경영학 이중전공" },
-      { school: "프랑스 리옹 2대학교", detail: "교환학생" },
+      { school: "프랑스 리옹 2대학교", schoolFr: "Université Lumière Lyon 2", detail: "교환학생" },
     ],
     languages: [
       { lang: "영어", cert: "OPIc IH" },

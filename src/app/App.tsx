@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { FilledIcon } from "./components/FilledIcon";
 import { Navbar } from "./components/Navbar";
 import {
   Career,
@@ -158,7 +158,7 @@ export default function App() {
             document.querySelector<HTMLElement>(".nav-brand")?.focus({ preventScroll: true });
           }}
         >
-          <ArrowUp size={20} strokeWidth={2} aria-hidden="true" />
+          <FilledIcon name="arrowUp" size={20} />
         </button>
       </div>
       {validSlug && (
