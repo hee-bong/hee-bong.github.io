@@ -42,9 +42,6 @@ export function Hero() {
     <section className="hero" aria-labelledby="hero-title">
       <div className="container">
         <p className="hero-meta">
-          <span className="hero-name">{h.name}</span>
-          <span className="hero-name-en font-en">{h.nameEn}</span>
-          <span className="hero-divider" aria-hidden="true" />
           <span className="hero-role font-en">{h.role}</span>
         </p>
         <h1 id="hero-title" className="hero-title">

@@ -326,29 +326,14 @@ main {
   }
 }
 
-/* 이름, 영문 이름, 직무를 한 줄에 */
+/* 이름은 내비게이션에만 두고, 첫 화면에는 직무만 */
 .hero-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 10px;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.4;
-}
-
-.hero-name {
-  font-weight: 700;
-}
-
-.hero-name-en {
-  color: var(--text-secondary);
-  font-weight: 500;
-}
-
-.hero-divider {
-  width: 1px;
-  height: 16px;
-  background: var(--hairline);
 }
 
 .hero-role {
@@ -363,11 +348,6 @@ main {
 
   .hero-meta {
     font-size: 15px;
-    gap: 2px 8px;
-  }
-
-  .hero-divider {
-    height: 12px;
   }
 }
 
