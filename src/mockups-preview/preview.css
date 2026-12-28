@@ -1,0 +1,107 @@
+body {
+  margin: 0;
+  font-family: "Pretendard Variable", Pretendard, system-ui, sans-serif;
+}
+
+.pv {
+  min-height: 100vh;
+  padding: 40px 32px 80px;
+  background: #ffffff;
+  color: #1d1d1f;
+}
+
+.pv--dark {
+  background: #000000;
+  color: #f5f5f7;
+}
+
+.pv-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 960px;
+}
+
+.pv h1 {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.pv h2 {
+  margin: 40px 0 16px;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.pv-note {
+  max-width: 960px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #6c6c70;
+}
+
+.pv--dark .pv-note {
+  color: #aeaeb2;
+}
+
+.pv-toggle {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 10px;
+  background: #f2f2f7;
+}
+
+.pv--dark .pv-toggle {
+  background: #2c2c2e;
+}
+
+.pv-toggle button {
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.pv-toggle button[aria-pressed="true"] {
+  background: #ffffff;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.pv--dark .pv-toggle button[aria-pressed="true"] {
+  background: #636366;
+}
+
+.pv-scroll {
+  overflow-x: auto;
+}
+
+/* 공통 부품 견본의 배치 */
+.pv-sheet {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  padding: 24px;
+}
+
+.pv-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pv-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}

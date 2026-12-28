@@ -1,0 +1,531 @@
+/*
+  예시 화면(목업) 전용 스타일. 사이트 색과 섞이지 않게 .mk 안에서만 씁니다.
+  라이트, 다크는 data-mock-theme가 있으면 그것을, 없으면 시스템 설정을 따릅니다.
+*/
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.2.5/latin-400.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.2.5/latin-500.css");
+@import url("https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.2.5/latin-600.css");
+
+.mk {
+  --mk-bg: #f7f5fc;
+  --mk-win: #ffffff;
+  --mk-face: #f2f2f7;
+  --mk-line: #e2e2e8;
+  --mk-text: #1d1d1f;
+  --mk-sub: #6c6c70;
+  --mk-lav: #e9e3fb;
+  --mk-on-lav: #5b34b5;
+  --mk-link: #5b34b5;
+  --mk-on-solid: #ffffff;
+  --mk-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
+  --mk-win-line: var(--mk-line);
+
+  /* 영문과 숫자는 DM Sans, 한글은 Pretendard로 넘어갑니다. */
+  font-family: "DM Sans", "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  color: var(--mk-text);
+  letter-spacing: 0;
+  -webkit-font-smoothing: antialiased;
+}
+
+.mk[data-mock-theme="dark"],
+.mk-dark .mk {
+  --mk-bg: #000000;
+  --mk-win: #1c1c1e;
+  --mk-face: #2c2c2e;
+  --mk-line: #3a3a3c;
+  --mk-text: #f5f5f7;
+  --mk-sub: #aeaeb2;
+  --mk-lav: #cfc3f7;
+  --mk-on-lav: #4a2a9a;
+  --mk-link: #c4b5fd;
+  --mk-on-solid: #1c1c1e;
+  --mk-shadow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .mk:not([data-mock-theme="light"]) {
+    --mk-bg: #000000;
+    --mk-win: #1c1c1e;
+    --mk-face: #2c2c2e;
+    --mk-line: #3a3a3c;
+    --mk-text: #f5f5f7;
+    --mk-sub: #aeaeb2;
+    --mk-lav: #cfc3f7;
+    --mk-on-lav: #4a2a9a;
+    --mk-link: #c4b5fd;
+    --mk-on-solid: #1c1c1e;
+    --mk-shadow: none;
+  }
+}
+
+.mk *,
+.mk *::before,
+.mk *::after {
+  box-sizing: border-box;
+}
+
+.mk :where(h1, h2, h3, p, ul, ol, li, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+.mk :where(ul, ol) {
+  list-style: none;
+}
+
+/* ---------- 글자 크기 네 단계 ---------- */
+.mk-title {
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.mk-section {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.mk-body {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 400;
+}
+
+.mk-meta {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--mk-sub);
+}
+
+.mk-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-link {
+  color: var(--mk-link);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.mk-icon {
+  flex: none;
+  display: block;
+}
+
+/* ---------- 바탕(캔버스) ---------- */
+.mk-canvas {
+  position: relative;
+  background: var(--mk-bg);
+  overflow: hidden;
+}
+
+.mk-canvas--detail {
+  width: 960px;
+  height: 600px;
+  padding: 48px;
+}
+
+.mk-canvas--thumb {
+  width: 480px;
+  height: 320px;
+}
+
+.mk-canvas--thumb > .mk-window {
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  /* 오른쪽과 아래는 바탕 밖으로 잘려 나갑니다. */
+  width: 560px;
+  height: 380px;
+}
+
+.mk-figure {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mk-caption {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--mk-sub);
+}
+
+/* ---------- 브라우저 창 ---------- */
+.mk-window {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  border-radius: 14px;
+  border: 1px solid var(--mk-win-line);
+  background: var(--mk-win);
+  box-shadow: var(--mk-shadow);
+  overflow: hidden;
+}
+
+.mk-bar {
+  position: relative;
+  flex: none;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--mk-line);
+}
+
+.mk-address {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--mk-sub);
+}
+
+.mk-bar .mk-sample {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.mk-bar--badge-right .mk-sample {
+  right: 16px;
+}
+
+.mk-bar--badge-left .mk-sample {
+  left: 16px;
+}
+
+.mk-sample {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  border: 1px solid var(--mk-line);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--mk-sub);
+  white-space: nowrap;
+}
+
+.mk-page {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---------- 서비스 내비게이션 ---------- */
+.mk-nav {
+  flex: none;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--mk-line);
+}
+
+.mk-brand {
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.mk-menu {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  height: 100%;
+}
+
+.mk-menu li {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mk-sub);
+  font-weight: 500;
+  border-bottom: 2px solid transparent;
+  padding-top: 2px;
+}
+
+/* 현재 메뉴: 글자색과 아래 2px 선 */
+.mk-menu li[aria-current="page"] {
+  color: var(--mk-text);
+  font-weight: 600;
+  border-bottom-color: var(--mk-text);
+}
+
+.mk-nav-end {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- 버튼 ---------- */
+.mk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.mk-btn--primary {
+  background: var(--mk-text);
+  color: var(--mk-on-solid);
+}
+
+.mk-btn--secondary {
+  background: var(--mk-win);
+  border-color: var(--mk-line);
+  color: var(--mk-text);
+}
+
+.mk-btn--quiet {
+  color: var(--mk-link);
+  padding: 0 8px;
+}
+
+/* ---------- 칩 ---------- */
+.mk-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--mk-line);
+  background: var(--mk-win);
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--mk-text);
+  white-space: nowrap;
+}
+
+/* 선택됨: 무채색 진한 면 */
+.mk-chip[aria-pressed="true"] {
+  background: var(--mk-text);
+  border-color: var(--mk-text);
+  color: var(--mk-on-solid);
+  font-weight: 600;
+}
+
+/* 강조할 한 지점에서만 쓰는 라벤더 칩 */
+.mk-chip--accent[aria-pressed="true"] {
+  background: var(--mk-lav);
+  border-color: var(--mk-lav);
+  color: var(--mk-on-lav);
+}
+
+/* ---------- 태그 (카드 안의 작은 표시) ---------- */
+.mk-tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: var(--mk-face);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  color: var(--mk-text);
+  white-space: nowrap;
+}
+
+/* ---------- 상태 (색만으로 나누지 않고 글자와 모양으로) ---------- */
+.mk-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.mk-status--live {
+  background: var(--mk-text);
+  color: var(--mk-on-solid);
+}
+
+.mk-status--upcoming {
+  border: 1px solid var(--mk-line);
+  color: var(--mk-text);
+}
+
+.mk-status--ended {
+  background: var(--mk-face);
+  color: var(--mk-sub);
+}
+
+/* ---------- 입력 칸, 필터 버튼 ---------- */
+.mk-field {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--mk-line);
+  background: var(--mk-win);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mk-sub);
+}
+
+.mk-field[data-filled="true"] {
+  color: var(--mk-text);
+}
+
+.mk-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid var(--mk-line);
+  background: var(--mk-win);
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--mk-text);
+  white-space: nowrap;
+}
+
+.mk-select .mk-meta {
+  color: var(--mk-sub);
+}
+
+.mk-select[data-active="true"] {
+  border-color: var(--mk-text);
+  font-weight: 600;
+}
+
+/* ---------- 체크 항목 (필터 묶음) ---------- */
+.mk-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.mk-box {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  border: 1px solid var(--mk-sub);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mk-check[aria-checked="true"] .mk-box {
+  background: var(--mk-text);
+  border-color: var(--mk-text);
+  color: var(--mk-on-solid);
+}
+
+.mk-check[aria-checked="true"] {
+  font-weight: 600;
+}
+
+/* ---------- 목록 행 ---------- */
+.mk-row {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 56px;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+.mk-rows > .mk-row + .mk-row {
+  box-shadow: inset 0 1px 0 var(--mk-line);
+  border-radius: 0;
+}
+
+.mk-row[aria-selected="true"] {
+  background: var(--mk-face);
+  border-radius: 8px;
+  box-shadow: none;
+}
+
+.mk-rows > .mk-row[aria-selected="true"] + .mk-row {
+  box-shadow: none;
+}
+
+.mk-row-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.mk-row-lead .mk-section {
+  font-variant-numeric: tabular-nums;
+}
+
+.mk-row-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mk-row-main .mk-body {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 면 ---------- */
+.mk-panel {
+  border-radius: 12px;
+  background: var(--mk-face);
+}
+
+.mk-card {
+  border-radius: 12px;
+  border: 1px solid var(--mk-line);
+  background: var(--mk-win);
+}
+
+.mk-accent {
+  background: var(--mk-lav);
+  color: var(--mk-on-lav);
+}
+
+.mk-accent :is(.mk-meta, .mk-body, .mk-section, .mk-title) {
+  color: var(--mk-on-lav);
+}
+
+.mk-divider {
+  height: 1px;
+  background: var(--mk-line);
+  border: 0;
+  margin: 0;
+}
