@@ -34,6 +34,8 @@ export default function App() {
   const originRef = useRef<HTMLElement | null>(null);
   const pushedRef = useRef(false);
   const [showTop, setShowTop] = useState(false);
+  // 첫 화면의 이름이 보이는 동안에는 내비게이션의 이름을 숨겨 겹치지 않게 합니다.
+  const [pastHero, setPastHero] = useState(false);
 
   const validSlug =
     openSlug && t.projects.items.some((p) => p.slug === openSlug) ? openSlug : null;
@@ -120,7 +122,10 @@ export default function App() {
 
   // 맨 위로 버튼
   useEffect(() => {
-    const onScroll = () => setShowTop(window.scrollY > window.innerHeight * 0.8);
+    const onScroll = () => {
+      setShowTop(window.scrollY > window.innerHeight * 0.8);
+      setPastHero(window.scrollY > 160);
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -132,7 +137,7 @@ export default function App() {
         <a className="skip-link" href="#projects">
           {t.hero.ctaProjects}
         </a>
-        <Navbar />
+        <Navbar showBrand={pastHero} />
         <main>
           <Hero />
           <Glance />

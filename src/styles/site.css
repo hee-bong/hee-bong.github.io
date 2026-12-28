@@ -153,18 +153,13 @@ body {
   white-space: nowrap;
 }
 
-.nav-role {
-  display: none;
-  margin-left: 2px;
-  color: var(--text-secondary);
-  font-weight: 400;
-  font-size: 15px;
+.nav-brand {
+  transition: opacity 0.15s ease, visibility 0.15s ease;
 }
 
-@media (min-width: 600px) {
-  .nav-role {
-    display: inline;
-  }
+.nav-brand.is-hidden {
+  opacity: 0;
+  visibility: hidden;
 }
 
 .nav-links {
@@ -327,7 +322,7 @@ main {
 
 @media (max-width: 599px) {
   .hero {
-    padding-top: calc(var(--nav-h) + 56px);
+    padding-top: calc(var(--nav-h) + 72px);
   }
 }
 

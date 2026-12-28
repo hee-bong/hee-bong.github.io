@@ -1,15 +1,19 @@
 import { useLanguage } from "../../contexts/LanguageContext";
 import { LanguageSelector } from "./LanguageSelector";
 
-export function Navbar() {
+export function Navbar({ showBrand = true }: { showBrand?: boolean }) {
   const { t } = useLanguage();
 
   return (
     <header className="nav">
       <div className="container nav-inner">
-        <a className="nav-brand" href="#top">
+        <a
+          className={`nav-brand${showBrand ? "" : " is-hidden"}`}
+          href="#top"
+          aria-hidden={!showBrand}
+          tabIndex={showBrand ? 0 : -1}
+        >
           <span>{t.hero.name}</span>
-          <span className="nav-role font-en">{t.hero.role}</span>
         </a>
         <div className="nav-right">
           <nav aria-label={t.nav.menuLabel}>
