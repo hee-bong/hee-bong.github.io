@@ -158,6 +158,38 @@ export const ko = {
       ],
     },
   },
+  // 대표 프로젝트 카드의 작은 화면 그림에 쓰는 예시 문구 (실제 데이터 아님)
+  mini: {
+    site: {
+      nav: ["제품", "자료", "문의"],
+      lang: "한국어",
+      langs: ["한국어", "English", "日本語", "Español"],
+      title: "하나의 사이트에서 모든 제품을",
+      products: ["제품 A", "제품 B", "제품 C"],
+    },
+    learn: {
+      title: "과제 진행 상태",
+      steps: ["과제 탐색", "제출", "전문가 검토", "인증서 발급"],
+      done: "완료",
+      badge: "인증 완료",
+    },
+    webinar: {
+      chips: ["설계", "제품 A", "아시아", "입문"],
+      items: [
+        { title: "예시 웨비나 1", meta: "설계, 입문" },
+        { title: "예시 웨비나 2", meta: "설계, 심화" },
+      ],
+    },
+    event: {
+      month: "예시 달력",
+      weekdays: ["일", "월", "화", "수", "목", "금", "토"],
+      selected: 11,
+      items: [
+        { time: "10:00", title: "예시 행사 A" },
+        { time: "14:00", title: "예시 행사 B" },
+      ],
+    },
+  },
   otherProjects: {
     title: "그 밖의 프로젝트",
     items: [
