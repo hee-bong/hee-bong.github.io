@@ -1476,10 +1476,37 @@ main {
   font-weight: 600;
 }
 
-.contact-email {
-  margin-top: 14px !important;
+.contact-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
   font-size: 15px;
+}
+
+.contact-list li + li {
+  margin-top: 12px;
+}
+
+.contact-list .muted {
+  font-size: 13px;
+}
+
+.contact-list .link {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
   overflow-wrap: anywhere;
+}
+
+/* 피드백 형광펜: 글자 아래쪽 절반에만 옅은 초록 */
+.hl {
+  color: inherit;
+  font-weight: 600;
+  background: linear-gradient(
+    transparent 55%,
+    color-mix(in srgb, var(--brand) 30%, transparent) 55%
+  );
+  padding: 0 1px;
 }
 
 /* ===== 푸터 ===== */

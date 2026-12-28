@@ -255,6 +255,16 @@ export const ko = {
     more: "피드백 더 보기",
     less: "접기",
   },
+  // 긴 피드백에서 형광펜으로 강조할 구절 (feedbackData 순서 번호: 원문 그대로의 구절)
+  feedbackHighlights: {
+    0: "새로운 과제나 변화에 대해 두려움 없이 긍정적으로 받아들입니다",
+    2: "가장 많은 영역에서 영향력을 펼치고",
+    3: "지금까지 전달받은 기획안 중에서도 단연 완성도가 높은 기획안",
+    6: "성과 영향에 가장 핵심적인 인물",
+    9: "근거를 가지고 소통함",
+    10: "서로 다른 관점을 조화롭게 수렴하는 능력",
+    12: "설득력 있는 기획을 하는 전문적인 모습",
+  } as Record<number, string>,
   career: {
     title: "경력과 연락처",
     experienceTitle: "경력",
@@ -272,6 +282,8 @@ export const ko = {
     ],
     languages: ["영어 OPIc IH", "프랑스어 DELF B2"],
     contact: "LinkedIn",
+    linkedInLabel: "linkedin.com/in/kimheesung",
+    emailLabel: "이메일",
     email: "dubudubum@gmail.com",
   },
   footer: {

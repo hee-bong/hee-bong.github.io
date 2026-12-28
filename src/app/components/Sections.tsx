@@ -249,15 +249,29 @@ export function HowIWork() {
 }
 
 /* ===== 7. 동료의 이야기 ===== */
+/** 원문은 그대로 두고, 고른 구절에만 형광펜 표시를 합니다. */
+function Marked({ text, mark }: { text: string; mark?: string }) {
+  const at = mark ? text.indexOf(mark) : -1;
+  if (!mark || at < 0) return <>{text}</>;
+  return (
+    <>
+      {text.slice(0, at)}
+      <mark className="hl">{mark}</mark>
+      {text.slice(at + mark.length)}
+    </>
+  );
+}
+
 // 메시지 앱처럼 연도별로 묶은 말풍선. 스크롤하면 하나씩 나타납니다.
 export function Feedback() {
   const { t } = useLanguage();
-  const groups: { year: string; items: string[] }[] = [];
-  for (const f of t.feedbackData) {
+  const groups: { year: string; items: { text: string; mark?: string }[] }[] = [];
+  t.feedbackData.forEach((f, idx) => {
+    const item = { text: f.feedback, mark: t.feedbackHighlights[idx] };
     const last = groups[groups.length - 1];
-    if (last && last.year === f.date) last.items.push(f.feedback);
-    else groups.push({ year: f.date, items: [f.feedback] });
-  }
+    if (last && last.year === f.date) last.items.push(item);
+    else groups.push({ year: f.date, items: [item] });
+  });
 
   return (
     <section className="section" id="feedback" aria-labelledby="feedback-title">
@@ -274,10 +288,12 @@ export function Feedback() {
                 {g.year}
               </Reveal>
               <ul className="chat-list">
-                {g.items.map((text, i) => (
+                {g.items.map((it, i) => (
                   <Reveal as="li" key={i} className="chat-bubble">
                     <blockquote>
-                      <p>{text}</p>
+                      <p>
+                        <Marked text={it.text} mark={it.mark} />
+                      </p>
                     </blockquote>
                   </Reveal>
                 ))}
@@ -375,21 +391,21 @@ export function Career() {
           </Reveal>
           <Reveal className="card career-cell" index={2}>
             <h3>{c.contactTitle}</h3>
-            <a
-              className="btn btn-primary font-en"
-              href={t.hero.linkedInUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              style={{ marginTop: 4 }}
-            >
-              {c.contact}
-              <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
-            </a>
-            <p className="contact-email">
-              <a className="link" href={`mailto:${c.email}`}>
-                {c.email}
-              </a>
-            </p>
+            <ul className="contact-list">
+              <li>
+                <span className="muted">{c.contact}</span>
+                <a className="link" href={t.hero.linkedInUrl} target="_blank" rel="noopener noreferrer">
+                  {c.linkedInLabel}
+                  <ArrowUpRight size={15} strokeWidth={2} aria-hidden="true" />
+                </a>
+              </li>
+              <li>
+                <span className="muted">{c.emailLabel}</span>
+                <a className="link" href={`mailto:${c.email}`}>
+                  {c.email}
+                </a>
+              </li>
+            </ul>
           </Reveal>
         </div>
       </div>
