@@ -53,7 +53,6 @@ export function Hero() {
             ))}
           </span>
         </h1>
-        <p className="hero-sub">{h.sub}</p>
         <div className="hero-actions">
           <a className="btn btn-primary" href="#projects">
             <FilledIcon name="grid" size={18} />
@@ -77,7 +76,7 @@ export function Hero() {
 }
 
 /* ===== 2. 한눈에 보기 ===== */
-// 한눈에 보기 C안: 문장을 크게 쓰고 숫자만 라벤더 면에 담습니다.
+// 한눈에 보기 C안: 문장을 크게 쓰고 숫자만 연한 강조 면에 담습니다.
 // 숫자 면은 80ms 간격으로 하나씩 튀어나오고, 숫자는 0에서 올라갑니다.
 /**
  * 한눈에 보기 한 줄. 세 줄이 따로 반응하면 첫 두 줄은 화면 끝에 걸치자마자 끝나 버려서,

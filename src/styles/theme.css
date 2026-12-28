@@ -4,12 +4,12 @@
   color-scheme: light dark;
   --font-size: 16px;
 
-  /* 사이트 색 (브리프 7번). 글씨와 링크는 --brand(진한 보라),
-     라벤더는 면(--brand-soft)에만, 라벤더 면 위 글씨는 --on-soft. */
-  --brand: #5b34b5;
-  --brand-soft: #e9e3fb;
-  --brand-soft-2: #ddd3f8;
-  --on-soft: #5b34b5;
+  /* 사이트 색: 블랙과 그레이. 강조(버튼, 링크, 선택)는 --brand,
+     연한 강조 면은 --brand-soft, 그 위 글씨는 --on-soft. */
+  --brand: #3f4b5b;
+  --brand-soft: #e9ecef;
+  --brand-soft-2: #dee2e6;
+  --on-soft: #3f4b5b;
   --page: #ffffff;
   --surface: #f2f2f7;
   --text: #000000;
@@ -58,10 +58,10 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --brand: #c4b5fd;
-    --brand-soft: #cfc3f7;
-    --brand-soft-2: #bfb0f3;
-    --on-soft: #4a2a9a;
+    --brand: #c9d1da;
+    --brand-soft: #3a424d;
+    --brand-soft-2: #48525e;
+    --on-soft: #f5f5f7;
     --page: #000000;
     --surface: #1c1c1e;
     --text: #ffffff;
@@ -73,10 +73,10 @@
 
 /* 시스템 설정과 관계없이 다크를 강제할 때 (확인용) */
 .dark {
-  --brand: #c4b5fd;
-  --brand-soft: #cfc3f7;
-  --brand-soft-2: #bfb0f3;
-  --on-soft: #4a2a9a;
+  --brand: #c9d1da;
+  --brand-soft: #3a424d;
+  --brand-soft-2: #48525e;
+  --on-soft: #f5f5f7;
   --page: #000000;
   --surface: #1c1c1e;
   --text: #ffffff;

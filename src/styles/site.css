@@ -285,13 +285,13 @@ main {
 }
 
 .btn-primary {
-  background: var(--brand-soft);
-  color: var(--on-soft);
+  background: var(--brand);
+  color: var(--on-brand);
   font-weight: 600;
 }
 
 .btn-primary:hover {
-  background: var(--brand-soft-2);
+  background: color-mix(in srgb, var(--brand) 86%, var(--text));
 }
 
 .btn-secondary {
@@ -305,7 +305,10 @@ main {
 
 .link {
   color: var(--brand);
-  text-decoration: none;
+  /* 색만으로 구분하기 어려워서 밑줄을 함께 씁니다. */
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
   font-weight: 600;
   transition: color 0.15s ease;
 }
@@ -1580,7 +1583,7 @@ main {
   overflow-wrap: anywhere;
 }
 
-/* 피드백 형광펜: 글자 높이 전체에 파스텔 라벤더 */
+/* 피드백 형광펜: 글자 높이 전체에 연한 강조 면 */
 .hl {
   color: var(--on-soft);
   font-weight: 600;

@@ -7,7 +7,7 @@ export function Navbar({ showBrand = true }: { showBrand?: boolean }) {
   const { t } = useLanguage();
   const barRef = useRef<HTMLSpanElement>(null);
 
-  // 스크롤 진행 막대: 읽은 만큼 위쪽 메뉴 아래 선이 진한 보라로 찹니다.
+  // 스크롤 진행 막대: 읽은 만큼 위쪽 메뉴 아래 선이 강조색으로 찹니다.
   useEffect(() => {
     let raf = 0;
     const update = () => {

@@ -134,14 +134,14 @@
   color: var(--mk-sub);
 }
 
-/* 지금 단계: 이 장에서 하나뿐인 라벤더 면 */
+/* 지금 단계: 이 장에서 하나뿐인 연한 강조 면 */
 .ln-steps li[data-state="now"] {
   background: var(--mk-lav);
   color: var(--mk-on-lav);
 }
 
 .ln-steps li[data-state="now"] .mk-body {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .ln-steps li[data-state="now"] .ln-mark {

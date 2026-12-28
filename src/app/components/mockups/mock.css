@@ -4,15 +4,15 @@
 */
 
 .mk {
-  --mk-bg: #f7f5fc;
+  --mk-bg: #f5f5f7;
   --mk-win: #ffffff;
   --mk-face: #f2f2f7;
   --mk-line: #e2e2e8;
   --mk-text: #1d1d1f;
   --mk-sub: #6c6c70;
-  --mk-lav: #e9e3fb;
-  --mk-on-lav: #5b34b5;
-  --mk-link: #5b34b5;
+  --mk-lav: #e9ecef;
+  --mk-on-lav: #3f4b5b;
+  --mk-link: #3f4b5b;
   --mk-on-solid: #ffffff;
   --mk-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
   --mk-win-line: var(--mk-line);
@@ -34,10 +34,10 @@
   --mk-line: #3a3a3c;
   --mk-text: #f5f5f7;
   --mk-sub: #aeaeb2;
-  --mk-lav: #cfc3f7;
-  --mk-on-lav: #4a2a9a;
-  --mk-link: #c4b5fd;
-  --mk-on-solid: #1c1c1e;
+  --mk-lav: #3a424d;
+  --mk-on-lav: #f5f5f7;
+  --mk-link: #c9d1da;
+  --mk-on-solid: #000000;
   --mk-shadow: none;
 }
 
@@ -49,10 +49,10 @@
     --mk-line: #3a3a3c;
     --mk-text: #f5f5f7;
     --mk-sub: #aeaeb2;
-    --mk-lav: #cfc3f7;
-    --mk-on-lav: #4a2a9a;
-    --mk-link: #c4b5fd;
-    --mk-on-solid: #1c1c1e;
+    --mk-lav: #3a424d;
+    --mk-on-lav: #f5f5f7;
+    --mk-link: #c9d1da;
+    --mk-on-solid: #000000;
     --mk-shadow: none;
   }
 }
@@ -324,11 +324,12 @@
   font-weight: 600;
 }
 
-/* 강조할 한 지점에서만 쓰는 라벤더 칩 */
+/* 강조할 한 지점에서만 쓰는 연한 강조 칩: 면, 테두리, 굵기로 함께 구분 */
 .mk-chip--accent[aria-pressed="true"] {
   background: var(--mk-lav);
-  border-color: var(--mk-lav);
+  border-color: var(--mk-on-lav);
   color: var(--mk-on-lav);
+  font-weight: 700;
 }
 
 /* ---------- 태그 (카드 안의 작은 표시) ---------- */
@@ -467,6 +468,7 @@
 
 .mk-row[aria-selected="true"] {
   background: var(--mk-face);
+  font-weight: 600;
   border-radius: 8px;
   box-shadow: none;
 }

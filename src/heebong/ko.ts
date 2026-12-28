@@ -27,7 +27,6 @@ export const ko = {
     headlineBreakAfter: 0,
     // 모바일에서만 "서비스를" 다음에 줄을 바꿉니다.
     headlineMobileBreakAfter: 3, // 0이면 억지로 줄을 바꾸지 않고 폭에 맞춰 자연스럽게 넘깁니다.
-    sub: "불편하던 일이 당연하게 편해질 때까지 고민합니다.",
     ctaProjects: "프로젝트 보기",
     ctaLinkedIn: "LinkedIn",
     linkedInUrl: "https://www.linkedin.com/in/kimheesung/",

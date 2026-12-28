@@ -147,7 +147,7 @@
 
 /* 고른 언어: 면 없이 굵은 글씨와 체크만 */
 .st-lang-menu li[aria-selected="true"] {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .st-body {

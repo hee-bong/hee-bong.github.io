@@ -108,11 +108,11 @@
   font-weight: 600;
 }
 
-/* 선택한 날: 이 장에서 하나뿐인 라벤더 면 */
+/* 선택한 날: 이 장에서 하나뿐인 연한 강조 면, 굵은 글씨 */
 .ev-day[data-selected="true"] {
   background: var(--mk-lav);
   color: var(--mk-on-lav);
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .ev-legend {
