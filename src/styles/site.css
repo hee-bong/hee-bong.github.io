@@ -1901,7 +1901,7 @@ html.motion-ok .hero-char {
 
 .glance-line {
   padding: 24px 0;
-  font-size: clamp(22px, 1.6vw + 14px, 34px);
+  font-size: clamp(18px, 0.8vw + 14px, 24px);
   line-height: 1.35;
   font-weight: 600;
   letter-spacing: -0.02em;
@@ -1923,26 +1923,19 @@ html.motion-ok .hero-char {
 .glance-pill {
   display: inline-flex;
   align-items: baseline;
-  gap: 2px;
-  padding: 0 14px;
-  margin-right: 8px;
-  border-radius: 14px;
+  gap: 0;
+  padding: 2px 10px;
+  margin-right: 6px;
+  border-radius: 10px;
   background: var(--brand-soft);
   color: var(--on-soft);
   font-variant-numeric: tabular-nums;
   vertical-align: baseline;
 }
 
-.glance-pill .glance-big {
-  display: inline;
-  font-size: 1.7em;
-  font-weight: 800;
-  line-height: 1.25;
-  letter-spacing: -0.03em;
-}
-
+/* 알약 안에서는 숫자와 단위를 같은 크기, 같은 굵기로 */
+.glance-pill .glance-big,
 .glance-pill .glance-unit {
-  font-size: 0.9em;
   font-weight: 700;
 }
 
