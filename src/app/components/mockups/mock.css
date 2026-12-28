@@ -196,13 +196,14 @@
   left: 16px;
 }
 
+/* 예시 화면 표시: 주소 칸(36px) 안에서 위아래 8px씩 숨 쉴 틈을 두는 작은 표시 */
 .mk-sample {
   display: inline-flex;
   align-items: center;
-  height: 24px;
+  height: 20px;
   padding: 0 8px;
-  border-radius: 6px;
-  border: 1px solid var(--mk-line);
+  border-radius: 999px;
+  background: var(--mk-face);
   font-size: 12px;
   line-height: 16px;
   font-weight: 500;
