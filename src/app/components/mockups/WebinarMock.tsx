@@ -1,7 +1,7 @@
 /**
  * 프로젝트 3. 웨비나 콘텐츠 플랫폼 개편.
  * 강조할 한 지점: 선택한 조건 칩 2개가 놓인 줄 (라벤더 면은 이 두 칩뿐).
- * 카드의 난이도와 태그는 선택한 조건(문서 기초, 입문)과 맞춥니다. 조회 수, 별점, 순위는 넣지 않습니다.
+ * 카드의 난이도와 태그는 선택한 조건(교량, 입문)과 맞춥니다. 조회 수, 별점, 순위는 넣지 않습니다.
  */
 import { ChevronDown, Clock, Play, X } from "lucide-react";
 import {
@@ -17,24 +17,24 @@ import {
 } from "./Mock";
 import "./webinar.css";
 
-const NAV = ["웨비나", "서식", "활용 사례", "지원"];
-const NAV_THUMB = ["웨비나", "서식", "지원"];
+const NAV = ["웨비나", "제품", "활용 사례", "지원"];
+const NAV_THUMB = ["웨비나", "제품", "지원"];
 
 type Video = { title: string; speaker: string; minutes: number; series?: string };
 const VIDEOS: Video[] = [
-  { title: "새 문서 서식 처음 만들기", speaker: "연사 A", minutes: 24, series: "기초 1강" },
-  { title: "표 넣고 다듬는 기본기", speaker: "연사 B", minutes: 31, series: "기초 2강" },
-  { title: "목차 자동으로 만들기", speaker: "연사 C", minutes: 18, series: "기초 3강" },
+  { title: "교량 모델링 시작하기", speaker: "연사 A", minutes: 24, series: "교량" },
+  { title: "교량에 작용하는 하중", speaker: "연사 B", minutes: 31, series: "교량" },
+  { title: "교량 해석 결과 읽기", speaker: "연사 C", minutes: 18, series: "교량" },
 ];
 const SIMILAR: Video[] = [
-  { title: "회의록 서식 꾸미기", speaker: "연사 A", minutes: 22 },
-  { title: "문서 공유 설정하기", speaker: "연사 D", minutes: 15 },
+  { title: "교량 설계 순서 이해하기", speaker: "연사 A", minutes: 22 },
+  { title: "교량 모델 점검하기", speaker: "연사 D", minutes: 15 },
 ];
 
 function Chips() {
   return (
     <div className="wb-chips">
-      {["문서 기초", "입문"].map((c) => (
+      {["교량", "입문"].map((c) => (
         <span key={c} className="mk-chip mk-chip--accent" aria-pressed="true">
           {c}
           <X size={16} strokeWidth={1.5} absoluteStrokeWidth aria-label={`${c} 조건 빼기`} />
@@ -58,7 +58,7 @@ function VideoCard({ v, poster }: { v: Video; poster: number }) {
       </span>
       <span className="wb-tags">
         <Tag>입문</Tag>
-        <Tag>문서 기초</Tag>
+        <Tag>교량</Tag>
       </span>
     </li>
   );
@@ -86,7 +86,7 @@ function FilterGroup({ name, items, open }: { name: string; items?: { label: str
 }
 
 export const WEBINAR_ALT =
-  "분야, 제품, 지역, 난이도 필터에서 문서 기초와 입문을 고르면 조건에 맞는 영상 3개가 나오고, 아래에 비슷한 주제의 영상 2개가 이어지는 예시 화면.";
+  "분야, 제품, 지역, 난이도 필터에서 교량과 입문을 고르면 조건에 맞는 영상 3개가 나오고, 아래에 비슷한 주제의 영상 2개가 이어지는 예시 화면.";
 
 export function WebinarDetail({ theme }: { theme?: MockTheme }) {
   return (
@@ -95,14 +95,14 @@ export function WebinarDetail({ theme }: { theme?: MockTheme }) {
       <div className="wb-body">
         <div className="wb-intro">
           <h3 className="mk-title">원하는 시간에 다시 보는 웨비나</h3>
-          <p className="mk-body wb-sub">문서 작성 도구를 주제별로 배우는 다시보기 영상을 모았어요.</p>
+          <p className="mk-body wb-sub">구조 설계를 주제별로 배우는 다시보기 영상을 모았습니다.</p>
         </div>
         <div className="wb-main" data-mk-stack>
           <div className="wb-filters" data-mk-hide-narrow>
             <FilterGroup
               name="분야"
               open
-              items={[{ label: "문서 기초", on: true }, { label: "표와 차트" }]}
+              items={[{ label: "교량", on: true }, { label: "건축" }]}
             />
             <FilterGroup name="제품" open={false} />
             <FilterGroup name="지역" open={false} />
@@ -142,7 +142,7 @@ export function WebinarDetail({ theme }: { theme?: MockTheme }) {
   );
 }
 
-export const WEBINAR_THUMB_ALT = "문서 기초와 입문 두 조건을 고르자 그에 맞는 영상 카드 두 개가 보이는 예시 화면.";
+export const WEBINAR_THUMB_ALT = "교량과 입문 두 조건을 고르자 그에 맞는 영상 카드 두 개가 보이는 예시 화면.";
 
 export function WebinarThumb({ theme }: { theme?: MockTheme }) {
   return (

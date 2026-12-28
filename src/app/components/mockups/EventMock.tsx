@@ -19,8 +19,8 @@ import {
 } from "./Mock";
 import "./event.css";
 
-const NAV = ["서식", "활용 사례", "행사", "지원"];
-const NAV_THUMB = ["서식", "행사", "지원"];
+const NAV = ["제품", "활용 사례", "행사", "지원"];
+const NAV_THUMB = ["제품", "행사", "지원"];
 const EVENT_DAYS = new Set([4, 11, 18, 24]);
 const TODAY = 11;
 const SELECTED = 18;
@@ -29,14 +29,14 @@ const WEEKDAYS = ["월", "화", "수", "목", "금", "토", "일"];
 type Ev = { day: number; wd: string; name: string; place: string; kind: StatusKind; status: string };
 
 const ON_SELECTED: Ev[] = [
-  { day: 18, wd: "목", name: "회의록 서식 워크숍", place: "지역 A, 워크숍", kind: "upcoming", status: "예정" },
+  { day: 18, wd: "목", name: "교량 설계 워크숍", place: "지역 A, 워크숍", kind: "upcoming", status: "예정" },
   { day: 18, wd: "목", name: "제품 A 활용 세미나", place: "온라인, 세미나", kind: "upcoming", status: "예정" },
 ];
 
 const OTHERS: Ev[] = [
-  { day: 11, wd: "목", name: "문서 기초 교육", place: "지역 B", kind: "live", status: "진행 중" },
+  { day: 11, wd: "목", name: "구조 해석 기초 교육", place: "지역 B", kind: "live", status: "진행 중" },
   { day: 24, wd: "수", name: "제품 A 신기능 설명회", place: "온라인", kind: "upcoming", status: "예정" },
-  { day: 4, wd: "목", name: "서식 공유 모임", place: "지역 A", kind: "ended", status: "종료" },
+  { day: 4, wd: "목", name: "사용자 교류 모임", place: "지역 A", kind: "ended", status: "종료" },
 ];
 
 /** 2026년 6월, 월요일 시작. 1일이 월요일이라 앞 빈칸 없음. */

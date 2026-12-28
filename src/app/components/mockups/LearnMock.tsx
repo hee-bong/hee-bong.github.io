@@ -7,8 +7,8 @@ import { Award, Check, ChevronRight, FileText } from "lucide-react";
 import { Button, DetailCanvas, Icon, MockNav, type MockTheme, ThumbCanvas } from "./Mock";
 import "./learn.css";
 
-const NAV = ["과제", "퀴즈", "코스", "내 학습"];
-const NAV_THUMB = ["과제", "코스", "내 학습"];
+const NAV = ["과제", "내 학습"];
+const NAV_THUMB = ["과제", "내 학습"];
 
 type Step = { name: string; date?: string; state: "done" | "now" | "todo" };
 const STEPS: Step[] = [
@@ -18,7 +18,7 @@ const STEPS: Step[] = [
   { name: "인증서 발급", state: "todo" },
 ];
 
-const CONDITIONS = ["회의 정보 칸을 넣었어요", "결정 사항과 할 일을 나눴어요", "PDF로 저장해 올렸어요"];
+const CONDITIONS = ["해석 모델을 만들었어요", "하중 조건을 넣었어요", "결과를 PDF로 정리했어요"];
 
 function Steps() {
   return (
@@ -44,13 +44,13 @@ function Certificate({ corner = false }: { corner?: boolean }) {
     <div className={`ln-cert${corner ? " ln-cert--corner" : ""}`}>
       <Icon as={Award} size={20} />
       <span className="mk-section">인증서</span>
-      <span className="mk-body">회의록 양식 만들기</span>
+      <span className="mk-body">단순한 보 구조 해석하기</span>
     </div>
   );
 }
 
 export const LEARN_ALT =
-  "회의록 양식 만들기 과제의 완료 조건과 제출한 파일 옆에 과제 시작, 제출 완료, 전문가 검토 중, 인증서 발급 네 단계가 세로로 이어지고, 검토를 통과하면 발급될 인증서가 테두리로 보이는 예시 화면.";
+  "단순한 보 구조 해석하기 과제의 완료 조건과 제출한 파일 옆에 과제 시작, 제출 완료, 전문가 검토 중, 인증서 발급 네 단계가 세로로 이어지고, 검토를 통과하면 발급될 인증서가 테두리로 보이는 예시 화면.";
 
 export function LearnDetail({ theme }: { theme?: MockTheme }) {
   return (
@@ -61,10 +61,10 @@ export function LearnDetail({ theme }: { theme?: MockTheme }) {
           <span className="ln-crumb mk-meta">
             과제
             <Icon as={ChevronRight} />
-            문서 서식
+            구조 해석
           </span>
-          <h3 className="mk-title">회의록 양식 만들기</h3>
-          <p className="mk-body ln-sub">팀 회의에서 바로 쓸 수 있는 회의록 양식을 만들어 제출해요.</p>
+          <h3 className="mk-title">단순한 보 구조 해석하기</h3>
+          <p className="mk-body ln-sub">간단한 보를 모델링하고 해석 결과를 정리해 제출합니다.</p>
           <div className="ln-block">
             <span className="mk-section">완료 조건</span>
             <ul className="ln-conds">
@@ -83,7 +83,7 @@ export function LearnDetail({ theme }: { theme?: MockTheme }) {
             <div className="ln-file mk-card">
               <Icon as={FileText} size={20} />
               <span className="ln-file-text">
-                <span className="mk-body ln-file-name">meeting-notes.pdf</span>
+                <span className="mk-body ln-file-name">report-sample.pdf</span>
                 <span className="mk-meta mk-num">6월 18일 제출</span>
               </span>
               <Button kind="quiet">파일 보기</Button>

@@ -3,7 +3,7 @@
  * 강조할 한 지점: 큰 창의 국가별 안내 영역 (라벤더 면은 이 영역 하나뿐).
  * 국가별 내용은 접속 위치에 따라 자동으로 바뀝니다. 국가 선택 버튼, 지도, 지구본, 국기는 쓰지 않습니다.
  */
-import { ArrowRight, Check, ChevronDown, FileText, Languages, MapPin } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Languages, Layers, MapPin } from "lucide-react";
 import { Button, DetailCanvas, Icon, MockNav, type MockTheme, ThumbCanvas } from "./Mock";
 import "./site-mock.css";
 
@@ -11,9 +11,9 @@ const NAV = ["제품", "활용 사례", "자료", "지원"];
 const NAV_THUMB = ["제품", "자료", "지원"];
 const LANGS = ["한국어", "English", "日本語", "Español"];
 const PRODUCTS = [
-  { name: "제품 A", text: "문서를 쓰는 기본 도구" },
-  { name: "제품 B", text: "함께 고치는 공동 편집" },
-  { name: "제품 C", text: "자주 쓰는 서식 모음" },
+  { name: "제품 A", text: "건물 구조 설계" },
+  { name: "제품 B", text: "교량 구조 설계" },
+  { name: "제품 C", text: "지반 해석" },
 ];
 
 /** 통합 전: 배치가 제각각인 작은 회색 창 8개. 글자 대신 회색 막대를 쓰는 유일한 곳입니다. */
@@ -88,8 +88,8 @@ function RegionNotice({ big = false }: { big?: boolean }) {
         <Icon as={MapPin} />
         <span className="mk-section">접속 국가 A에 맞춘 안내</span>
       </span>
-      <p className="mk-body">이 나라의 판매처와 교육 일정을 보여 드려요.</p>
-      {big && <span className="mk-body st-notice-link">가까운 판매처 보기</span>}
+      <p className="mk-body">이 나라에서 볼 수 있는 제품과 콘텐츠를 보여 줍니다.</p>
+      {big && <span className="mk-body st-notice-link">제품 보기</span>}
     </div>
   );
 }
@@ -107,7 +107,7 @@ export function SiteDetail({ theme }: { theme?: MockTheme }) {
       overlay={
         <div className="st-overlay mk-card" data-mk-overlay>
           <span className="mk-section">접속 국가 B에서는</span>
-          <p className="mk-body">같은 자리에 국가 B의 판매처와 문의 창구가 나와요.</p>
+          <p className="mk-body">같은 자리에 국가 B에 맞는 제품과 콘텐츠가 나옵니다.</p>
         </div>
       }
     >
@@ -134,7 +134,7 @@ export function SiteDetail({ theme }: { theme?: MockTheme }) {
         <ul className="st-products" data-mk-stack>
           {PRODUCTS.map((p) => (
             <li key={p.name} className="mk-card st-product">
-              <Icon as={FileText} size={20} />
+              <Icon as={Layers} size={20} />
               <span className="mk-section">{p.name}</span>
               <span className="mk-body st-sub">{p.text}</span>
             </li>
