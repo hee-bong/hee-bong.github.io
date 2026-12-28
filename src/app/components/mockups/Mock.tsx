@@ -3,7 +3,7 @@
  * 네 프로젝트의 썸네일(480x320)과 상세 화면(960x600)이 모두 이 부품만 씁니다.
  */
 import type { CSSProperties, ReactNode } from "react";
-import { Check, ChevronDown, Search, type LucideIcon } from "lucide-react";
+import { Check, ChevronDown, Search, type MockIcon } from "./icons";
 import "./mock.css";
 
 export type MockTheme = "light" | "dark" | "system";
@@ -11,14 +11,12 @@ export type MockTheme = "light" | "dark" | "system";
 const SAMPLE = "예시 화면";
 export const MOCK_CAPTION = "이해를 돕기 위해 새로 만든 예시 화면입니다.";
 
-/** 선 아이콘. 굵기 1.5px, 크기 16px 또는 20px만 씁니다. */
-export function Icon({ as: As, size = 16, label }: { as: LucideIcon; size?: 16 | 20; label?: string }) {
+/** 채운 아이콘. 크기 16px 또는 20px만 씁니다. */
+export function Icon({ as: As, size = 16, label }: { as: MockIcon; size?: 16 | 20; label?: string }) {
   return (
     <As
       className="mk-icon"
       size={size}
-      strokeWidth={1.5}
-      absoluteStrokeWidth
       aria-hidden={label ? undefined : true}
       aria-label={label}
     />
@@ -147,7 +145,7 @@ export function Button({
   children,
 }: {
   kind?: "primary" | "secondary" | "quiet";
-  icon?: LucideIcon;
+  icon?: MockIcon;
   children: ReactNode;
 }) {
   return (
@@ -214,7 +212,7 @@ export function Select({
 export function CheckItem({ checked = false, children }: { checked?: boolean; children: ReactNode }) {
   return (
     <li className="mk-check" aria-checked={checked}>
-      <span className="mk-box">{checked && <Check size={12} strokeWidth={2} aria-hidden="true" />}</span>
+      <span className="mk-box">{checked && <Check size={12} aria-hidden />}</span>
       {children}
     </li>
   );

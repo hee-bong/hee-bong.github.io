@@ -3,7 +3,7 @@
  * 강조할 한 지점: 큰 창의 국가별 안내 영역 (라벤더 면은 이 영역 하나뿐).
  * 국가별 내용은 접속 위치에 따라 자동으로 바뀝니다. 국가 선택 버튼, 지도, 지구본, 국기는 쓰지 않습니다.
  */
-import { ArrowRight, Check, ChevronDown, Languages, Layers, MapPin } from "lucide-react";
+import { ArrowRight, Check, ChevronDown, Languages, Layers, MapPin } from "./icons";
 import { Button, DetailCanvas, Icon, MockNav, type MockTheme, ThumbCanvas } from "./Mock";
 import "./site-mock.css";
 

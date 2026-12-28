@@ -1,6 +1,6 @@
 /**
  * 사이트 아이콘은 채운 모양(Filled)으로 통일합니다. Material Icons의 기본 Filled 세트를 씁니다.
- * 예시 화면(mockups) 안의 아이콘은 시각화 브리프대로 Lucide 선 아이콘을 그대로 씁니다.
+ * 예시 화면(mockups) 안의 아이콘도 같은 채운 모양을 씁니다(mockups/icons.tsx).
  */
 import type { CSSProperties } from "react";
 import AlternateEmail from "@mui/icons-material/AlternateEmail";

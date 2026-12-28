@@ -99,8 +99,28 @@
   padding: 8px 12px;
 }
 
+/* 카드 안 위계: 제목(16px, 굵게) > 연사와 길이(12px, 회색) > 태그(12px, 테두리만) */
+.wb-poster {
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.wb-poster-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: var(--mk-win);
+  color: var(--mk-text);
+}
+
 .wb-card-title {
-  font-weight: 500;
+  font-size: 16px;
+  line-height: 22px;
+  font-weight: 700;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -123,6 +143,14 @@
   display: flex;
   gap: 4px;
   padding: 0 4px;
+}
+
+.wb-tags .mk-tag {
+  height: 20px;
+  padding: 0 6px;
+  background: transparent;
+  border: 1px solid var(--mk-line);
+  color: var(--mk-sub);
 }
 
 .wb-similar {

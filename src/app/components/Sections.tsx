@@ -26,6 +26,12 @@ export function Hero() {
   const words = h.headline.split(" ");
   return (
     <section className="hero" aria-labelledby="hero-title">
+      {/* 물결 원: 오른쪽 위 모서리에 중심을 둔 원을 띠 다섯 개로 나눠 4분의 1만 보이게 합니다. */}
+      <div className="hero-ripple" aria-hidden="true">
+        {[0, 1, 2, 3, 4].map((n) => (
+          <span key={n} className="hero-ring" style={{ ["--n" as string]: n }} />
+        ))}
+      </div>
       <div className="container">
         <h1 id="hero-title" className="hero-title">
           <span className="sr-only">{h.headline}</span>
@@ -76,26 +82,33 @@ export function Hero() {
 /* ===== 2. 한눈에 보기 ===== */
 // 한눈에 보기 C안: 문장을 크게 쓰고 숫자만 라벤더 면에 담습니다.
 // 숫자 면은 80ms 간격으로 하나씩 튀어나오고, 숫자는 0에서 올라갑니다.
+/**
+ * 한눈에 보기 한 줄. 세 줄이 따로 반응하면 첫 두 줄은 화면 끝에 걸치자마자 끝나 버려서,
+ * 목록 전체가 화면 안쪽까지 들어왔을 때 한 번에 시작하고 줄마다 0.35초씩 늦게 나타납니다.
+ */
+const GLANCE_STEP = 350;
+
 function GlanceItem({
   num,
   unit,
   full,
   index,
+  inView,
 }: {
   num: number;
   unit: string;
   full: string;
   index: number;
+  inView: boolean;
 }) {
-  const [ref, inView] = useInView<HTMLLIElement>();
-  const value = useCountUp(num, inView);
+  const delay = index * GLANCE_STEP;
+  const value = useCountUp(num, inView, delay + 200);
   const head = `${num}${unit}`;
   const rest = full.startsWith(head) ? full.slice(head.length) : ` ${full}`;
   return (
     <li
-      ref={ref}
       className={`glance-line reveal${inView ? " is-in" : ""}`}
-      style={{ ["--d" as string]: `${index * 80}ms` }}
+      style={{ ["--d" as string]: `${delay}ms` }}
     >
       <span className="sr-only">{full}</span>
       <span aria-hidden="true">
@@ -111,6 +124,7 @@ function GlanceItem({
 
 export function Glance() {
   const { t } = useLanguage();
+  const [listRef, listIn] = useInView<HTMLUListElement>("0px 0px -30% 0px");
   return (
     <section className="section" id="glance" aria-labelledby="glance-title">
       <div className="container">
@@ -119,9 +133,9 @@ export function Glance() {
             {t.glance.title}
           </h2>
         </Reveal>
-        <ul className="glance-lines">
+        <ul className="glance-lines" ref={listRef}>
           {t.glance.items.map((g, i) => (
-            <GlanceItem key={i} index={i} num={g.num} unit={g.unit} full={g.full} />
+            <GlanceItem key={i} index={i} num={g.num} unit={g.unit} full={g.full} inView={listIn} />
           ))}
         </ul>
       </div>

@@ -3,7 +3,7 @@
  * 강조할 한 지점: "전문가 검토 중" 단계 (라벤더 면은 이 단계 하나뿐).
  * 점수, 순위, 완료율, "다시 제출" 버튼은 넣지 않습니다.
  */
-import { Award, Check, ChevronRight, FileText } from "lucide-react";
+import { Award, Check, ChevronRight, FileText } from "./icons";
 import { Button, DetailCanvas, Icon, MockNav, type MockTheme, ThumbCanvas } from "./Mock";
 import "./learn.css";
 
@@ -26,7 +26,7 @@ function Steps() {
       {STEPS.map((s) => (
         <li key={s.name} data-state={s.state}>
           <span className="ln-mark" aria-hidden="true">
-            {s.state === "done" && <Check size={12} strokeWidth={2} />}
+            {s.state === "done" && <Check size={12} aria-hidden />}
           </span>
           <span className="ln-step-text">
             <span className="mk-body">{s.name}</span>
@@ -71,7 +71,7 @@ export function LearnDetail({ theme }: { theme?: MockTheme }) {
               {CONDITIONS.map((c) => (
                 <li key={c} className="mk-body">
                   <span className="ln-cond-mark">
-                    <Check size={12} strokeWidth={2} aria-hidden="true" />
+                    <Check size={12} aria-hidden />
                   </span>
                   {c}
                 </li>

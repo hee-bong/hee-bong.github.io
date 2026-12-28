@@ -3,7 +3,7 @@
  * 강조할 한 지점: 선택한 조건 칩 2개가 놓인 줄 (라벤더 면은 이 두 칩뿐).
  * 카드의 난이도와 태그는 선택한 조건(교량, 입문)과 맞춥니다. 조회 수, 별점, 순위는 넣지 않습니다.
  */
-import { ChevronDown, Clock, Play, X } from "lucide-react";
+import { ChevronDown, Clock, Play, X } from "./icons";
 import {
   Button,
   CheckItem,
@@ -11,7 +11,6 @@ import {
   Icon,
   MockNav,
   type MockTheme,
-  Poster,
   Tag,
   ThumbCanvas,
 } from "./Mock";
@@ -37,7 +36,7 @@ function Chips() {
       {["교량", "입문"].map((c) => (
         <span key={c} className="mk-chip mk-chip--accent" aria-pressed="true">
           {c}
-          <X size={16} strokeWidth={1.5} absoluteStrokeWidth aria-label={`${c} 조건 빼기`} />
+          <X size={16} aria-label={`${c} 조건 빼기`} />
         </span>
       ))}
     </div>
@@ -47,7 +46,12 @@ function Chips() {
 function VideoCard({ v, poster }: { v: Video; poster: number }) {
   return (
     <li className="mk-card wb-card">
-      <Poster title={v.series ?? ""} height={poster} />
+      {/* 표지에는 글자 없이 재생 표시만 둡니다. 제목이 카드에서 가장 눈에 띄게 하려는 것입니다. */}
+      <div className="mk-poster wb-poster" style={{ height: poster }}>
+        <span className="wb-poster-play">
+          <Icon as={Play} size={20} />
+        </span>
+      </div>
       <span className="mk-body wb-card-title">{v.title}</span>
       <span className="wb-card-meta mk-meta">
         <span>{v.speaker}</span>

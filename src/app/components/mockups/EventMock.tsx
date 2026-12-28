@@ -3,7 +3,7 @@
  * 강조할 한 지점: 캘린더에서 선택한 18일 (라벤더 면은 이 칸 하나뿐).
  * 2026년 6월: 1일 월요일, 30일 화요일. 오늘 11일(목), 선택 18일(목).
  */
-import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "./icons";
 import {
   Button,
   DetailCanvas,
