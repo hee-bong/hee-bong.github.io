@@ -362,6 +362,10 @@ main {
 }
 
 @media (max-width: 599px) {
+  .site .hero-title {
+    font-size: clamp(24px, 7.2vw, 34px);
+  }
+
   .hero-meta {
     font-size: 15px;
     gap: 2px 8px;

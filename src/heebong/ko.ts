@@ -23,6 +23,8 @@ export const ko = {
     name: "김희성",
     nameEn: "Hee Sung Kim",
     headline: "글로벌 사용자의 경험에서 마찰을 해소하는 PM입니다.",
+    // 한 줄 소개를 두 줄로 나눌 위치 (앞에서 몇 번째 단어 뒤에서 줄바꿈)
+    headlineBreakAfter: 3,
     sub: "여러 나라에서 쓰는 웹 서비스를 기획하고, 출시한 뒤의 운영까지 맡고 있습니다.",
     ctaProjects: "프로젝트 보기",
     ctaLinkedIn: "LinkedIn",

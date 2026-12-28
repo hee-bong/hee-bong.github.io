@@ -59,7 +59,11 @@ export function Hero() {
                     </span>
                   ))}
                 </span>
-                {wi < words.length - 1 ? " " : null}
+                {wi === h.headlineBreakAfter - 1 ? (
+                  <br />
+                ) : wi < words.length - 1 ? (
+                  " "
+                ) : null}
               </span>
             ))}
           </span>
