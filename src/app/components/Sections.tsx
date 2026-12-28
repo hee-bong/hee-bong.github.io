@@ -113,10 +113,10 @@ function GlanceItem({
       <span className="sr-only">{full}</span>
       <span aria-hidden="true">
         <span className="glance-pill">
-          {value}
-          {unit}
+          <span className="glance-big">{value}</span>
+          <span className="glance-unit">{unit}</span>
         </span>
-        {rest}
+        <span className="glance-rest">{rest}</span>
       </span>
     </li>
   );

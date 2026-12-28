@@ -1915,15 +1915,40 @@ html.motion-ok .hero-char {
   padding-top: 8px;
 }
 
+/* 강약: 숫자는 크고 굵게, 단위는 중간, 나머지 문장은 가늘고 회색으로 */
+.glance-line {
+  display: block;
+}
+
 .glance-pill {
-  display: inline-block;
-  padding: 0 12px;
-  margin-right: 2px;
-  border-radius: 12px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  padding: 0 14px;
+  margin-right: 8px;
+  border-radius: 14px;
   background: var(--brand-soft);
   color: var(--on-soft);
-  font-weight: 700;
   font-variant-numeric: tabular-nums;
+  vertical-align: baseline;
+}
+
+.glance-pill .glance-big {
+  display: inline;
+  font-size: 1.7em;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.glance-pill .glance-unit {
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+.glance-rest {
+  font-weight: 500;
+  color: var(--text-secondary);
 }
 
 /* 숫자 면이 80ms 간격으로 튀어나옵니다. 스크립트가 있고 동작 줄이기를 끄지 않았을 때만. */
