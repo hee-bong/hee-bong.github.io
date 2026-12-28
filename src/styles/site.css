@@ -148,9 +148,23 @@ body {
   gap: 8px;
   color: var(--text);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 17px;
   white-space: nowrap;
+}
+
+.nav-role {
+  display: none;
+  margin-left: 2px;
+  color: var(--text-secondary);
+  font-weight: 400;
+  font-size: 15px;
+}
+
+@media (min-width: 600px) {
+  .nav-role {
+    display: inline;
+  }
 }
 
 .nav-mark {
@@ -261,14 +275,14 @@ main {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 48px;
-  padding: 0 22px;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
   border-radius: 999px;
   border: 0;
   font: inherit;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 15px;
+  font-weight: 500;
   text-decoration: none;
   cursor: pointer;
   transition: color 0.15s ease, background-color 0.15s ease;
@@ -323,23 +337,34 @@ main {
   }
 }
 
-.hero-role {
-  display: inline-block;
-  font-size: 17px;
-  font-weight: 600;
-  color: var(--brand);
+/* 이름, 영문 이름, 직무를 한 줄에 */
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  font-size: 19px;
+  line-height: 1.4;
 }
 
 .hero-name {
-  margin-top: 8px !important;
-  font-size: 20px;
-  font-weight: 600;
+  font-weight: 700;
 }
 
-.hero-name .font-en {
-  margin-left: 6px;
+.hero-name-en {
   color: var(--text-secondary);
   font-weight: 500;
+}
+
+.hero-divider {
+  width: 1px;
+  height: 16px;
+  background: var(--hairline);
+}
+
+.hero-role {
+  color: var(--brand);
+  font-weight: 600;
 }
 
 .hero-title {
@@ -378,47 +403,63 @@ main {
 /* ===== 한눈에 보기 ===== */
 .glance {
   display: grid;
-  gap: 12px;
   grid-template-columns: 1fr;
+}
+
+.glance-item {
+  padding: 24px 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.glance-item:last-child {
+  border-bottom: 1px solid var(--hairline);
 }
 
 @media (min-width: 720px) {
   .glance {
     grid-template-columns: repeat(3, 1fr);
   }
-}
 
-.glance-item {
-  padding: 28px;
-}
+  .glance-item,
+  .glance-item:last-child {
+    padding: 8px 28px 8px 28px;
+    border: 0;
+    border-left: 1px solid var(--hairline);
+  }
 
-.glance-dot {
-  display: block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: var(--brand);
-  margin-bottom: 20px;
-}
-
-.glance-text {
-  font-size: 19px;
-  line-height: 1.45;
+  .glance-item:first-child {
+    padding-left: 0;
+    border-left: 0;
+  }
 }
 
 .glance-num {
-  display: inline;
-  font-size: clamp(40px, 2vw + 30px, 52px);
+  display: block;
+  font-size: clamp(48px, 2.4vw + 36px, 64px);
   font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   font-variant-numeric: tabular-nums;
 }
 
 .glance-num .unit {
-  font-size: 0.55em;
+  font-size: 0.5em;
+  font-weight: 600;
   letter-spacing: -0.01em;
+  margin-left: 4px;
+}
+
+.glance-num .plus {
+  color: var(--brand);
+  font-size: 0.6em;
   margin-left: 2px;
+}
+
+.glance-label {
+  display: block;
+  margin-top: 10px;
+  font-size: 17px;
+  color: var(--text-secondary);
 }
 
 /* ===== 대표 프로젝트 ===== */
@@ -459,10 +500,11 @@ main {
 
 .project-visual {
   position: relative;
-  height: 168px;
+  height: 184px;
   display: flex;
-  align-items: flex-end;
-  padding: 24px 28px;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 28px;
   background: linear-gradient(
     140deg,
     color-mix(in srgb, var(--brand) 34%, var(--surface)) 0%,
@@ -471,15 +513,17 @@ main {
   );
 }
 
-.project-visual svg {
-  color: var(--brand);
+.card-art {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
 }
 
 .project-body {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 4px 28px 28px;
+  padding: 24px 28px 28px;
   flex: 1;
 }
 

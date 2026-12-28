@@ -30,10 +30,11 @@ export const ko = {
   },
   glance: {
     title: "한눈에 보기",
+    // 화면에는 큰 숫자와 짧은 설명으로, 화면 읽기 도구에는 full 문장으로 읽힙니다.
     items: [
-      { num: 5, unit: "년", rest: " 넘게 글로벌 웹 서비스를 기획" },
-      { num: 10, unit: "개국 이상", rest: "의 해외 법인과 요구를 조율" },
-      { num: 4, unit: "개 언어", rest: "로 운영하는 브랜드 사이트를 기획" },
+      { num: 5, unit: "년", plus: true, label: "글로벌 웹 서비스 기획", full: "5년 넘게 글로벌 웹 서비스를 기획" },
+      { num: 10, unit: "개국", plus: true, label: "해외 법인과 요구 조율", full: "10개국 이상의 해외 법인과 요구를 조율" },
+      { num: 4, unit: "개 언어", plus: false, label: "브랜드 사이트 운영 기획", full: "4개 언어로 운영하는 브랜드 사이트를 기획" },
     ],
   },
   projects: {

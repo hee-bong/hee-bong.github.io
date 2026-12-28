@@ -12,6 +12,7 @@ export function Navbar() {
             ✱
           </span>
           <span>{t.hero.name}</span>
+          <span className="nav-role font-en">{t.hero.role}</span>
         </a>
         <div className="nav-right">
           <nav aria-label={t.nav.menuLabel}>

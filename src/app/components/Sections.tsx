@@ -38,10 +38,11 @@ export function Hero() {
   return (
     <section className="hero" aria-labelledby="hero-title">
       <div className="container">
-        <p className="hero-role font-en">{h.role}</p>
-        <p className="hero-name">
-          {h.name}
-          <span className="font-en">{h.nameEn}</span>
+        <p className="hero-meta">
+          <span className="hero-name">{h.name}</span>
+          <span className="hero-name-en font-en">{h.nameEn}</span>
+          <span className="hero-divider" aria-hidden="true" />
+          <span className="hero-role font-en">{h.role}</span>
         </p>
         <h1 id="hero-title" className="hero-title">
           <span className="sr-only">{h.headline}</span>
@@ -89,12 +90,16 @@ export function Hero() {
 function GlanceItem({
   num,
   unit,
-  rest,
+  plus,
+  label,
+  full,
   index,
 }: {
   num: number;
   unit: string;
-  rest: string;
+  plus: boolean;
+  label: string;
+  full: string;
   index: number;
 }) {
   const [ref, inView] = useInView<HTMLLIElement>();
@@ -102,24 +107,18 @@ function GlanceItem({
   return (
     <li
       ref={ref}
-      className={`card glance-item reveal${inView ? " is-in" : ""}`}
+      className={`glance-item reveal${inView ? " is-in" : ""}`}
       style={{ ["--d" as string]: `${index * 80}ms` }}
     >
-      <span className="glance-dot" aria-hidden="true" />
-      <p className="glance-text">
-        <span className="sr-only">
-          {num}
-          {unit}
-          {rest}
+      <span className="sr-only">{full}</span>
+      <span aria-hidden="true">
+        <span className="glance-num">
+          {value}
+          <span className="unit">{unit}</span>
+          {plus ? <span className="plus">+</span> : null}
         </span>
-        <span aria-hidden="true">
-          <span className="glance-num">
-            {value}
-            <span className="unit">{unit}</span>
-          </span>
-          {rest}
-        </span>
-      </p>
+        <span className="glance-label">{label}</span>
+      </span>
     </li>
   );
 }
@@ -145,6 +144,90 @@ export function Glance() {
 }
 
 /* ===== 3. 대표 프로젝트 ===== */
+const S = {
+  brand: { fill: "var(--brand)" },
+  page: { fill: "var(--page)" },
+  line: { stroke: "var(--brand)", strokeOpacity: 0.35, strokeWidth: 2, fill: "none" },
+};
+
+/** 카드 그라데이션 안의 작은 그림. 상세 화면의 그림을 줄인 모양입니다. */
+function CardArt({ kind }: { kind: string }) {
+  let body = null;
+  if (kind === "merge") {
+    const dots = [
+      [34, 30], [70, 52], [28, 82], [84, 96], [46, 118], [104, 24], [110, 128],
+    ];
+    body = (
+      <>
+        {dots.map(([x, y], i) => (
+          <line key={`l${i}`} x1={x} y1={y} x2={190} y2={76} style={S.line} />
+        ))}
+        {dots.map(([x, y], i) => (
+          <circle key={`d${i}`} cx={x} cy={y} r={8} style={S.page} />
+        ))}
+        <rect x={190} y={46} width={100} height={60} rx={18} style={S.brand} />
+        <rect x={210} y={66} width={44} height={6} rx={3} style={S.page} />
+        <rect x={210} y={80} width={60} height={6} rx={3} style={S.page} opacity={0.6} />
+      </>
+    );
+  } else if (kind === "flow") {
+    const xs = [40, 120, 200, 280];
+    body = (
+      <>
+        <line x1={40} y1={76} x2={280} y2={76} style={S.line} />
+        {xs.map((x, i) =>
+          i === xs.length - 1 ? (
+            <circle key={x} cx={x} cy={76} r={20} style={S.brand} />
+          ) : (
+            <circle key={x} cx={x} cy={76} r={16} style={S.page} />
+          ),
+        )}
+        <path d="M271 76 l6 6 l12 -12" fill="none" stroke="var(--on-brand)" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    );
+  } else if (kind === "filter") {
+    const chips = [
+      [20, 56],
+      [84, 48],
+      [140, 64],
+      [212, 52],
+    ];
+    body = (
+      <>
+        {chips.map(([x, w], i) => (
+          <rect key={x} x={x} y={26} width={w} height={22} rx={11} style={i === 1 ? S.brand : S.page} />
+        ))}
+        {[64, 90, 116].map((y, i) => (
+          <rect key={y} x={20} y={y} width={[244, 200, 160][i]} height={16} rx={8} style={S.page} opacity={1 - i * 0.25} />
+        ))}
+      </>
+    );
+  } else {
+    const cells = [];
+    for (let r = 0; r < 4; r++) {
+      for (let c = 0; c < 7; c++) {
+        const k = r * 7 + c;
+        cells.push(
+          <circle
+            key={k}
+            cx={70 + c * 30}
+            cy={28 + r * 30}
+            r={k === 16 ? 11 : 6}
+            style={k === 16 ? S.brand : S.page}
+            opacity={k === 16 ? 1 : [4, 9, 23].includes(k) ? 1 : 0.6}
+          />,
+        );
+      }
+    }
+    body = <>{cells}</>;
+  }
+  return (
+    <svg className="card-art icon-pop" viewBox="0 0 320 152" focusable="false">
+      {body}
+    </svg>
+  );
+}
+
 export function Projects({
   onOpen,
 }: {
@@ -173,7 +256,7 @@ export function Projects({
                 }}
               >
                 <div className="project-visual" aria-hidden="true">
-                  <Icon name={p.icon} size={48} />
+                  <CardArt kind={p.figure} />
                 </div>
                 <div className="project-body">
                   <span className="project-period">{p.period}</span>
