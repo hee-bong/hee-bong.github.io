@@ -2,9 +2,6 @@
   예시 화면(목업) 전용 스타일. 사이트 색과 섞이지 않게 .mk 안에서만 씁니다.
   라이트, 다크는 data-mock-theme가 있으면 그것을, 없으면 시스템 설정을 따릅니다.
 */
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.2.5/latin-400.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.2.5/latin-500.css");
-@import url("https://cdn.jsdelivr.net/npm/@fontsource/dm-sans@5.2.5/latin-600.css");
 
 .mk {
   --mk-bg: #f7f5fc;
@@ -20,8 +17,8 @@
   --mk-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 12px 32px rgba(0, 0, 0, 0.08);
   --mk-win-line: var(--mk-line);
 
-  /* 영문과 숫자는 DM Sans, 한글은 Pretendard로 넘어갑니다. */
-  font-family: "DM Sans", "Pretendard Variable", Pretendard, system-ui, sans-serif;
+  /* 사이트와 같이 Pretendard 하나만 씁니다. */
+  font-family: Pretendard, "Pretendard Variable", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   color: var(--mk-text);
   letter-spacing: 0;
   -webkit-font-smoothing: antialiased;
