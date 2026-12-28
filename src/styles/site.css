@@ -1279,7 +1279,8 @@ main {
 }
 
 /* 선 없이: 회사마다 둥근 칸 하나, 그 안의 프로젝트는 간격으로만 나눕니다. */
-.other-list {
+/* .site ul의 padding: 0보다 우선하도록 .site를 붙입니다. */
+.site .other-list {
   display: grid;
   gap: 24px;
   padding: 24px 28px;
