@@ -1274,15 +1274,18 @@ main {
   color: var(--text-secondary);
 }
 
+/* 선 없이: 회사마다 둥근 칸 하나, 그 안의 프로젝트는 간격으로만 나눕니다. */
+.other-list {
+  display: grid;
+  gap: 24px;
+  padding: 24px 28px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
 .other-list li {
   display: grid;
   gap: 4px;
-  padding: 20px 0;
-  border-top: 1px solid var(--hairline);
-}
-
-.other-list li:last-child {
-  border-bottom: 1px solid var(--hairline);
 }
 
 @media (min-width: 720px) {
@@ -2095,5 +2098,46 @@ html.motion-ok .chat-bubble:not(.is-typing) blockquote {
 
   .site .chat-dots {
     font-size: 16px;
+  }
+}
+
+/* 모바일: 경력 줄은 회사와 기간을 한 줄에, 직무는 그 아래 작은 회색 글자로 */
+@media (max-width: 599px) {
+  .site .timeline-label {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 2px 12px;
+  }
+
+  .site .timeline-role {
+    display: block;
+    font-size: 14px;
+    color: var(--text-secondary);
+  }
+
+  .site .timeline-name {
+    display: contents;
+  }
+
+  .site .timeline-name strong {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .site .timeline-label .muted {
+    grid-column: 2;
+    grid-row: 1;
+    white-space: nowrap;
+  }
+
+  .site .timeline-role {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .site .other-list {
+    padding: 20px;
+    gap: 20px;
   }
 }

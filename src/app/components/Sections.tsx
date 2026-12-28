@@ -414,9 +414,9 @@ export function Career() {
               return (
                 <li key={r.company}>
                   <div className="timeline-label">
-                    <span>
+                    <span className="timeline-name">
                       <strong>{r.company}</strong>{" "}
-                      <span className="font-en">{r.role}</span>
+                      <span className="timeline-role font-en">{r.role}</span>
                     </span>
                     <span className="muted">
                       {r.start}-{r.end ?? c.present}
