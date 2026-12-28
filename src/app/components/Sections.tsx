@@ -148,7 +148,7 @@ export function Glance() {
 
 /* ===== 3. 대표 프로젝트 ===== */
 const C = {
-  win: { fill: "var(--page)", stroke: "var(--hairline)", strokeWidth: 1 },
+  win: { fill: "var(--page)" },
   gray: { fill: "var(--surface)" },
   line: { fill: "var(--hairline)" },
   brand: { fill: "var(--brand)" },
