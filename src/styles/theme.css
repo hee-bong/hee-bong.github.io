@@ -10,6 +10,7 @@
   --brand-soft: #e9ecef;
   --brand-soft-2: #dee2e6;
   --on-soft: #3f4b5b;
+  --hl: #c4cbd3;
   --page: #ffffff;
   --surface: #f2f2f7;
   --text: #000000;
@@ -62,6 +63,7 @@
     --brand-soft: #3a424d;
     --brand-soft-2: #48525e;
     --on-soft: #f5f5f7;
+    --hl: #525d6a;
     --page: #000000;
     --surface: #1c1c1e;
     --text: #ffffff;
@@ -77,6 +79,7 @@
   --brand-soft: #3a424d;
   --brand-soft-2: #48525e;
   --on-soft: #f5f5f7;
+  --hl: #525d6a;
   --page: #000000;
   --surface: #1c1c1e;
   --text: #ffffff;

@@ -1585,9 +1585,10 @@ main {
 
 /* 피드백 형광펜: 글자 높이 전체에 연한 강조 면 */
 .hl {
-  color: var(--on-soft);
-  font-weight: 600;
-  background: var(--brand-soft);
+  /* 말풍선(회색 면) 위라서 연한 강조 면보다 한 단계 진한 회색과 굵은 글씨로 */
+  color: var(--text);
+  font-weight: 700;
+  background: var(--hl);
   padding: 1px 3px;
   border-radius: 4px;
   -webkit-box-decoration-break: clone;
