@@ -1484,8 +1484,9 @@ main {
   padding: 20px 12px;
 }
 
+/* 제목은 아래 칸들의 왼쪽 끝과 같은 선에서 시작합니다. */
 .career-cell h3 {
-  padding: 0 12px;
+  padding: 0;
 }
 
 .career-cell h3 {
@@ -1507,6 +1508,8 @@ main {
 
 .cell-head svg {
   color: var(--brand);
+  /* 아이콘 그림 안쪽 여백(약 2px)만큼 당겨서, 보이는 모양이 칸 끝에 맞게 */
+  margin-left: -2px;
 }
 
 .lang-list li {
