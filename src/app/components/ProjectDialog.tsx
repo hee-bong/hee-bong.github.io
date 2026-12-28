@@ -64,6 +64,13 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
       fill: "backwards",
     });
     backdrop.animate([{ opacity: 0 }, { opacity: 1 }], { duration: DURATION, easing: "ease-out" });
+    // 닫기 버튼은 패널이 늘어나는 동안 함께 찌그러지지 않도록, 자리를 잡은 뒤에 나타납니다.
+    closeRef.current?.animate([{ opacity: 0 }, { opacity: 1 }], {
+      duration: 150,
+      delay: from ? DURATION - 50 : 0,
+      easing: "ease-out",
+      fill: "backwards",
+    });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -79,6 +86,8 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
     const to = origin && document.contains(origin) ? flipFrom(origin, panel) : null;
     const content = panel.querySelector<HTMLElement>(".dialog-content");
     content?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: "forwards" });
+    // 닫기 버튼은 패널이 줄어들기 전에 먼저 사라져, 찌그러진 모양이 보이지 않게 합니다.
+    closeRef.current?.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 80, fill: "forwards" });
     const anim = panel.animate(
       [
         { transform: "none", opacity: 1 },

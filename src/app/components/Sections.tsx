@@ -8,14 +8,10 @@ import {
   AtSign,
   Globe,
   GraduationCap,
-  House,
   Languages,
   Layers,
-  Receipt,
   Ruler,
   Search,
-  Trophy,
-  Utensils,
 } from "lucide-react";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { Reveal, useCountUp, useInView } from "../lib/motion";
@@ -29,10 +25,6 @@ const ICONS = {
   layers: Layers,
   search: Search,
   ruler: Ruler,
-  home: House,
-  receipt: Receipt,
-  utensils: Utensils,
-  trophy: Trophy,
 } as const;
 
 /** 대표 프로젝트 카드의 예시 화면 (480x320) */
@@ -222,17 +214,25 @@ export function OtherProjects() {
             {t.otherProjects.title}
           </h2>
         </Reveal>
-        <Reveal as="ul" className="other-list">
-          {t.otherProjects.items.map((o) => (
-            <li key={o.name}>
-              <h3 className="other-name">
-                {o.name}
-                <span className="other-period">{o.period}</span>
-              </h3>
-              <p>{o.text}</p>
-            </li>
-          ))}
-        </Reveal>
+        {/* 회사별로 묶어 보여 줍니다. 순서는 문구 파일에 적힌 순서를 따릅니다. */}
+        {Array.from(new Set(t.otherProjects.items.map((o) => o.company))).map((company) => (
+          <Reveal key={company} className="other-group">
+            <h3 className="other-company">{company}</h3>
+            <ul className="other-list">
+              {t.otherProjects.items
+                .filter((o) => o.company === company)
+                .map((o) => (
+                  <li key={o.name}>
+                    <h4 className="other-name">
+                      {o.name}
+                      <span className="other-period">{o.period}</span>
+                    </h4>
+                    <p>{o.text}</p>
+                  </li>
+                ))}
+            </ul>
+          </Reveal>
+        ))}
       </div>
     </section>
   );
@@ -255,33 +255,6 @@ export function HowIWork() {
               <Icon name={w.icon} size={36} />
               <h3 className="work-lead">{w.lead}</h3>
               <p className="work-example">{w.example}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
-
-/* ===== 6. 개인 프로젝트 ===== */
-export function Personal() {
-  const { t } = useLanguage();
-  const pp = t.personal;
-  return (
-    <section className="section" id="personal" aria-labelledby="personal-title">
-      <div className="container">
-        <Reveal className="section-head">
-          <h2 id="personal-title" className="section-title">
-            {pp.title}
-          </h2>
-          <p className="section-lead">{pp.lead}</p>
-        </Reveal>
-        <ul className="personal-grid">
-          {pp.items.map((x, i) => (
-            <Reveal as="li" key={x.name} index={i} className="card personal-card">
-              <Icon name={x.icon} size={28} />
-              <h3 className="personal-name">{x.name}</h3>
-              <p className="personal-text">{x.text}</p>
             </Reveal>
           ))}
         </ul>

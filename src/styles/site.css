@@ -1234,6 +1234,17 @@ main {
 }
 
 /* ===== 그 밖의 프로젝트 ===== */
+.other-group + .other-group {
+  margin-top: 40px;
+}
+
+.other-company {
+  margin-bottom: 12px !important;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
 .other-list li {
   display: grid;
   gap: 4px;
@@ -1435,8 +1446,13 @@ main {
   }
 }
 
+/* 안에 작은 카드가 있으니 바깥 여백은 좁게 두고, 제목은 작은 카드의 글자와 줄을 맞춥니다. */
 .career-cell {
-  padding: 24px 28px;
+  padding: 20px 12px;
+}
+
+.career-cell h3 {
+  padding: 0 12px;
 }
 
 .career-cell h3 {
@@ -1745,44 +1761,6 @@ html.motion-ok .hero-char {
     font-size: 15px;
     color: var(--text);
   }
-}
-
-/* ===== 6. 개인 프로젝트 ===== */
-.personal-grid {
-  display: grid;
-  gap: 16px;
-  grid-template-columns: 1fr;
-}
-
-@media (min-width: 720px) {
-  .personal-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 20px;
-  }
-}
-
-.personal-card {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding: 28px;
-}
-
-.personal-card svg {
-  color: var(--brand);
-  margin-bottom: 8px;
-}
-
-.personal-name {
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.35;
-}
-
-.personal-text {
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--text-secondary);
 }
 
 /* 동료의 이야기 더 보기 */

@@ -22,9 +22,9 @@ export const ko = {
     role: "Product Manager",
     name: "김희성",
     nameEn: "Hee Sung Kim",
-    headline: "글로벌 사용자의 경험에서 마찰을 해소하는 PM입니다.",
+    headline: "글로벌 웹 서비스를 기획합니다.",
     // 한 줄 소개를 두 줄로 나눌 위치 (앞에서 몇 번째 단어 뒤에서 줄바꿈)
-    headlineBreakAfter: 3,
+    headlineBreakAfter: 0, // 0이면 억지로 줄을 바꾸지 않고 폭에 맞춰 자연스럽게 넘깁니다.
     sub: "여러 나라에서 쓰는 웹 서비스를 기획하고, 출시한 뒤의 운영까지 맡고 있습니다.",
     ctaProjects: "프로젝트 보기",
     ctaLinkedIn: "LinkedIn",
@@ -195,28 +195,33 @@ export const ko = {
     title: "그 밖의 프로젝트",
     items: [
       {
+        company: "마이다스아이티",
         name: "통합 계정 전환",
         period: "2022.11-2023.07",
         text: "서비스마다 다르던 로그인 계정을 이메일 하나로 바꾸고, 사용자 유형별 전환 경로와 안내를 설계했습니다.",
       },
       {
+        company: "마이다스아이티",
         name: "전사 운영 도구",
         period: "2022.07-2023.07",
         text: "회원과 상품, 약관을 한곳에서 관리하는 내부 도구를 기획했습니다.",
       },
       {
+        company: "마이다스아이티",
         name: "엔지니어 커뮤니티",
         period: "2024.09-2026.02",
         text: "구조 엔지니어 60명 이상의 리서치를 바탕으로 경력을 보여 주는 포트폴리오 기능과 AI 콘텐츠 추천 시나리오를 기획했고, 베타 단계까지 진행했습니다.",
       },
       {
+        company: "마이다스아이티",
         name: "참여형 캠페인 개선",
         period: "2026.10",
         text: "방문 데이터를 분석해 개선안 열 가지를 제안하고 직접 반영했습니다.",
       },
       {
+        company: "엘라고코리아",
         name: "Amazon France 마켓 운영",
-        period: "2020.05-2021.05, 엘라고코리아",
+        period: "2020.05-2021.05",
         text: "광고와 프로모션, 상품 정보를 관리하고 현지 인플루언서와 영어, 프랑스어로 협업했습니다.",
       },
     ],
@@ -240,16 +245,6 @@ export const ko = {
         lead: "결과를 보기 전에 기준을 정합니다.",
         example: "행사 페이지를 배포하기 전에 가설과 판정 기준을 적고, 4주 뒤 그대로 평가했습니다.",
       },
-    ],
-  },
-  personal: {
-    title: "개인 프로젝트",
-    lead: "기획과 판단 기준은 제가 정하고, 화면 구현과 데이터 정리는 AI와 함께했습니다.",
-    items: [
-      { icon: "home", name: "내 집 마련의 꿈", text: "청약 공고를 비교하고 결정하는 보드" },
-      { icon: "receipt", name: "remind tokyo", text: "여행 지출을 기록하는 장부" },
-      { icon: "utensils", name: "This Much", text: "먹은 것을 기록하는 식단 앱" },
-      { icon: "trophy", name: "내가해냄", text: "해낸 일을 모아 보는 기록 대시보드" },
     ],
   },
   feedback: {
