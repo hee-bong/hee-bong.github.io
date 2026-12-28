@@ -324,105 +324,9 @@ main {
 }
 
 /* ===== 첫 화면 ===== */
-/* 물결 원이 첫 화면 아래 섹션까지 이어지도록 첫 화면에서는 자르지 않고,
-   페이지 전체에서 옆으로 넘치는 부분만 자릅니다. 원은 모든 글자와 칸보다 뒤에 깔립니다. */
-.site {
-  position: relative;
-  isolation: isolate;
-  overflow-x: clip;
-}
-
 .hero {
   position: relative;
   padding: calc(var(--nav-h) + 96px) 0 0;
-}
-
-.hero > .container {
-  position: relative;
-  z-index: 1;
-}
-
-/*
- * 첫 화면 배경: 물결 원.
- * 중심이 오른쪽 위 모서리라서 원의 4분의 1만 보입니다. 띠 다섯 개는 경계가 또렷하고,
- * 바깥 띠가 가장 연합니다. 회색 소개 문장은 가장 연한 바깥 띠(대비 4.84)까지만 겹치도록
- * 반지름을 화면 폭에 맞춰 줄입니다. 진한 안쪽 띠 위에는 진한 제목 글자만 지나갑니다.
- */
-.hero-ripple {
-  --r: clamp(200px, 48vw, 640px);
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 0;
-  height: 0;
-  z-index: -1;
-  pointer-events: none;
-}
-
-/* 모바일: 원을 크게. 회색 소개 문장은 바깥 두 띠(대비 4.55 이상)까지만 겹칩니다. */
-@media (max-width: 599px) {
-  .hero-ripple {
-    --r: 82vw;
-  }
-}
-
-.hero-ring {
-  --size: calc(var(--r) * 2 * (1 - var(--n) * 0.2));
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: var(--size);
-  height: var(--size);
-  border-radius: 50%;
-  transform: translate(50%, -50%);
-}
-
-.hero-ring:nth-child(1) { background: #f7f5fd; }
-.hero-ring:nth-child(2) { background: #f1edfc; }
-.hero-ring:nth-child(3) { background: #ebe5fb; }
-.hero-ring:nth-child(4) { background: #e3dbf9; }
-.hero-ring:nth-child(5) { background: #dcd2f7; }
-
-.dark .hero-ring:nth-child(1),
-:root[data-theme="dark"] .hero-ring:nth-child(1) { background: rgba(207, 195, 247, 0.06); }
-.dark .hero-ring:nth-child(2),
-:root[data-theme="dark"] .hero-ring:nth-child(2) { background: rgba(207, 195, 247, 0.09); }
-.dark .hero-ring:nth-child(3),
-:root[data-theme="dark"] .hero-ring:nth-child(3) { background: rgba(207, 195, 247, 0.13); }
-.dark .hero-ring:nth-child(4),
-:root[data-theme="dark"] .hero-ring:nth-child(4) { background: rgba(207, 195, 247, 0.17); }
-.dark .hero-ring:nth-child(5),
-:root[data-theme="dark"] .hero-ring:nth-child(5) { background: rgba(207, 195, 247, 0.22); }
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .hero-ring:nth-child(1) { background: rgba(207, 195, 247, 0.06); }
-  :root:not([data-theme="light"]) .hero-ring:nth-child(2) { background: rgba(207, 195, 247, 0.09); }
-  :root:not([data-theme="light"]) .hero-ring:nth-child(3) { background: rgba(207, 195, 247, 0.13); }
-  :root:not([data-theme="light"]) .hero-ring:nth-child(4) { background: rgba(207, 195, 247, 0.17); }
-  :root:not([data-theme="light"]) .hero-ring:nth-child(5) { background: rgba(207, 195, 247, 0.22); }
-}
-
-/* 페이지를 열면 바깥 띠부터 차례로 퍼지며 자리를 잡고 멈춥니다. 한 번만. */
-@keyframes hero-ripple-in {
-  from {
-    transform: translate(50%, -50%) scale(0.6);
-    opacity: 0;
-  }
-  to {
-    transform: translate(50%, -50%);
-    opacity: 1;
-  }
-}
-
-html.motion-ok .hero-ring {
-  animation: hero-ripple-in 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-  animation-delay: calc(var(--n) * 120ms);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.motion-ok .hero-ring {
-    animation: none;
-  }
 }
 
 @media (max-width: 599px) {
@@ -1499,6 +1403,7 @@ html.motion-ok .hero-ring {
   position: absolute;
   top: 0;
   transform: translateX(-50%);
+  white-space: nowrap;
 }
 
 .timeline-axis span:first-child {
@@ -2079,4 +1984,65 @@ html.motion-ok .hero-char {
 .edu-fr {
   font-size: 14px;
   color: var(--text-secondary);
+}
+
+/*
+ * ===== 모바일 글자 크기: 다섯 단계로만 =====
+ * 28 첫 화면 제목 / 24 섹션과 상세 제목 / 18 카드 제목과 강조 문장 / 16 본문 / 14 기간, 라벨 같은 보조 글자
+ * 예시 화면(mockups) 안의 글자는 따로 정해져 있어 여기서 바꾸지 않습니다.
+ */
+@media (max-width: 599px) {
+  .site .hero-title {
+    font-size: 28px;
+  }
+
+  .site .section-title,
+  .site .dialog-title {
+    font-size: 24px;
+  }
+
+  .site .project-title,
+  .site .glance-line,
+  .site .work-lead,
+  .site .dialog-summary,
+  .site .section-lead {
+    font-size: 18px;
+  }
+
+  .site,
+  .site .nav-brand,
+  .site .hero-sub,
+  .site .btn,
+  .site .chat-bubble blockquote,
+  .site .contact-list li,
+  .site .other-company,
+  .site .fig-flow li {
+    font-size: 16px;
+  }
+
+  .site .nav-role,
+  .site .project-period,
+  .site .other-period,
+  .site .chat-date,
+  .site .timeline-axis,
+  .site .timeline-label .muted,
+  .site .career-cell h3,
+  .site .cert,
+  .site .contact-list .muted,
+  .site .edu-fr,
+  .site .dialog-block h3,
+  .site .footer {
+    font-size: 14px;
+  }
+
+  /* 경력 축: 좁은 화면에서는 두 해에 하나씩만 */
+  .site .timeline-axis .is-odd {
+    display: none;
+  }
+
+  /* 연락처와 바닥글 사이 간격 줄이기 */
+  .site .footer {
+    margin-top: 48px;
+    padding: 24px 0 32px;
+  }
 }

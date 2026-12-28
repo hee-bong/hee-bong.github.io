@@ -26,12 +26,6 @@ export function Hero() {
   const words = h.headline.split(" ");
   return (
     <section className="hero" aria-labelledby="hero-title">
-      {/* 물결 원: 오른쪽 위 모서리에 중심을 둔 원을 띠 다섯 개로 나눠 4분의 1만 보이게 합니다. */}
-      <div className="hero-ripple" aria-hidden="true">
-        {[0, 1, 2, 3, 4].map((n) => (
-          <span key={n} className="hero-ring" style={{ ["--n" as string]: n }} />
-        ))}
-      </div>
       <div className="container">
         <h1 id="hero-title" className="hero-title">
           <span className="sr-only">{h.headline}</span>
@@ -382,8 +376,8 @@ export function Career() {
         <Reveal className="card timeline">
           <h3 className="sr-only">{c.experienceTitle}</h3>
           <div className="timeline-axis" aria-hidden="true">
-            {years.map((y) => (
-              <span key={y} style={{ left: `${pos(y)}%` }}>
+            {years.map((y, i) => (
+              <span key={y} className={i % 2 ? "is-odd" : undefined} style={{ left: `${pos(y)}%` }}>
                 {y}
               </span>
             ))}

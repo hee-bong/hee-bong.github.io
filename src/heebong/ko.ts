@@ -25,7 +25,7 @@ export const ko = {
     headline: "글로벌 웹 서비스를 기획합니다.",
     // 한 줄 소개를 두 줄로 나눌 위치 (앞에서 몇 번째 단어 뒤에서 줄바꿈)
     headlineBreakAfter: 0, // 0이면 억지로 줄을 바꾸지 않고 폭에 맞춰 자연스럽게 넘깁니다.
-    sub: "불편하던 일이 당연하게 편해지는 순간을 좋아합니다.",
+    sub: "불편하던 일이 당연하게 편해질 때까지 고민합니다.",
     ctaProjects: "프로젝트 보기",
     ctaLinkedIn: "LinkedIn",
     linkedInUrl: "https://www.linkedin.com/in/kimheesung/",
