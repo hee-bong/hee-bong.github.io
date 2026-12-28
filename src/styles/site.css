@@ -359,6 +359,13 @@ main {
   pointer-events: none;
 }
 
+/* 모바일: 원을 크게. 회색 소개 문장은 바깥 두 띠(대비 4.55 이상)까지만 겹칩니다. */
+@media (max-width: 599px) {
+  .hero-ripple {
+    --r: 82vw;
+  }
+}
+
 .hero-ring {
   --size: calc(var(--r) * 2 * (1 - var(--n) * 0.2));
   position: absolute;
