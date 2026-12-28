@@ -280,7 +280,10 @@ export const ko = {
       { school: "한국외국어대학교", detail: "프랑스어통번역, 경영학 이중전공" },
       { school: "프랑스 리옹 2대학교", detail: "교환학생" },
     ],
-    languages: ["영어 OPIc IH", "프랑스어 DELF B2"],
+    languages: [
+      { lang: "영어", cert: "OPIc IH" },
+      { lang: "프랑스어", cert: "DELF B2" },
+    ],
     contact: "LinkedIn",
     linkedInLabel: "linkedin.com/in/kimheesung",
     emailLabel: "이메일",

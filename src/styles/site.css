@@ -1463,13 +1463,53 @@ main {
   margin-top: 4px;
 }
 
+.cell-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cell-head svg {
+  color: var(--brand);
+}
+
+.lang-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--page);
+}
+
+.lang-list li + li {
+  margin-top: 8px;
+}
+
+.cert {
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.edu-list li,
+.contact-list li {
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--page);
+}
+
 .edu-list li {
   display: flex;
   flex-direction: column;
 }
 
-.edu-list li + li {
-  margin-top: 12px;
+.edu-list li + li,
+.contact-list li + li {
+  margin-top: 8px;
 }
 
 .edu-list strong {
@@ -1481,10 +1521,6 @@ main {
   flex-direction: column;
   gap: 2px;
   font-size: 15px;
-}
-
-.contact-list li + li {
-  margin-top: 12px;
 }
 
 .contact-list .muted {

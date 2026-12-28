@@ -5,7 +5,10 @@ import {
   BadgeCheck,
   CalendarDays,
   CirclePlay,
+  AtSign,
   Globe,
+  GraduationCap,
+  Languages,
   Layers,
   Ruler,
   Search,
@@ -371,7 +374,10 @@ export function Career() {
 
         <div className="career-grid">
           <Reveal className="card career-cell" index={0}>
-            <h3>{c.educationTitle}</h3>
+            <h3 className="cell-head">
+              <GraduationCap size={18} strokeWidth={1.75} aria-hidden="true" />
+              {c.educationTitle}
+            </h3>
             <ul className="edu-list">
               {c.education.map((e) => (
                 <li key={e.school}>
@@ -382,15 +388,24 @@ export function Career() {
             </ul>
           </Reveal>
           <Reveal className="card career-cell" index={1}>
-            <h3>{c.languagesTitle}</h3>
-            <ul>
+            <h3 className="cell-head">
+              <Languages size={18} strokeWidth={1.75} aria-hidden="true" />
+              {c.languagesTitle}
+            </h3>
+            <ul className="lang-list">
               {c.languages.map((l) => (
-                <li key={l}>{l}</li>
+                <li key={l.lang}>
+                  <span>{l.lang}</span>
+                  <span className="cert font-en">{l.cert}</span>
+                </li>
               ))}
             </ul>
           </Reveal>
           <Reveal className="card career-cell" index={2}>
-            <h3>{c.contactTitle}</h3>
+            <h3 className="cell-head">
+              <AtSign size={18} strokeWidth={1.75} aria-hidden="true" />
+              {c.contactTitle}
+            </h3>
             <ul className="contact-list">
               <li>
                 <span className="muted">{c.contact}</span>
