@@ -3,6 +3,7 @@
  * - 칸이 기준 너비보다 넓으면 원래 크기 그대로 둡니다.
  * - 좁으면 비율을 지킨 채 줄입니다.
  * - fluidBelow보다 좁으면 줄이지 않고 그대로 넣어, 예시 화면이 모바일 배치로 바뀌게 합니다.
+ * - minScale이 있으면 그보다 작게 줄이지 않고, 넘치는 오른쪽은 잘라 냅니다(썸네일용).
  */
 import { type ReactNode, useLayoutEffect, useRef, useState } from "react";
 
@@ -10,11 +11,13 @@ export function Scaled({
   width,
   height,
   fluidBelow,
+  minScale,
   children,
 }: {
   width: number;
   height: number;
   fluidBelow?: number;
+  minScale?: number;
   children: ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
@@ -32,7 +35,8 @@ export function Scaled({
   }, []);
 
   const fluid = fluidBelow !== undefined && w !== null && w < fluidBelow;
-  const scale = w === null ? 1 : Math.min(1, w / width);
+  const fit = w === null ? 1 : Math.min(1, w / width);
+  const scale = minScale ? Math.max(minScale, fit) : fit;
 
   return (
     <div ref={ref} className="mk-scaled" style={fluid ? undefined : { height: height * scale }}>

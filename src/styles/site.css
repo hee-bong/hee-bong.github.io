@@ -1793,10 +1793,9 @@ html.motion-ok .hero-char {
   }
 
   .site .hero-sub {
-    margin-top: 16px !important;
-    /* 390px 화면에서 27자가 한 줄에 들어가는 크기(약 14px). 더 넓으면 15px */
-    font-size: min(15px, 3.6vw);
-    letter-spacing: -0.01em;
+    /* 모바일: 제목과 붙여서 한 덩어리로, 글자는 읽기 편한 16px (좁은 화면에서는 두 줄로 고르게) */
+    margin-top: 8px !important;
+    font-size: 16px;
     line-height: 1.55;
   }
 

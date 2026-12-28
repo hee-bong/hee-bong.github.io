@@ -172,7 +172,7 @@ export function Projects({
                 }}
               >
                 <div className="project-visual" aria-hidden="true">
-                  <Scaled width={480} height={320}>
+                  <Scaled width={480} height={320} minScale={0.85}>
                     {THUMBS[p.slug]?.()}
                   </Scaled>
                 </div>
