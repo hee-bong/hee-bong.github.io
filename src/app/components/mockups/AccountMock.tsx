@@ -7,28 +7,22 @@
 import { ArrowDown, ArrowRight, Check, Info, Mail, UserId } from "./icons";
 import { Button, DetailCanvas, Icon, MockNav, type MockTheme, ThumbCanvas } from "./Mock";
 import "./account.css";
+import { MOCK_TEXT, useMockText } from "./text";
 
-const NAV = ["내 계정", "고객 지원"];
-
-const BEFORE = { label: "전환 전", name: "기존 아이디", value: "sample01" };
-const AFTER = { label: "전환 후", name: "이메일 계정", value: "sample@example.com" };
-
-type Step = { name: string; state: "done" | "now" | "todo" };
-const STEPS: Step[] = [
-  { name: "기존 로그인", state: "done" },
-  { name: "인증과 전환", state: "now" },
-  { name: "로그인 완료", state: "todo" },
-];
+const BEFORE_VALUE = "sample01";
+const AFTER_VALUE = "sample@example.com";
+const STEP_STATES = ["done", "now", "todo"] as const;
 
 function Steps() {
+  const a = useMockText().account;
   return (
-    <ol className="ac-steps" aria-label="전환 단계">
-      {STEPS.map((s, k) => (
-        <li key={s.name} data-state={s.state} aria-current={s.state === "now" ? "step" : undefined}>
+    <ol className="ac-steps" aria-label={a.stepsLabel}>
+      {a.steps.map((name, k) => (
+        <li key={name} data-state={STEP_STATES[k]} aria-current={STEP_STATES[k] === "now" ? "step" : undefined}>
           <span className="ac-mark mk-num" aria-hidden="true">
-            {s.state === "done" ? <Check size={12} aria-hidden /> : k + 1}
+            {STEP_STATES[k] === "done" ? <Check size={12} aria-hidden /> : k + 1}
           </span>
-          <span className="mk-body ac-step-name">{s.name}</span>
+          <span className="mk-body ac-step-name">{name}</span>
         </li>
       ))}
     </ol>
@@ -37,7 +31,8 @@ function Steps() {
 
 /** 입력 칸 모양: 위에 이름표, 아래에 아이콘과 값이 든 칸. 강조 면은 "전환 후" 칸에만 씁니다. */
 function IdBox({ kind, big = false }: { kind: "before" | "after"; big?: boolean }) {
-  const d = kind === "before" ? BEFORE : AFTER;
+  const a = useMockText().account;
+  const d = kind === "before" ? { ...a.before, value: BEFORE_VALUE } : { ...a.after, value: AFTER_VALUE };
   return (
     <div className={`ac-field${big ? " ac-field--big" : ""}`} data-kind={kind}>
       <span className="ac-label">
@@ -53,16 +48,16 @@ function IdBox({ kind, big = false }: { kind: "before" | "after"; big?: boolean 
   );
 }
 
-export const ACCOUNT_ALT =
-  "이메일 계정으로 전환 페이지. 위쪽에 기존 로그인 완료, 인증과 전환 지금 단계, 로그인 완료 세 단계가 있고, 가운데에 전환 전 기존 아이디 sample01과 전환 후 이메일 계정 sample@example.com이 화살표를 사이에 두고 나란히 있으며, 아래에 전환 기간에는 기존 아이디로도 로그인할 수 있다는 안내와 이메일 계정으로 전환 버튼이 있는 예시 화면.";
+export const ACCOUNT_ALT = MOCK_TEXT.ko.account.alt;
 
 export function AccountDetail({ theme }: { theme?: MockTheme }) {
+  const a = useMockText().account;
   return (
-    <DetailCanvas theme={theme} label={ACCOUNT_ALT}>
-      <MockNav items={NAV} current="내 계정" />
+    <DetailCanvas theme={theme} label={a.alt}>
+      <MockNav items={a.nav} current={a.nav[0]} />
       <div className="ac-body">
         <Steps />
-        <h3 className="mk-title">이메일 계정으로 전환</h3>
+        <h3 className="mk-title">{a.title}</h3>
         <div className="ac-compare" data-mk-stack>
           <IdBox kind="before" />
           <span className="ac-arrow" aria-hidden="true">
@@ -77,22 +72,22 @@ export function AccountDetail({ theme }: { theme?: MockTheme }) {
         </div>
         <p className="ac-note mk-body">
           <Icon as={Info} />
-          전환 기간에는 기존 아이디로도 로그인할 수 있습니다.
+          {a.note}
         </p>
         <div>
-          <Button kind="primary">이메일 계정으로 전환</Button>
+          <Button kind="primary">{a.button}</Button>
         </div>
       </div>
     </DetailCanvas>
   );
 }
 
-export const ACCOUNT_THUMB_ALT =
-  "전환 전 기존 아이디 sample01 칸 아래로 화살표가 이어지고, 그 아래에 전환 후 이메일 계정 sample@example.com 칸이 크게 있는 예시 화면.";
+export const ACCOUNT_THUMB_ALT = MOCK_TEXT.ko.account.thumbAlt;
 
 export function AccountThumb({ theme }: { theme?: MockTheme }) {
+  const a = useMockText().account;
   return (
-    <ThumbCanvas theme={theme} label={ACCOUNT_THUMB_ALT}>
+    <ThumbCanvas theme={theme} label={a.thumbAlt}>
       <div className="ac-thumb">
         <IdBox kind="before" big />
         <span className="ac-thumb-arrow" aria-hidden="true">

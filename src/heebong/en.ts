@@ -34,7 +34,7 @@ export const en = {
     title: "At a glance",
     items: [
       { num: 5, unit: "+ years", plus: true, label: "planning global web services", full: "5+ years planning global web services", graphic: "bar" },
-      { num: 10, unit: "+ countries", plus: true, label: "aligning overseas subsidiaries", full: "10+ countries of overseas subsidiaries, aligning their requests", graphic: "dots" },
+      { num: 10, unit: "+ countries", plus: true, label: "aligning subsidiaries' requests", full: "10+ countries where I aligned subsidiaries' requests", graphic: "dots" },
       { num: 4, unit: " languages", plus: false, label: "on one brand site", full: "4 languages on a brand site I planned", graphic: "langs" },
     ],
   },
@@ -68,22 +68,22 @@ export const en = {
     less: "Show less",
   },
   feedbackHighlights: {
-    0: "Embraces new challenges and changes with a fearless and positive mindset",
-    1: "contributes greatly to the team's development by presenting innovative ideas",
-    2: "influence across the broadest range of areas",
-    3: "by far the most polished proposal I've received to date",
-    4: "what it means to work well and with finesse",
+    0: "Takes on new challenges and changes positively, without fear",
+    1: "contributes greatly to the team's growth by bringing good ideas",
+    2: "influence across more areas than anyone",
+    3: "by far the most polished planning document I have received so far",
+    4: "what it means to work well and to work with finesse",
     5: "brought about natural, positive interactions",
     6: "find a way to solve it, act on it and deliver an output",
     7: "always thinking from the customer's point of view",
-    8: "working together to achieve results",
-    9: "central to performance impact",
-    10: "works proactively in alignment with team goals",
-    11: "Quickly identifies what's needed",
-    12: "communicates with evidence",
-    13: "harmoniously integrate different perspectives",
-    14: "where diligent effort meets a bright personality, pursuing both efficiency and enjoyment",
-    15: "professional approach to planning with purposeful content that's persuasive",
+    8: "achieving results together",
+    9: "so central to results",
+    10: "Works proactively and is well aligned with team goals",
+    11: "Quickly catches what's needed",
+    12: "communicates based on evidence",
+    13: "brings different perspectives together in harmony",
+    14: "diligent effort and a bright personality together to make planning both efficient and enjoyable",
+    15: "persuasive, professional planning",
   } as Record<number, string>,
   career: {
     ...ko.career,
@@ -112,27 +112,27 @@ export const en = {
   feedbackData: [
     {
       feedback:
-        "Strives to immerse in work and positively influence team members through attitude and approach to foster comfortable collaboration. Embraces new challenges and changes with a fearless and positive mindset.",
+        "Fully commits to the work, and tries to help teammates collaborate more comfortably through attitude and ways of working. Takes on new challenges and changes positively, without fear.",
       date: "2026",
     },
     {
       feedback:
-        "Despite a heavy workload, effectively resolves assigned tasks and contributes greatly to the team's development by presenting innovative ideas.",
+        "Even with a heavy workload, handles assigned work well and contributes greatly to the team's growth by bringing good ideas.",
       date: "2026",
     },
     {
       feedback:
-        "Demonstrates influence across the broadest range of areas in team planning and development. It's impressive how they lead proactively while balancing foundational collaboration work with core planning responsibilities.",
+        "Has influence across more areas than anyone in the team's planning and development. Leads proactively, balancing the groundwork for collaborating with teammates and the core planning work, which is impressive.",
       date: "2026",
     },
     {
       feedback:
-        "In the process of planning new features and improving existing ones, demonstrates precise customer understanding and rigorous consideration, creating results with high user perspective and completeness. This is by far the most polished proposal I've received to date.",
+        "When planning new features and improving existing ones, understands customers precisely and thinks things through rigorously, producing well-finished work from the user's point of view. It is by far the most polished planning document I have received so far.",
       date: "2026",
     },
     {
       feedback:
-        "Exemplifies what it means to work well and with finesse. Excels in teamwork and collaboration, with a remarkably positive energy that's truly impressive.",
+        "Shows what it means to work well and to work with finesse. Also excels at teamwork and collaboration, and the positive energy is truly impressive.",
       date: "2026",
     },
     {
@@ -152,42 +152,42 @@ export const en = {
     },
     {
       feedback:
-        "Always approaches challenging tasks with a positive mindset. It was a joy working together to achieve results thanks to Heesung's bright disposition.",
+        "I love how you always take on difficult work with a positive mindset. Thanks to your brightness, Heesung, achieving results together was a joy.",
       date: "2025",
     },
     {
       feedback:
-        "Has the most significant impact on practical outcomes, from project management and issue tracking onwards. Impressive to see someone who is central to performance impact while fulfilling their responsibilities to the end.",
+        "Has the greatest impact on day-to-day results, starting from project and issue management. It is impressive to see someone so central to results who also sees every responsibility through to the end.",
       date: "2025",
     },
     {
       feedback:
-        "Actively contributes across diverse areas of team responsibilities, empathizes with colleagues' challenges, and works proactively in alignment with team goals.",
+        "Plays an active part across many areas of the team's work and thinks through colleagues' difficulties with them. Works proactively and is well aligned with team goals.",
       date: "2025",
     },
     {
       feedback:
-        "Quickly identifies what's needed and leads tasks meticulously and proactively.",
+        "Quickly catches what's needed and drives the work carefully and proactively.",
       date: "2025",
     },
     {
       feedback:
-        "Leverages marketing expertise to derive various performance-oriented conclusions in ongoing projects. Proactively identifies and effectively fulfills their role in tasks. Maintains a positive attitude in communication, focuses on others' opinions, and supports them in achieving their own results. Views tasks from a broad perspective and performs a key role in problem-solving. Makes efforts to judge objectively for decision-making and communicates with evidence.",
+        "Uses marketing skills to reach a range of results-focused conclusions in ongoing projects. Finds the right role in each project and handles it well. Communicates with a positive attitude, listens closely to others' opinions and supports them in reaching their own results. Looks at projects from a broad perspective and plays a part in solving problems. Tries to judge objectively when making decisions, and communicates based on evidence.",
       date: "2024",
     },
     {
       feedback:
-        "Based on diligence, thoroughly carries out assigned tasks and energizes the team atmosphere with a bright and positive attitude. Excels in affability, communicates smoothly with diverse team members, and plays a central role in collaboration. Your positive energy naturally spreads during meetings and project execution, keeping everyone motivated toward our goals. You demonstrate the ability to respect others' opinions and harmoniously integrate different perspectives, fostering unity among team members even in complex projects.",
+        "Builds on diligence to carry out assigned work thoroughly, and keeps the team lively with a bright, positive attitude in everything. Very approachable, communicates smoothly with many teammates and is at the center of collaboration. That positive energy spreads naturally through meetings and projects, keeping everyone motivated and moving toward the goal. Respects others' opinions and brings different perspectives together in harmony, which seems to create unity among team members even in complex projects.",
       date: "2024",
     },
     {
       feedback:
-        "A planner to emulate, where diligent effort meets a bright personality, pursuing both efficiency and enjoyment in the planning process.",
+        "A planner I want to learn from, who brings diligent effort and a bright personality together to make planning both efficient and enjoyable.",
       date: "2024",
     },
     {
       feedback:
-        "Your commitment to fully accepting and perfectly executing assigned tasks has been exemplary. It was positive to see you not only handling planning but also managing sprint schedules and continuing to diligently carry out previous team responsibilities with a sense of accountability. Furthermore, your professional approach to planning with purposeful content that's persuasive was truly excellent.",
+        "Accepting every assigned task and working to do it perfectly set an example for me. It was good to see you not only plan, but also manage sprint schedules and keep handling work from your previous team responsibly and without complaint. On top of that, your plans carry a clear purpose, and that persuasive, professional planning was really great.",
       date: "2024",
     },
   ],

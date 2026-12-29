@@ -56,3 +56,8 @@ export function useLanguage() {
   return context;
 }
 
+
+/** 언어 설정 밖(예시 화면 미리보기 페이지)에서도 쓸 수 있게, 없으면 한국어를 돌려줍니다. */
+export function useCurrentLanguage(): Language {
+  return useContext(LanguageContext)?.language ?? 'ko';
+}

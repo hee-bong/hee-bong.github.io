@@ -34,7 +34,7 @@ export const fr = {
     title: "En bref",
     items: [
       { num: 5, unit: "+ ans", plus: true, label: "à concevoir des services web internationaux", full: "5+ ans à concevoir des services web internationaux", graphic: "bar" },
-      { num: 10, unit: "+ pays", plus: true, label: "de filiales à coordonner", full: "10+ pays de filiales dont j'ai coordonné les demandes", graphic: "dots" },
+      { num: 10, unit: "+ pays", plus: true, label: "coordonner les demandes des filiales", full: "10+ pays où j'ai coordonné les demandes des filiales", graphic: "dots" },
       { num: 4, unit: " langues", plus: false, label: "pour un site de marque", full: "4 langues pour un site de marque que j'ai conçu", graphic: "langs" },
     ],
   },
@@ -68,22 +68,22 @@ export const fr = {
     less: "Réduire",
   },
   feedbackHighlights: {
-    0: "Adopte les nouveaux défis et changements avec un état d'esprit positif et sans crainte",
-    1: "contribue grandement au développement de l'équipe en présentant des idées innovantes",
-    2: "une influence dans les domaines les plus vastes",
-    3: "la proposition la plus aboutie que j'ai reçue à ce jour",
-    4: "ce que signifie bien travailler et avec finesse",
+    0: "Accueille les nouveaux défis et les changements positivement, sans crainte",
+    1: "contribue largement au progrès de l'équipe en proposant de bonnes idées",
+    2: "une influence sur le plus grand nombre de domaines",
+    3: "de loin le dossier de conception le plus abouti que j'aie reçu jusqu'ici",
+    4: "ce que veut dire bien travailler, et travailler avec finesse",
     5: "créer des échanges naturels et positifs",
     6: "trouvez toujours un moyen de le résoudre, vous passez à l'action et vous obtenez un résultat",
     7: "en réfléchissant toujours du point de vue du client",
-    8: "travailler ensemble pour obtenir des résultats",
-    9: "au cœur de l'impact sur les performances",
-    10: "travaille de manière proactive en alignement avec les objectifs de l'équipe",
-    11: "Identifie rapidement ce qui est nécessaire",
-    12: "communique avec des preuves",
-    13: "intégrer harmonieusement différentes perspectives",
-    14: "où l'effort diligent rencontre une personnalité lumineuse, poursuivant à la fois l'efficacité et le plaisir",
-    15: "approche professionnelle de la planification avec un contenu ciblé et persuasif",
+    8: "construire des résultats ensemble",
+    9: "aussi centrale pour les résultats",
+    10: "Travaille avec initiative, en phase avec les objectifs de l'équipe",
+    11: "Repère vite ce qui est nécessaire",
+    12: "communique en s'appuyant sur des faits",
+    13: "réunir harmonieusement des points de vue différents",
+    14: "le travail assidu et la bonne humeur se rejoignent pour rendre la conception à la fois efficace et agréable",
+    15: "cette façon professionnelle de concevoir de manière convaincante",
   } as Record<number, string>,
   career: {
     ...ko.career,
@@ -112,27 +112,27 @@ export const fr = {
   feedbackData: [
     {
       feedback:
-        "S'efforce de s'immerger dans le travail et d'influencer positivement les membres de l'équipe par son attitude et son approche pour favoriser une collaboration confortable. Adopte les nouveaux défis et changements avec un état d'esprit positif et sans crainte.",
+        "S'investit pleinement dans son travail et cherche, par son attitude et sa manière de faire, à aider l'équipe à collaborer plus sereinement. Accueille les nouveaux défis et les changements positivement, sans crainte.",
       date: "2026",
     },
     {
       feedback:
-        "Malgré une charge de travail importante, résout efficacement les tâches assignées et contribue grandement au développement de l'équipe en présentant des idées innovantes.",
+        "Malgré une lourde charge de travail, mène bien ses missions et contribue largement au progrès de l'équipe en proposant de bonnes idées.",
       date: "2026",
     },
     {
       feedback:
-        "Démontre une influence dans les domaines les plus vastes de la planification et du développement de l'équipe. C'est impressionnant de voir comment il/elle dirige de manière proactive tout en équilibrant le travail de collaboration fondamental avec les responsabilités de planification essentielles.",
+        "Exerce une influence sur le plus grand nombre de domaines de l'équipe, de la conception au développement. Sa façon de prendre les devants, en menant de front le travail de fond pour collaborer avec l'équipe et les tâches de conception essentielles, est impressionnante.",
       date: "2026",
     },
     {
       feedback:
-        "Dans le processus de planification de nouvelles fonctionnalités et d'amélioration des existantes, démontre une compréhension précise du client et une réflexion rigoureuse, créant des résultats avec une haute perspective utilisateur et une grande complétude. C'est de loin la proposition la plus aboutie que j'ai reçue à ce jour.",
+        "En concevant de nouvelles fonctionnalités et en améliorant les existantes, comprend précisément les clients et y réfléchit en profondeur, pour des livrables soignés et centrés sur l'utilisateur. C'est de loin le dossier de conception le plus abouti que j'aie reçu jusqu'ici.",
       date: "2026",
     },
     {
       feedback:
-        "Illustre ce que signifie bien travailler et avec finesse. Excelle dans le travail d'équipe et la collaboration, avec une énergie positive remarquablement impressionnante.",
+        "Montre très bien ce que veut dire bien travailler, et travailler avec finesse. Excelle aussi dans le travail d'équipe et la collaboration, et son énergie positive est vraiment marquante.",
       date: "2026",
     },
     {
@@ -152,42 +152,42 @@ export const fr = {
     },
     {
       feedback:
-        "Aborde toujours les tâches difficiles avec un état d'esprit positif. Ce fut un plaisir de travailler ensemble pour obtenir des résultats grâce à la disposition joyeuse de Heesung.",
+        "J'apprécie de vous voir toujours aborder les tâches difficiles avec un état d'esprit positif. Grâce à votre bonne humeur, Heesung, construire des résultats ensemble a été un plaisir.",
       date: "2025",
     },
     {
       feedback:
-        "A l'impact le plus significatif sur les résultats pratiques, depuis la gestion de projet et le suivi des problèmes. Impressionnant de voir quelqu'un qui est au cœur de l'impact sur les performances tout en assumant ses responsabilités jusqu'au bout.",
+        "A le plus grand impact sur les résultats concrets, à commencer par la gestion de projet et le suivi des problèmes. Impressionnant de voir une personne aussi centrale pour les résultats assumer ses responsabilités jusqu'au bout.",
       date: "2025",
     },
     {
       feedback:
-        "Contribue activement dans divers domaines des responsabilités de l'équipe, fait preuve d'empathie face aux défis des collègues et travaille de manière proactive en alignement avec les objectifs de l'équipe.",
+        "Joue un rôle actif dans tous les domaines de l'équipe et réfléchit avec ses collègues à leurs difficultés. Travaille avec initiative, en phase avec les objectifs de l'équipe.",
       date: "2025",
     },
     {
       feedback:
-        "Identifie rapidement ce qui est nécessaire et dirige les tâches méticuleusement et de manière proactive.",
+        "Repère vite ce qui est nécessaire et mène le travail avec soin et initiative.",
       date: "2025",
     },
     {
       feedback:
-        "Exploite son expertise marketing pour tirer diverses conclusions axées sur la performance dans les projets en cours. Identifie et remplit efficacement son rôle dans les tâches de manière proactive. Maintient une attitude positive dans la communication, se concentre sur les opinions des autres et les soutient pour qu'ils atteignent leurs propres résultats. Envisage les tâches dans une perspective large et joue un rôle clé dans la résolution de problèmes. S'efforce de juger objectivement pour la prise de décision et communique avec des preuves.",
+        "Met ses compétences en marketing au service des projets en cours pour en tirer des conclusions variées, orientées résultats. Trouve elle-même son rôle dans chaque projet et s'en acquitte bien. Communique avec une attitude positive, écoute attentivement l'avis des autres et les aide à obtenir leurs propres résultats. Aborde les projets avec une vision large et joue son rôle dans la résolution des problèmes. Cherche à juger objectivement pour prendre des décisions et communique en s'appuyant sur des faits.",
       date: "2024",
     },
     {
       feedback:
-        "Basé sur la diligence, exécute minutieusement les tâches assignées et dynamise l'atmosphère de l'équipe avec une attitude lumineuse et positive. Excelle dans l'affabilité, communique harmonieusement avec divers membres de l'équipe et joue un rôle central dans la collaboration. Votre énergie positive se propage naturellement pendant les réunions et l'exécution des projets, gardant tout le monde motivé vers nos objectifs. Vous démontrez la capacité de respecter les opinions des autres et d'intégrer harmonieusement différentes perspectives, favorisant l'unité entre les membres de l'équipe même dans des projets complexes.",
+        "S'appuie sur sa rigueur pour mener à bien ses missions et anime l'équipe par une attitude toujours lumineuse et positive. Très accessible, elle communique facilement avec de nombreux collègues et occupe une place centrale dans la collaboration. Son énergie positive se diffuse naturellement en réunion comme en projet, et garde chacun motivé vers l'objectif. Respectueuse des avis des autres, elle sait aussi réunir harmonieusement des points de vue différents, ce qui semble créer de la cohésion même dans les projets complexes.",
       date: "2024",
     },
     {
       feedback:
-        "Un planificateur à imiter, où l'effort diligent rencontre une personnalité lumineuse, poursuivant à la fois l'efficacité et le plaisir dans le processus de planification.",
+        "Une conceptrice dont j'aimerais suivre l'exemple, chez qui le travail assidu et la bonne humeur se rejoignent pour rendre la conception à la fois efficace et agréable.",
       date: "2024",
     },
     {
       feedback:
-        "Votre engagement à accepter pleinement et à exécuter parfaitement les tâches assignées a été exemplaire. Il était positif de vous voir non seulement gérer la planification, mais aussi gérer les calendriers de sprint et continuer à assumer avec diligence les responsabilités de l'équipe précédente avec un sens de la responsabilité. De plus, votre approche professionnelle de la planification avec un contenu ciblé et persuasif était vraiment excellente.",
+        "Votre volonté d'accepter chaque mission et de la mener parfaitement a été un exemple pour moi. C'était bien de vous voir, en plus de la conception, gérer le calendrier des sprints et continuer sans vous plaindre, avec sens des responsabilités, les tâches héritées de votre équipe précédente. Vos dossiers ont aussi un objectif clair, et cette façon professionnelle de concevoir de manière convaincante était vraiment remarquable.",
       date: "2024",
     },
   ],
