@@ -1895,7 +1895,7 @@ html.motion-ok .chat-bubble:not(.is-typing) blockquote {
 @media (max-width: 599px) {
   /* 첫 화면 제목: 모바일은 28px, "서비스를" 다음에서 두 줄 */
   .site .hero-title {
-    font-size: 28px;
+    font-size: 32px;
   }
 
   .site .br-mobile {
