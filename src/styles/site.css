@@ -2463,3 +2463,19 @@ html.motion-ok .cat-item {
 .dialog-block .cat-tags {
   margin-top: 8px;
 }
+
+/* 탭 줄이 넘칠 때: 가려진 탭이 남은 쪽 끝 48px을 흐리게 합니다. 끝까지 밀면 사라집니다. */
+.cat-tabs[data-fade-end] {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, #000 calc(100% - 48px), transparent);
+}
+
+.cat-tabs[data-fade-start] {
+  -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to left, #000 calc(100% - 48px), transparent);
+}
+
+.cat-tabs[data-fade-start][data-fade-end] {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+  mask-image: linear-gradient(to right, transparent, #000 48px, #000 calc(100% - 48px), transparent);
+}

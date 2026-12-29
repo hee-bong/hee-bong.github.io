@@ -241,6 +241,24 @@ export function ProjectCatalog({
   const c = t.projectCatalog;
   const [active, setActive] = useState(c.categories[0].id);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  // 탭 줄이 넘칠 때, 아직 가려진 탭이 있는 쪽 끝만 흐리게 해서 더 있다는 걸 보여 줍니다.
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [edges, setEdges] = useState({ start: false, end: false });
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const update = () => {
+      const max = row.scrollWidth - row.clientWidth;
+      setEdges({ start: row.scrollLeft > 2, end: row.scrollLeft < max - 2 });
+    };
+    update();
+    row.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      row.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
   const countOf = (id: string) =>
     id === "all" ? c.items.length : c.items.filter((p) => p.category === id).length;
   const shown = active === "all" ? c.items : c.items.filter((p) => p.category === active);
@@ -257,6 +275,7 @@ export function ProjectCatalog({
     e.preventDefault();
     setActive(c.categories[next].id);
     tabRefs.current[next]?.focus();
+    tabRefs.current[next]?.scrollIntoView({ block: "nearest", inline: "nearest" });
   };
 
   return (
@@ -269,7 +288,14 @@ export function ProjectCatalog({
           <p className="section-intro">{c.intro}</p>
         </Reveal>
         <Reveal>
-          <div className="cat-tabs" role="tablist" aria-label={c.tabsLabel}>
+          <div
+            ref={rowRef}
+            className="cat-tabs"
+            role="tablist"
+            aria-label={c.tabsLabel}
+            data-fade-start={edges.start || undefined}
+            data-fade-end={edges.end || undefined}
+          >
             {c.categories.map((k, i) => (
               <button
                 key={k.id}
@@ -283,7 +309,10 @@ export function ProjectCatalog({
                 aria-controls="cat-panel"
                 tabIndex={active === k.id ? 0 : -1}
                 className="cat-tab"
-                onClick={() => setActive(k.id)}
+                onClick={(e) => {
+                  setActive(k.id);
+                  e.currentTarget.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
+                }}
                 onKeyDown={(e) => onKey(e, i)}
               >
                 {k.label}
