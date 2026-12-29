@@ -2443,3 +2443,23 @@ html.motion-ok .cat-item {
     font-size: 18px;
   }
 }
+
+/* 두 번째 시안: 대표 프로젝트가 아닌 카드의 상세 화면은 내용이 짧아 폭을 좁힙니다. */
+.dialog-panel--short {
+  max-width: 720px;
+}
+
+@media (min-width: 720px) {
+  .dialog-panel--short .dialog-blocks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.dialog-note {
+  margin-top: 12px !important;
+  color: var(--text-secondary);
+}
+
+.dialog-block .cat-tags {
+  margin-top: 8px;
+}

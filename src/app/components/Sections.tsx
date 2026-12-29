@@ -230,7 +230,7 @@ export function Projects({
 /* ===== 3-B. 카테고리별 프로젝트 (두 번째 시안) ===== */
 /**
  * 분야 탭을 누르면 그 분야의 프로젝트만 보여 줍니다. 탭은 화살표 키, Home, End로도 옮길 수 있습니다.
- * 예시 화면이 있는 프로젝트(대표 프로젝트 네 개)는 카드에 썸네일을 두고, 누르면 상세 화면이 열립니다.
+ * 카드에는 그림 없이 글만 두고, 어느 카드든 누르면 상세 화면이 열립니다.
  */
 export function ProjectCatalog({
   onOpen,
@@ -296,55 +296,38 @@ export function ProjectCatalog({
           {active === "personal" && <p className="cat-note">{c.personalNote}</p>}
           <ul className="cat-grid" key={active}>
             {shown.map((p, i) => {
-              const body = (
-                <>
-                  {p.slug && THUMBS[p.slug] && (
-                    <div className="project-visual" aria-hidden="true">
-                      <Scaled width={480} height={320}>
-                        {THUMBS[p.slug]()}
-                      </Scaled>
-                    </div>
-                  )}
-                  <div className="cat-body">
-                    <span className="cat-meta">
-                      {active === "all" && <span className="cat-kind">{labelOf(p.category)}</span>}
-                      <span>{p.company}</span>
-                      {p.period && <span className="cat-period">{p.period}</span>}
-                    </span>
-                    <h3 className="cat-title">{p.title}</h3>
-                    <p className="cat-text">{p.text}</p>
-                    <ul className="cat-tags">
-                      {p.tags.map((tag) => (
-                        <li key={tag}>{tag}</li>
-                      ))}
-                    </ul>
-                    {p.slug && (
+              return (
+                <li key={p.slug} className="cat-item" style={{ ["--d" as string]: `${i * 60}ms` }}>
+                  {/* 썸네일 그림 없이 글로만. 모든 카드가 상세 화면을 엽니다. */}
+                  <a
+                    className="card project-card cat-card"
+                    href={`#/projects/${p.slug}`}
+                    data-project-card={p.slug}
+                    onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+                      e.preventDefault();
+                      onOpen(p.slug, e.currentTarget);
+                    }}
+                  >
+                    <div className="cat-body">
+                      <span className="cat-meta">
+                        {active === "all" && <span className="cat-kind">{labelOf(p.category)}</span>}
+                        <span>{p.company}</span>
+                        {p.period && <span className="cat-period">{p.period}</span>}
+                      </span>
+                      <h3 className="cat-title">{p.title}</h3>
+                      <p className="cat-text">{p.text}</p>
+                      <ul className="cat-tags">
+                        {p.tags.map((tag) => (
+                          <li key={tag}>{tag}</li>
+                        ))}
+                      </ul>
                       <span className="project-more">
                         {c.open}
                         <FilledIcon name="arrowRight" size={16} />
                       </span>
-                    )}
-                  </div>
-                </>
-              );
-              return (
-                <li key={p.title} className="cat-item" style={{ ["--d" as string]: `${i * 60}ms` }}>
-                  {p.slug ? (
-                    <a
-                      className="card project-card cat-card"
-                      href={`#/projects/${p.slug}`}
-                      data-project-card={p.slug}
-                      onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-                        if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                        e.preventDefault();
-                        onOpen(p.slug!, e.currentTarget);
-                      }}
-                    >
-                      {body}
-                    </a>
-                  ) : (
-                    <div className="card cat-card">{body}</div>
-                  )}
+                    </div>
+                  </a>
                 </li>
               );
             })}

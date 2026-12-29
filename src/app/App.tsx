@@ -42,10 +42,13 @@ export default function App() {
   const pushedRef = useRef(false);
   const [showTop, setShowTop] = useState(false);
   const knownSlugs = useRef(new Set<string>());
-  knownSlugs.current = new Set(t.projects.items.map((p) => p.slug));
+  // 두 번째 시안(분야별 탭)은 카드 15개 모두 상세 화면이 있습니다.
+  const slugList = PROJECTS_AS_TABS
+    ? t.projectCatalog.items.map((p) => p.slug)
+    : t.projects.items.map((p) => p.slug);
+  knownSlugs.current = new Set(slugList);
 
-  const validSlug =
-    openSlug && t.projects.items.some((p) => p.slug === openSlug) ? openSlug : null;
+  const validSlug = openSlug && slugList.includes(openSlug) ? openSlug : null;
 
   // 주소가 바뀌면 상세 화면을 열거나 닫습니다.
   useEffect(() => {

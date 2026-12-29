@@ -146,6 +146,61 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
     };
   }, [onRequestClose]);
 
+  // 두 번째 시안에서 대표 프로젝트가 아닌 카드: 같은 창에 회사, 기간, 설명, 해 본 일만 보여 줍니다.
+  const c = t.projectCatalog.items.find((x) => x.slug === slug);
+  if (!p && !c) return null;
+  if (!p && c) {
+    const titleId = `dialog-title-${c.slug}`;
+    return (
+      <div className="dialog-root">
+        <div ref={backdropRef} className="dialog-backdrop" onClick={onRequestClose} aria-hidden="true" />
+        <div
+          ref={panelRef}
+          className="dialog-panel dialog-panel--short"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
+        >
+          <button
+            ref={closeRef}
+            type="button"
+            className="dialog-close"
+            onClick={onRequestClose}
+            aria-label={t.projectCatalog.close}
+          >
+            <FilledIcon name="close" size={22} />
+          </button>
+          <div className="dialog-content">
+            <header className="dialog-head">
+              <span className="project-period">
+                {c.company}
+                {c.period && `, ${c.period}`}
+              </span>
+              <h2 id={titleId} className="dialog-title">
+                {c.title}
+              </h2>
+            </header>
+            <div className="dialog-body">
+              <div className="dialog-blocks">
+                <section className="dialog-block">
+                  <p>{c.text}</p>
+                  {c.category === "personal" && <p className="dialog-note">{t.projectCatalog.personalNote}</p>}
+                </section>
+                <section className="dialog-block">
+                  <h3>{t.projectCatalog.tagsLabel}</h3>
+                  <ul className="cat-tags">
+                    {c.tags.map((tag) => (
+                      <li key={tag}>{tag}</li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
   if (!p) return null;
   const L = t.projects.labels;
   const titleId = `dialog-title-${p.slug}`;

@@ -232,6 +232,8 @@ export const ko = {
     intro: "분야를 고르면 그 분야에서 한 일을 모아 볼 수 있습니다.",
     tabsLabel: "프로젝트 분야",
     open: "자세히 보기",
+    tagsLabel: "해 본 일",
+    close: "닫기",
     categories: [
       { id: "all", label: "전체" },
       { id: "global", label: "글로벌 사이트" },
@@ -253,6 +255,7 @@ export const ko = {
       },
       {
         category: "global",
+        slug: "resource-site",
         company: "마이다스아이티",
         period: "",
         title: "해외 법인 자료 사이트",
@@ -270,6 +273,7 @@ export const ko = {
       },
       {
         category: "platform",
+        slug: "ops-tool",
         company: "마이다스아이티",
         period: "2022.07-2023.07",
         title: "전사 운영 도구",
@@ -296,6 +300,7 @@ export const ko = {
       },
       {
         category: "learning",
+        slug: "engineer-community",
         company: "마이다스아이티",
         period: "2024.09-2026.02",
         title: "엔지니어 커뮤니티",
@@ -304,6 +309,7 @@ export const ko = {
       },
       {
         category: "growth",
+        slug: "event-page",
         company: "마이다스아이티",
         period: "2026.11",
         title: "행사 페이지 개편",
@@ -312,6 +318,7 @@ export const ko = {
       },
       {
         category: "growth",
+        slug: "campaign",
         company: "마이다스아이티",
         period: "2026.10",
         title: "참여형 캠페인 개선",
@@ -320,6 +327,7 @@ export const ko = {
       },
       {
         category: "marketing",
+        slug: "amazon-france",
         company: "엘라고코리아",
         period: "2020.05-2021.05",
         title: "Amazon France 마켓 운영",
@@ -328,6 +336,7 @@ export const ko = {
       },
       {
         category: "marketing",
+        slug: "elago-france-sns",
         company: "엘라고코리아",
         period: "",
         title: "elago France SNS 운영",
@@ -336,6 +345,7 @@ export const ko = {
       },
       {
         category: "personal",
+        slug: "home-board",
         company: "개인 프로젝트",
         period: "",
         title: "내 집 마련의 꿈",
@@ -344,6 +354,7 @@ export const ko = {
       },
       {
         category: "personal",
+        slug: "remind-tokyo",
         company: "개인 프로젝트",
         period: "",
         title: "remind tokyo",
@@ -352,6 +363,7 @@ export const ko = {
       },
       {
         category: "personal",
+        slug: "this-much",
         company: "개인 프로젝트",
         period: "",
         title: "This Much",
@@ -360,13 +372,14 @@ export const ko = {
       },
       {
         category: "personal",
+        slug: "i-did-it",
         company: "개인 프로젝트",
         period: "",
         title: "내가해냄",
         text: "해낸 일을 모아 보는 기록 대시보드입니다.",
         tags: ["AI와 함께 만듦"],
       },
-    ] as { category: string; slug?: string; company: string; period: string; title: string; text: string; tags: string[] }[],
+    ] as { category: string; slug: string; company: string; period: string; title: string; text: string; tags: string[] }[],
     personalNote: "기획과 판단 기준은 제가 정하고, 화면 구현과 데이터 정리는 AI와 함께했습니다.",
   },
   howIWork: {
