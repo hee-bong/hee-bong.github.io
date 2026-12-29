@@ -9,7 +9,8 @@ export const ko = {
     languageLabel: "언어 선택",
     links: [
       { id: "projects", label: "대표 프로젝트" },
-      { id: "how-i-work", label: "일하는 방식" },
+      // 일하는 방식 섹션을 숨겨 두는 동안 메뉴에서도 뺍니다.
+      // { id: "how-i-work", label: "일하는 방식" },
       { id: "feedback", label: "동료의 이야기" },
       { id: "career", label: "경력과 연락처" },
     ],

@@ -24,6 +24,9 @@ function projectFromHash(hash: string) {
     : null;
 }
 
+/** 일하는 방식 섹션 보이기 (히봉 요청으로 2026년 12월 숨김) */
+const SHOW_HOW_I_WORK = false;
+
 export default function App() {
   const { t } = useLanguage();
   const pageRef = useRef<HTMLDivElement>(null);
@@ -155,7 +158,8 @@ export default function App() {
           <Glance />
           <Projects onOpen={openProject} />
           <OtherProjects />
-          <HowIWork />
+          {/* 일하는 방식은 잠시 숨겨 둡니다. 다시 보이려면 아래 줄을 살리면 됩니다. */}
+          {SHOW_HOW_I_WORK && <HowIWork />}
           <Feedback />
           <Career />
         </main>
