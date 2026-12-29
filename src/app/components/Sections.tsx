@@ -134,7 +134,8 @@ function GlanceItem({
       <span className="glance-text" aria-hidden="true">
         <span className="glance-pill">
           <span className="glance-big">{value}</span>
-          <span className="glance-unit">{unit}</span>
+          {/* 알약은 inline-flex라 단위 앞 공백이 사라지므로, 앞 공백은 줄바꿈 없는 공백으로 바꿔 보이게 합니다 (4 languages) */}
+          <span className="glance-unit">{unit.replace(/^ /, "\u00a0")}</span>
         </span>
         <span className="glance-rest">{rest}</span>
       </span>
