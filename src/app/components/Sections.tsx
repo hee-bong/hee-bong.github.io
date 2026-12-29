@@ -58,23 +58,6 @@ export function Hero() {
             ))}
           </span>
         </h1>
-        <div className="hero-actions">
-          <a className="btn btn-primary" href="#projects">
-            <FilledIcon name="grid" size={18} />
-            {h.ctaProjects}
-            <FilledIcon name="arrowRight" size={18} />
-          </a>
-          <a
-            className="btn btn-secondary font-en"
-            href={h.linkedInUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <FilledIcon name="linkedin" size={18} />
-            {h.ctaLinkedIn}
-            <FilledIcon name="arrowOut" size={18} />
-          </a>
-        </div>
       </div>
     </section>
   );
