@@ -34,6 +34,8 @@ export default function App() {
   const originRef = useRef<HTMLElement | null>(null);
   const pushedRef = useRef(false);
   const [showTop, setShowTop] = useState(false);
+  const knownSlugs = useRef(new Set<string>());
+  knownSlugs.current = new Set(t.projects.items.map((p) => p.slug));
 
   const validSlug =
     openSlug && t.projects.items.some((p) => p.slug === openSlug) ? openSlug : null;
@@ -42,6 +44,12 @@ export default function App() {
   useEffect(() => {
     const onHash = () => {
       const slug = projectFromHash(window.location.hash);
+      if (slug && !knownSlugs.current.has(slug)) {
+        window.history.replaceState(null, "", window.location.pathname + window.location.search);
+        setOpenSlug(null);
+        window.scrollTo(0, 0);
+        return;
+      }
       if (slug) {
         if (!originRef.current) {
           originRef.current = document.querySelector<HTMLElement>(
@@ -62,9 +70,16 @@ export default function App() {
   }, []);
 
   // 처음 열 때 섹션 주소면 그 섹션으로, 프로젝트 주소면 프로젝트 목록 위치로 갑니다.
+  // 없는 프로젝트 주소(예: 예전 #/projects/event-calendar)면 주소를 지우고 첫 화면을 보여 줍니다.
   useEffect(() => {
     const hash = window.location.hash;
     const slug = projectFromHash(hash);
+    if (slug && !t.projects.items.some((p) => p.slug === slug)) {
+      window.history.replaceState(null, "", window.location.pathname + window.location.search);
+      setOpenSlug(null);
+      window.scrollTo(0, 0);
+      return;
+    }
     const id = slug ? "projects" : hash.slice(1);
     if (!id) return;
     requestAnimationFrame(() => {

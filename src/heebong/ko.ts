@@ -73,6 +73,21 @@ export const ko = {
         figure: "merge",
       },
       {
+        slug: "account-migration",
+        icon: "account",
+        title: "서비스마다 다르던 계정을 이메일 하나로 통합",
+        period: "2022.11-2023.07",
+        summary: "기존 사용자가 새 로그인으로 옮겨 가는 경로를 유형별로 설계했습니다.",
+        problem: "제품과 서비스마다 로그인 방식이 달라, 한 사람이 여러 계정을 관리해야 했습니다.",
+        decision:
+          "인증 정보가 있는지, 국내 사용자인지 해외 사용자인지에 따라 전환 경로를 세 가지로 나누었습니다. 전환 기간에는 기존 아이디와 이메일 로그인을 함께 허용했습니다.",
+        work:
+          "로그인, 회원가입, 계정 찾기, 정보 수정, 탈퇴를 새로 기획했습니다. 이미 쓰이고 있는 이메일처럼 예외가 생기는 경우의 처리 방법도 정했습니다.",
+        result:
+          "메일, 팝업, 자주 묻는 질문으로 나누어 안내하며 전환 현황을 확인했고, 2023년 7월에 새 계정 플랫폼을 열었습니다.",
+        figure: "account",
+      },
+      {
         slug: "learning-platform",
         icon: "badge",
         title: "과제를 제출하고 인증받는 학습 플랫폼",
@@ -101,21 +116,6 @@ export const ko = {
         result:
           "세 단계로 나누어 열었고, 일본과 호주 법인이 콘텐츠를 직접 등록할 수 있도록 교육과 가이드를 제공했습니다. 한 국가에서 영상 재생이 막혔을 때는 하루 만에 대체 시청 경로를 마련했습니다.",
         figure: "filter",
-      },
-      {
-        slug: "event-calendar",
-        icon: "calendar",
-        title: "날짜로 찾는 행사 페이지",
-        period: "2026.11",
-        summary: "큰 배너 중심이던 페이지를 캘린더와 검색으로 찾는 페이지로 바꾸었습니다.",
-        problem: "큰 배너가 중심이라 날짜를 기준으로 행사를 찾기 어려운 구조였습니다.",
-        decision:
-          "배포하기 전에 가설 다섯 가지와 판정 기준을 먼저 정했습니다.",
-        work:
-          "캘린더, 필터, 검색을 기획하고 행사 상태가 날짜에 맞춰 자동으로 바뀌게 했습니다. 아이디어 발굴부터 배포까지 맡았습니다.",
-        result:
-          "개편 전후를 4주씩 비교해 미리 정한 기준으로 판정했습니다. 기대에 못 미친 항목도 결과에 그대로 남겼습니다.",
-        figure: "calendar",
       },
     ],
   },
@@ -149,19 +149,10 @@ export const ko = {
       count: "개",
       empty: "조건에 맞는 예시가 없습니다.",
     },
-    calendar: {
-      caption: "날짜를 누르면 행사 목록이 바뀝니다. 행사 이름은 예시입니다.",
-      weekdays: ["일", "월", "화", "수", "목", "금", "토"],
-      dayLabel: "일",
-      empty: "이 날짜에는 예시 행사가 없습니다.",
-      events: [
-        { day: 4, title: "예시 행사 A" },
-        { day: 4, title: "예시 행사 B" },
-        { day: 11, title: "예시 행사 C" },
-        { day: 18, title: "예시 행사 D" },
-        { day: 18, title: "예시 행사 E" },
-        { day: 25, title: "예시 행사 F" },
-      ],
+    account: {
+      caption: "쓰던 아이디가 이메일 계정 하나로 바뀝니다. 아이디와 이메일은 예시입니다.",
+      before: "sample01",
+      after: "sample@example.com",
     },
   },
   // 대표 프로젝트 카드의 작은 화면 그림에 쓰는 예시 문구 (실제 데이터 아님)
@@ -186,14 +177,9 @@ export const ko = {
         { title: "예시 웨비나 2", meta: "설계, 심화" },
       ],
     },
-    event: {
-      month: "예시 달력",
-      weekdays: ["일", "월", "화", "수", "목", "금", "토"],
-      selected: 11,
-      items: [
-        { time: "10:00", title: "예시 행사 A" },
-        { time: "14:00", title: "예시 행사 B" },
-      ],
+    account: {
+      before: "sample01",
+      after: "sample@example.com",
     },
   },
   otherProjects: {
@@ -205,12 +191,6 @@ export const ko = {
     } as Record<string, string>,
     aboutLabel: "회사 소개",
     items: [
-      {
-        company: "마이다스아이티",
-        name: "통합 계정 전환",
-        period: "2022.11-2023.07",
-        text: "서비스마다 다르던 로그인 계정을 이메일 하나로 바꾸고, 사용자 유형별 전환 경로와 안내를 설계했습니다.",
-      },
       {
         company: "마이다스아이티",
         name: "전사 운영 도구",
@@ -228,6 +208,12 @@ export const ko = {
         name: "참여형 캠페인 개선",
         period: "2026.10",
         text: "방문 데이터를 분석해 개선안 열 가지를 제안하고 직접 반영했습니다.",
+      },
+      {
+        company: "마이다스아이티",
+        name: "행사 페이지 개편",
+        period: "2026.11",
+        text: "큰 배너 중심이던 페이지를 캘린더와 검색으로 찾는 페이지로 바꾸고, 개편 전후를 4주씩 비교했습니다.",
       },
       {
         company: "엘라고코리아",

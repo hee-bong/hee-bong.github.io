@@ -14,6 +14,7 @@ import Edit from "@mui/icons-material/Edit";
 import Info from "@mui/icons-material/Info";
 import LinkedIn from "@mui/icons-material/LinkedIn";
 import Layers from "@mui/icons-material/Layers";
+import ManageAccounts from "@mui/icons-material/ManageAccounts";
 import PlayCircle from "@mui/icons-material/PlayCircle";
 import Public from "@mui/icons-material/Public";
 import School from "@mui/icons-material/School";
@@ -42,6 +43,7 @@ const SET = {
   grid: Dashboard,
   browser: Web,
   pencil: Edit,
+  account: ManageAccounts,
   linkedin: LinkedIn,
 } as const;
 

@@ -1,10 +1,10 @@
 import { StrictMode, useState } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  EVENT_ALT,
-  EVENT_THUMB_ALT,
-  EventDetail,
-  EventThumb,
+  ACCOUNT_ALT,
+  ACCOUNT_THUMB_ALT,
+  AccountDetail,
+  AccountThumb,
   LEARN_ALT,
   LEARN_THUMB_ALT,
   LearnDetail,
@@ -24,9 +24,9 @@ type T = "light" | "dark";
 
 const PROJECTS = [
   { n: 1, name: "흩어진 해외 사이트 통합", Thumb: SiteThumb, Detail: SiteDetail, alt: SITE_ALT, thumbAlt: SITE_THUMB_ALT },
-  { n: 2, name: "과제를 제출하고 인증받는 학습 플랫폼", Thumb: LearnThumb, Detail: LearnDetail, alt: LEARN_ALT, thumbAlt: LEARN_THUMB_ALT },
-  { n: 3, name: "웨비나 콘텐츠 플랫폼 개편", Thumb: WebinarThumb, Detail: WebinarDetail, alt: WEBINAR_ALT, thumbAlt: WEBINAR_THUMB_ALT },
-  { n: 4, name: "날짜로 찾는 행사 페이지", Thumb: EventThumb, Detail: EventDetail, alt: EVENT_ALT, thumbAlt: EVENT_THUMB_ALT },
+  { n: 2, name: "서비스마다 다르던 계정을 이메일 하나로 통합", Thumb: AccountThumb, Detail: AccountDetail, alt: ACCOUNT_ALT, thumbAlt: ACCOUNT_THUMB_ALT },
+  { n: 3, name: "과제를 제출하고 인증받는 학습 플랫폼", Thumb: LearnThumb, Detail: LearnDetail, alt: LEARN_ALT, thumbAlt: LEARN_THUMB_ALT },
+  { n: 4, name: "웨비나 콘텐츠 플랫폼 개편", Thumb: WebinarThumb, Detail: WebinarDetail, alt: WEBINAR_ALT, thumbAlt: WEBINAR_THUMB_ALT },
 ];
 
 function App() {

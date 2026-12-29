@@ -18,6 +18,10 @@ import Description from "@mui/icons-material/Description";
 import Schedule from "@mui/icons-material/Schedule";
 import PlayArrow from "@mui/icons-material/PlayArrow";
 import Cancel from "@mui/icons-material/Cancel";
+import ArrowDownward from "@mui/icons-material/ArrowDownward";
+import MuiInfo from "@mui/icons-material/Info";
+import AccountCircle from "@mui/icons-material/AccountCircle";
+import MuiMail from "@mui/icons-material/Mail";
 
 export interface MockIconProps {
   size?: number;
@@ -64,3 +68,7 @@ export const FileText = wrap(Description);
 export const Clock = wrap(Schedule);
 export const Play = wrap(PlayArrow);
 export const X = wrap(Cancel);
+export const ArrowDown = wrap(ArrowDownward);
+export const Info = wrap(MuiInfo);
+export const UserId = wrap(AccountCircle);
+export const Mail = wrap(MuiMail);

@@ -2,16 +2,16 @@ import { MouseEvent, type ReactElement, useEffect, useLayoutEffect, useRef, useS
 import { FilledIcon } from "./FilledIcon";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { motionEnabled, prefersReducedMotion, Reveal, useCountUp, useInView } from "../lib/motion";
-import { EventThumb, LearnThumb, Scaled, SiteThumb, WebinarThumb } from "./mockups";
+import { AccountThumb, LearnThumb, Scaled, SiteThumb, WebinarThumb } from "./mockups";
 
 
 
 /** 대표 프로젝트 카드의 예시 화면 (480x320) */
 const THUMBS: Record<string, () => ReactElement> = {
   "global-site": () => <SiteThumb />,
+  "account-migration": () => <AccountThumb />,
   "learning-platform": () => <LearnThumb />,
   "webinar-platform": () => <WebinarThumb />,
-  "event-calendar": () => <EventThumb />,
 };
 
 function Icon({ name, size = 40 }: { name: string; size?: number }) {

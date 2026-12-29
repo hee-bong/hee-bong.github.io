@@ -1,0 +1,198 @@
+/* 프로젝트 2. 통합 계정 전환 */
+.ac-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 32px;
+}
+
+/* 단계: 가로 세 칸. 지금 단계는 테두리와 굵은 글씨로 구분 (강조 면은 쓰지 않음) */
+.ac-steps {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.ac-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px 0 6px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.ac-steps li:not(:last-child)::after {
+  content: "";
+  width: 24px;
+  height: 1px;
+  margin-left: 4px;
+  background: var(--mk-line);
+}
+
+.ac-mark {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  line-height: 1;
+  font-weight: 600;
+  border: 1px solid var(--mk-sub);
+  color: var(--mk-sub);
+}
+
+.ac-steps li[data-state="done"] .ac-mark {
+  background: var(--mk-text);
+  border-color: var(--mk-text);
+  color: var(--mk-on-solid);
+}
+
+.ac-steps li[data-state="now"] {
+  border-color: var(--mk-text);
+}
+
+.ac-steps li[data-state="now"] .ac-mark {
+  border: 2px solid var(--mk-text);
+  color: var(--mk-text);
+}
+
+.ac-steps li[data-state="now"] .mk-body {
+  font-weight: 700;
+}
+
+.ac-steps li[data-state="todo"] .mk-body {
+  color: var(--mk-sub);
+}
+
+.ac-now {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: var(--mk-text);
+}
+
+/* 전환 전과 후 */
+.ac-compare {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.ac-box {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 20px;
+  border-radius: 12px;
+}
+
+.ac-box.mk-accent {
+  border: 1px solid var(--mk-on-lav);
+}
+
+.ac-box-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ac-box-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ac-box-name {
+  color: var(--mk-sub);
+}
+
+.ac-box.mk-accent .ac-box-name {
+  color: var(--mk-on-lav);
+}
+
+.ac-box-value {
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.ac-arrow {
+  display: flex;
+  justify-content: center;
+  color: var(--mk-sub);
+}
+
+.ac-arrow-narrow {
+  display: none;
+}
+
+.ac-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mk-sub);
+}
+
+/* 썸네일: 칸 두 개와 화살표만 크게 */
+.ac-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  width: 400px;
+  padding: 24px;
+}
+
+.ac-box--big {
+  padding: 14px 20px;
+}
+
+.ac-box--big .ac-box-value {
+  font-size: 24px;
+  line-height: 32px;
+}
+
+.ac-thumb-arrow {
+  display: flex;
+  justify-content: center;
+  color: var(--mk-sub);
+}
+
+/* 모바일: 위아래로 쌓고 화살표는 아래 방향 */
+@container (max-width: 640px) {
+  .ac-body {
+    padding: 16px;
+  }
+
+  .ac-steps {
+    flex-wrap: wrap;
+  }
+
+  .ac-steps li:not(:last-child)::after {
+    display: none;
+  }
+
+  .ac-compare {
+    gap: 8px;
+  }
+
+  .ac-arrow-wide {
+    display: none;
+  }
+
+  .ac-arrow-narrow {
+    display: flex;
+  }
+}

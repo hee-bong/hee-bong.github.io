@@ -2,14 +2,14 @@ import { type ReactElement, useEffect, useLayoutEffect, useRef } from "react";
 import { FilledIcon } from "./FilledIcon";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { prefersReducedMotion } from "../lib/motion";
-import { EventDetail, LearnDetail, Scaled, SiteDetail, WebinarDetail } from "./mockups";
+import { AccountDetail, LearnDetail, Scaled, SiteDetail, WebinarDetail } from "./mockups";
 
 /** 상세 화면의 예시 화면 (960x600). 예시라는 표시는 주소 칸의 example.com이 맡습니다. */
 const DETAILS: Record<string, () => ReactElement> = {
   "global-site": () => <SiteDetail />,
+  "account-migration": () => <AccountDetail />,
   "learning-platform": () => <LearnDetail />,
   "webinar-platform": () => <WebinarDetail />,
-  "event-calendar": () => <EventDetail />,
 };
 
 interface Props {
