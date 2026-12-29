@@ -24,13 +24,11 @@ function Steps() {
   return (
     <ol className="ac-steps" aria-label="전환 단계">
       {STEPS.map((s, k) => (
-        <li key={s.name} data-state={s.state}>
+        <li key={s.name} data-state={s.state} aria-current={s.state === "now" ? "step" : undefined}>
           <span className="ac-mark mk-num" aria-hidden="true">
             {s.state === "done" ? <Check size={12} aria-hidden /> : k + 1}
           </span>
-          <span className="mk-body">{s.name}</span>
-          {s.state === "done" && <span className="mk-meta">완료</span>}
-          {s.state === "now" && <span className="ac-now">지금 단계</span>}
+          <span className="mk-body ac-step-name">{s.name}</span>
         </li>
       ))}
     </ol>

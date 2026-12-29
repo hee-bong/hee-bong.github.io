@@ -8,36 +8,46 @@
   padding: 24px 32px;
 }
 
-/* 단계: 가로 세 칸. 지금 단계는 테두리와 굵은 글씨로 구분 (강조 면은 쓰지 않음) */
+/* 단계: 번호 원 세 개를 선으로 잇고 이름은 아래에. 지금 단계는 두꺼운 테두리와 굵은 글씨로 구분 */
 .ac-steps {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  width: 100%;
+  max-width: 480px;
   margin-bottom: 8px;
 }
 
 .ac-steps li {
+  position: relative;
   display: flex;
+  flex-direction: column;
   align-items: center;
   gap: 8px;
-  height: 32px;
-  padding: 0 12px 0 6px;
-  border-radius: 999px;
-  border: 1px solid transparent;
+  text-align: center;
 }
 
+/* 원과 원 사이 선: 지난 구간은 진하게, 남은 구간은 연하게 */
 .ac-steps li:not(:last-child)::after {
   content: "";
-  width: 24px;
-  height: 1px;
-  margin-left: 4px;
+  position: absolute;
+  top: 11px;
+  left: calc(50% + 16px);
+  width: calc(100% - 32px);
+  height: 2px;
+  border-radius: 1px;
   background: var(--mk-line);
 }
 
+.ac-steps li[data-state="done"]::after {
+  background: var(--mk-text);
+}
+
 .ac-mark {
+  position: relative;
+  z-index: 1;
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -45,7 +55,8 @@
   font-size: 12px;
   line-height: 1;
   font-weight: 600;
-  border: 1px solid var(--mk-sub);
+  background: var(--mk-win);
+  border: 1px solid var(--mk-line);
   color: var(--mk-sub);
 }
 
@@ -55,28 +66,23 @@
   color: var(--mk-on-solid);
 }
 
-.ac-steps li[data-state="now"] {
-  border-color: var(--mk-text);
-}
-
 .ac-steps li[data-state="now"] .ac-mark {
   border: 2px solid var(--mk-text);
   color: var(--mk-text);
-}
-
-.ac-steps li[data-state="now"] .mk-body {
   font-weight: 700;
 }
 
-.ac-steps li[data-state="todo"] .mk-body {
+.ac-step-name {
   color: var(--mk-sub);
 }
 
-.ac-now {
-  font-size: 12px;
-  line-height: 16px;
-  font-weight: 600;
+.ac-steps li[data-state="done"] .ac-step-name {
   color: var(--mk-text);
+}
+
+.ac-steps li[data-state="now"] .ac-step-name {
+  color: var(--mk-text);
+  font-weight: 700;
 }
 
 /* 전환 전과 후 */
@@ -174,14 +180,6 @@
 @container (max-width: 640px) {
   .ac-body {
     padding: 16px;
-  }
-
-  .ac-steps {
-    flex-wrap: wrap;
-  }
-
-  .ac-steps li:not(:last-child)::after {
-    display: none;
   }
 
   .ac-compare {
