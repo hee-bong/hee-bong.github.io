@@ -27,6 +27,8 @@ export const ko = {
     headlineBreakAfter: 0,
     // 모바일에서만 "서비스를" 다음에 줄을 바꿉니다.
     headlineMobileBreakAfter: 3, // 0이면 억지로 줄을 바꾸지 않고 폭에 맞춰 자연스럽게 넘깁니다.
+    // 단어 뒤에 붙는 작은 아이콘 (단어 순서 0부터): 글로벌 뒤 지구본, 웹 뒤 브라우저, 서비스를 뒤 연필
+    headlineIcons: { 0: "globe", 1: "browser", 2: "pencil" } as Record<number, "globe" | "browser" | "pencil">,
     ctaProjects: "프로젝트 보기",
     ctaLinkedIn: "LinkedIn",
     linkedInUrl: "https://www.linkedin.com/in/kimheesung/",

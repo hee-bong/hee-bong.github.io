@@ -10,6 +10,7 @@ import ArrowUpward from "@mui/icons-material/ArrowUpward";
 import CalendarMonth from "@mui/icons-material/CalendarMonth";
 import Close from "@mui/icons-material/Close";
 import Dashboard from "@mui/icons-material/Dashboard";
+import Edit from "@mui/icons-material/Edit";
 import Info from "@mui/icons-material/Info";
 import LinkedIn from "@mui/icons-material/LinkedIn";
 import Layers from "@mui/icons-material/Layers";
@@ -20,6 +21,7 @@ import Search from "@mui/icons-material/Search";
 import Straighten from "@mui/icons-material/Straighten";
 import Translate from "@mui/icons-material/Translate";
 import Verified from "@mui/icons-material/Verified";
+import Web from "@mui/icons-material/Web";
 
 const SET = {
   email: AlternateEmail,
@@ -38,6 +40,8 @@ const SET = {
   badge: Verified,
   info: Info,
   grid: Dashboard,
+  browser: Web,
+  pencil: Edit,
   linkedin: LinkedIn,
 } as const;
 

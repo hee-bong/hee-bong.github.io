@@ -43,6 +43,11 @@ export function Hero() {
                     </span>
                   ))}
                 </span>
+                {h.headlineIcons?.[wi] && (
+                  <span className="hero-icon" style={{ ["--i" as string]: i + 2 }}>
+                    <FilledIcon name={h.headlineIcons[wi]} size={20} />
+                  </span>
+                )}
                 {wi === h.headlineBreakAfter - 1 ? (
                   <br />
                 ) : wi < words.length - 1 ? (
