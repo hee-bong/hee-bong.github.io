@@ -35,17 +35,19 @@ function Steps() {
   );
 }
 
+/** 입력 칸 모양: 위에 이름표, 아래에 아이콘과 값이 든 칸. 강조 면은 "전환 후" 칸에만 씁니다. */
 function IdBox({ kind, big = false }: { kind: "before" | "after"; big?: boolean }) {
   const d = kind === "before" ? BEFORE : AFTER;
   return (
-    <div className={`ac-box${kind === "after" ? " mk-accent" : " mk-card"}${big ? " ac-box--big" : ""}`}>
-      <span className="mk-meta">{d.label}</span>
-      <span className="ac-box-row">
+    <div className={`ac-field${big ? " ac-field--big" : ""}`} data-kind={kind}>
+      <span className="ac-label">
+        <span className="mk-body ac-label-name">{d.name}</span>
+        <span className="mk-meta">{d.label}</span>
+      </span>
+      <span className={`ac-input${kind === "after" ? " mk-accent" : ""}`}>
         <Icon as={kind === "before" ? UserId : Mail} size={20} />
-        <span className="ac-box-text">
-          <span className="mk-body ac-box-name">{d.name}</span>
-          <span className="ac-box-value mk-num">{d.value}</span>
-        </span>
+        <span className="ac-input-value mk-num">{d.value}</span>
+        {kind === "after" && <Check size={16} aria-hidden />}
       </span>
     </div>
   );

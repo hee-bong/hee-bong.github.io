@@ -89,54 +89,78 @@
 .ac-compare {
   display: grid;
   grid-template-columns: 1fr 40px 1fr;
-  align-items: center;
+  align-items: end;
   gap: 16px;
   margin-top: 4px;
 }
 
-.ac-box {
+/* 입력 칸 */
+.ac-field {
   min-width: 0;
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 16px 20px;
-  border-radius: 12px;
 }
 
-.ac-box.mk-accent {
-  border: 1px solid var(--mk-on-lav);
+.ac-label {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
 }
 
-.ac-box-row {
+.ac-label-name {
+  font-weight: 600;
+}
+
+.ac-input {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  height: 48px;
+  padding: 0 14px;
+  border-radius: 8px;
+  border: 1px solid var(--mk-line);
+  background: var(--mk-win);
+  color: var(--mk-text);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
-.ac-box-text {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.ac-box-name {
+.ac-input .mk-icon {
   color: var(--mk-sub);
 }
 
-.ac-box.mk-accent .ac-box-name {
+/* 전환 후: 이 그림에서 하나뿐인 연한 강조 면, 테두리도 진하게 */
+.ac-input.mk-accent {
+  border: 1.5px solid var(--mk-on-lav);
+  box-shadow: none;
+}
+
+.ac-input.mk-accent .mk-icon,
+.ac-input.mk-accent > svg {
   color: var(--mk-on-lav);
 }
 
-.ac-box-value {
-  font-size: 20px;
-  line-height: 28px;
+.ac-input-value {
+  flex: 1;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ac-input.mk-accent .ac-input-value {
   font-weight: 700;
-  overflow-wrap: anywhere;
 }
 
 .ac-arrow {
   display: flex;
   justify-content: center;
+  align-items: center;
+  height: 48px;
   color: var(--mk-sub);
 }
 
@@ -161,13 +185,13 @@
   padding: 24px;
 }
 
-.ac-box--big {
-  padding: 14px 20px;
+.ac-field--big .ac-input {
+  height: 56px;
 }
 
-.ac-box--big .ac-box-value {
-  font-size: 24px;
-  line-height: 32px;
+.ac-field--big .ac-input-value {
+  font-size: 20px;
+  line-height: 28px;
 }
 
 .ac-thumb-arrow {
