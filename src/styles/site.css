@@ -2350,7 +2350,7 @@ html.motion-ok .glance-line.is-in .gg > * {
   }
 }
 
-/* 첫 화면 문장 사이 아이콘: 바탕 없이 글자와 같은 크기, 강조색. 글자가 올라온 뒤 톡 튀어나옴 */
+/* 첫 화면 문장 사이 아이콘: 바탕 없이 글자와 같은 크기, 같은 색. 글자가 올라온 뒤 톡 튀어나옴 */
 .hero-icon {
   display: inline-flex;
   align-items: center;
@@ -2358,7 +2358,7 @@ html.motion-ok .glance-line.is-in .gg > * {
   width: 1em;
   height: 1em;
   margin: 0 0.06em 0 0.14em;
-  color: var(--brand);
+  color: var(--text);
   vertical-align: -0.12em;
 }
 
