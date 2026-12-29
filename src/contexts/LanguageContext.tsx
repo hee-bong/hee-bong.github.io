@@ -1,3 +1,4 @@
+/// <reference types="vite/client" />
 import { createContext, useContext, useState, ReactNode, useEffect } from 'react';
 import { Language, translations, TranslationKey } from '../heebong';
 
@@ -10,10 +11,11 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 /**
- * 영어와 프랑스어 번역이 끝날 때까지 언어 버튼을 숨기고 한국어로 보여 줍니다.
- * 저장된 언어 설정(localStorage의 language)은 지우지 않으니, true로 바꾸면 예전처럼 동작합니다.
+ * 언어 버튼(KO, EN, FR) 보이기.
+ * 미리보기는 VITE_LANG_SWITCH=1로 빌드해서 켜고, 실제 사이트는 히봉이 확인할 때까지 한국어만 보여 줍니다.
+ * 저장된 언어 설정(localStorage의 language)은 그대로 씁니다.
  */
-export const LANGUAGE_SWITCH_ENABLED = false;
+export const LANGUAGE_SWITCH_ENABLED = import.meta.env.VITE_LANG_SWITCH === "1";
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
