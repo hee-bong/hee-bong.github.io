@@ -49,7 +49,9 @@ export function Navbar({ showBrand = true }: { showBrand?: boolean }) {
             <ul className="nav-links" style={{ listStyle: "none", margin: 0, padding: 0 }}>
               {t.nav.links.map((l) => (
                 <li key={l.id}>
-                  <a href={`#${l.id}`}>{l.label}</a>
+                  <a href={`#${l.id}`}>
+                    {l.id === "projects" && import.meta.env.VITE_PROJECTS_VIEW === "tabs" ? t.projectCatalog.navLabel : l.label}
+                  </a>
                 </li>
               ))}
             </ul>

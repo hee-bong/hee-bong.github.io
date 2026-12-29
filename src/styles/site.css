@@ -2257,3 +2257,189 @@ html.motion-ok .hero-icon {
     transform: none !important;
   }
 }
+
+/* ===== 카테고리별 프로젝트 (두 번째 시안) ===== */
+.section-intro {
+  margin-top: 8px !important;
+  color: var(--text-secondary);
+}
+
+/* 분야 탭: 좁은 화면에서는 가로로 밀어서 봅니다. */
+.cat-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  margin: 0 -24px 24px;
+  padding: 2px 24px;
+}
+
+.cat-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.cat-tab {
+  appearance: none;
+  border: 0;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.cat-tab:hover {
+  background: var(--brand-soft);
+}
+
+.cat-tab[aria-selected="true"] {
+  background: var(--brand);
+  color: var(--on-brand);
+  font-weight: 700;
+}
+
+.cat-count {
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.75;
+}
+
+.cat-note {
+  margin-bottom: 16px !important;
+  color: var(--text-secondary);
+}
+
+.site .cat-grid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 720px) {
+  .site .cat-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+.cat-item {
+  min-width: 0;
+}
+
+.cat-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.cat-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 28px 28px;
+  flex: 1;
+}
+
+.cat-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 15px;
+  color: var(--text-secondary);
+}
+
+.cat-kind {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.cat-period {
+  font-variant-numeric: tabular-nums;
+}
+
+.cat-title {
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  transition: color 0.15s ease;
+}
+
+.project-card:hover .cat-title {
+  color: var(--brand);
+}
+
+.cat-text {
+  color: var(--text-secondary);
+}
+
+.site .cat-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  padding: 0;
+  list-style: none;
+}
+
+.cat-tags li {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--hairline);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* 탭을 바꾸면 카드가 60ms 간격으로 올라오며 나타납니다. 동작 줄이기를 켜면 바로 보입니다. */
+html.motion-ok .cat-item {
+  animation: cat-in 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+@keyframes cat-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.motion-ok .cat-item {
+    animation: none;
+  }
+}
+
+@media (max-width: 599px) {
+  .cat-tabs {
+    margin: 0 -20px 20px;
+    padding: 2px 20px;
+  }
+
+  .cat-body {
+    padding: 20px 22px 24px;
+  }
+
+  .site .cat-title {
+    font-size: 18px;
+  }
+}

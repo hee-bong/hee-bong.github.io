@@ -9,6 +9,7 @@ import {
   Hero,
   HowIWork,
   OtherProjects,
+  ProjectCatalog,
   Projects,
 } from "./components/Sections";
 import { ProjectDialog } from "./components/ProjectDialog";
@@ -23,6 +24,9 @@ function projectFromHash(hash: string) {
     ? decodeURIComponent(hash.slice(PROJECT_PREFIX.length))
     : null;
 }
+
+/** 프로젝트 보여 주는 방식. 두 번째 시안은 VITE_PROJECTS_VIEW=tabs로 빌드해 분야별 탭 하나로 보여 줍니다. */
+export const PROJECTS_AS_TABS = import.meta.env.VITE_PROJECTS_VIEW === "tabs";
 
 /** 일하는 방식 섹션 보이기 (히봉 요청으로 2026년 12월 숨김) */
 const SHOW_HOW_I_WORK = false;
@@ -156,8 +160,14 @@ export default function App() {
         <main>
           <Hero />
           <Glance />
-          <Projects onOpen={openProject} />
-          <OtherProjects />
+          {PROJECTS_AS_TABS ? (
+            <ProjectCatalog onOpen={openProject} />
+          ) : (
+            <>
+              <Projects onOpen={openProject} />
+              <OtherProjects />
+            </>
+          )}
           {/* 일하는 방식은 잠시 숨겨 둡니다. 다시 보이려면 아래 줄을 살리면 됩니다. */}
           {SHOW_HOW_I_WORK && <HowIWork />}
           <Feedback />
