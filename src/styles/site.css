@@ -2524,3 +2524,42 @@ html.motion-ok .cat-item {
     padding: 0 20px;
   }
 }
+
+/* 분야별 묶음: 분야 제목(전체 탭) > 프로젝트 소제목 > 카드 */
+.cat-group + .cat-group {
+  margin-top: 48px;
+}
+
+.cat-group-title {
+  margin-bottom: 16px !important;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.cat-sub-group + .cat-sub-group {
+  margin-top: 28px;
+}
+
+.cat-sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px !important;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cat-sub::before {
+  content: "";
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--hairline);
+}
+
+.cat-sub-count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}

@@ -261,8 +261,57 @@ export function ProjectCatalog({
   }, []);
   const countOf = (id: string) =>
     id === "all" ? c.items.length : c.items.filter((p) => p.category === id).length;
-  const shown = active === "all" ? c.items : c.items.filter((p) => p.category === active);
   const labelOf = (id: string) => c.categories.find((k) => k.id === id)?.label ?? "";
+
+  // 분야 안에서 이어지는 같은 프로젝트끼리 묶습니다. 프로젝트가 없는 일은 소제목 없이 둡니다.
+  type Item = (typeof c.items)[number];
+  const cats = active === "all" ? c.categories.filter((k) => k.id !== "all").map((k) => k.id) : [active];
+  const groups = cats
+    .map((cat) => {
+      const projects: { project: string; items: Item[] }[] = [];
+      for (const it of c.items.filter((x) => x.category === cat)) {
+        const last = projects[projects.length - 1];
+        if (last && last.project === it.project) last.items.push(it);
+        else projects.push({ project: it.project, items: [it] });
+      }
+      return { category: cat, projects };
+    })
+    .filter((g) => g.projects.length > 0);
+  const order = groups.flatMap((g) => g.projects.flatMap((pg) => pg.items.map((x) => x.slug)));
+  const TitleTag = active === "all" ? "h5" : "h4";
+  const renderCard = (p: Item, i: number) => (
+    <li key={p.slug} className="cat-item" style={{ ["--d" as string]: `${Math.min(i, 12) * 50}ms` }}>
+      {/* 썸네일 그림 없이 글로만. 모든 카드가 상세 화면을 엽니다. */}
+      <a
+        className="card project-card cat-card"
+        href={`#/projects/${p.slug}`}
+        data-project-card={p.slug}
+        onClick={(e: MouseEvent<HTMLAnchorElement>) => {
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          onOpen(p.slug, e.currentTarget);
+        }}
+      >
+        <div className="cat-body">
+          <span className="cat-meta">
+            <span>{p.company}</span>
+            {p.period && <span className="cat-period">{p.period}</span>}
+          </span>
+          <TitleTag className="cat-title">{p.title}</TitleTag>
+          <p className="cat-text">{p.text}</p>
+          <ul className="cat-tags">
+            {p.tags.map((tag) => (
+              <li key={tag}>{tag}</li>
+            ))}
+          </ul>
+          <span className="project-more">
+            {c.open}
+            <FilledIcon name="arrowRight" size={16} />
+          </span>
+        </div>
+      </a>
+    </li>
+  );
 
   const onKey = (e: KeyboardEvent<HTMLButtonElement>, i: number) => {
     const n = c.categories.length;
@@ -323,46 +372,30 @@ export function ProjectCatalog({
         </Reveal>
         <div id="cat-panel" role="tabpanel" aria-labelledby={`cat-tab-${active}`} className="cat-panel">
           {active === "personal" && <p className="cat-note">{c.personalNote}</p>}
-          <ul className="cat-grid" key={active}>
-            {shown.map((p, i) => {
-              return (
-                <li key={p.slug} className="cat-item" style={{ ["--d" as string]: `${i * 60}ms` }}>
-                  {/* 썸네일 그림 없이 글로만. 모든 카드가 상세 화면을 엽니다. */}
-                  <a
-                    className="card project-card cat-card"
-                    href={`#/projects/${p.slug}`}
-                    data-project-card={p.slug}
-                    onClick={(e: MouseEvent<HTMLAnchorElement>) => {
-                      if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
-                      e.preventDefault();
-                      onOpen(p.slug, e.currentTarget);
-                    }}
-                  >
-                    <div className="cat-body">
-                      <span className="cat-meta">
-                        {active === "all" && <span className="cat-kind">{labelOf(p.category)}</span>}
-                        <span>{p.company}</span>
-                        {p.period && <span className="cat-period">{p.period}</span>}
-                      </span>
-                      {/* 프로젝트 이름은 회사와 붙어 보이지 않게, 제목 바로 위에 따로 둡니다. */}
-                      {p.project && <span className="cat-project">{p.project}</span>}
-                      <h3 className="cat-title">{p.title}</h3>
-                      <p className="cat-text">{p.text}</p>
-                      <ul className="cat-tags">
-                        {p.tags.map((tag) => (
-                          <li key={tag}>{tag}</li>
-                        ))}
+          {/* 위계: 분야 탭 > 프로젝트 소제목 > 카드. 전체 탭에서는 분야 제목이 맨 위에 하나 더 붙습니다. */}
+          <div key={active}>
+            {groups.map((g) => (
+              <div key={g.category} className="cat-group">
+                {active === "all" && <h3 className="cat-group-title">{labelOf(g.category)}</h3>}
+                {g.projects.map((pg, gi) => {
+                  const SubTag = active === "all" ? "h4" : "h3";
+                  return (
+                    <div key={`${pg.project}-${gi}`} className="cat-sub-group">
+                      {pg.project && (
+                        <SubTag className="cat-sub">
+                          {pg.project}
+                          <span className="cat-sub-count">{pg.items.length}</span>
+                        </SubTag>
+                      )}
+                      <ul className="cat-grid">
+                        {pg.items.map((p) => renderCard(p, order.indexOf(p.slug)))}
                       </ul>
-                      <span className="project-more">
-                        {c.open}
-                        <FilledIcon name="arrowRight" size={16} />
-                      </span>
                     </div>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+                  );
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
