@@ -2563,3 +2563,167 @@ html.motion-ok .cat-item {
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
+
+/* ===== 묶음 소제목 디자인 시안 (비교용) ===== */
+.gs-picker {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: -8px 0 24px;
+  padding: 10px 12px;
+  border: 1px dashed var(--hairline);
+  border-radius: 14px;
+}
+
+.gs-picker-label {
+  margin-right: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+/* 1. 선 라벨: 작은 굵은 글씨, 개수, 오른쪽으로 이어지는 가는 선 */
+.cat-panel[data-gs="1"] .cat-sub {
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.cat-panel[data-gs="1"] .cat-sub::before {
+  display: none;
+}
+
+.cat-panel[data-gs="1"] .cat-sub::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.cat-panel[data-gs="1"] .cat-sub-count {
+  order: 0;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+/* 2. 면으로 묶기: 프로젝트마다 둥근 회색 면, 그 안에 흰 카드 */
+.cat-panel[data-gs="2"] .cat-sub-group {
+  padding: 20px;
+  border-radius: var(--radius-card);
+  background: var(--surface);
+}
+
+.cat-panel[data-gs="2"] .cat-sub-group + .cat-sub-group {
+  margin-top: 16px;
+}
+
+.cat-panel[data-gs="2"] .cat-sub-group .cat-card {
+  background: var(--page);
+}
+
+.cat-panel[data-gs="2"] .cat-sub {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px !important;
+}
+
+.cat-panel[data-gs="2"] .cat-sub::before {
+  display: none;
+}
+
+.cat-panel[data-gs="2"] .cat-sub-count {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: var(--page);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* 3. 왼쪽 제목: 넓은 화면에서 제목은 왼쪽 칸, 카드는 오른쪽 */
+.cat-panel[data-gs="3"] .cat-sub::before {
+  display: none;
+}
+
+.cat-panel[data-gs="3"] .cat-sub {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.cat-panel[data-gs="3"] .cat-sub-count::after {
+  content: "개";
+}
+
+.cat-panel[data-gs="3"] .cat-sub-count {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 900px) {
+  .cat-panel[data-gs="3"] .cat-sub-group {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr);
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 1px solid var(--hairline);
+  }
+
+  .cat-panel[data-gs="3"] .cat-sub-group:not(:has(.cat-sub)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .cat-panel[data-gs="3"] .cat-sub-group + .cat-sub-group {
+    margin-top: 24px;
+  }
+
+  .cat-panel[data-gs="3"] .cat-sub {
+    margin-bottom: 0 !important;
+  }
+
+  .cat-panel[data-gs="3"] .cat-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* 4. 칩: 연한 강조 면의 둥근 칩 안에 이름과 개수 */
+.cat-panel[data-gs="4"] .cat-sub {
+  display: inline-flex;
+  height: 32px;
+  padding: 0 6px 0 14px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--on-soft);
+}
+
+.cat-panel[data-gs="4"] .cat-sub::before {
+  display: none;
+}
+
+.cat-panel[data-gs="4"] .cat-sub-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--page);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--on-soft);
+}

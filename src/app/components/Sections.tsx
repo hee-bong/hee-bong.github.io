@@ -240,6 +240,8 @@ export function ProjectCatalog({
   const { t } = useLanguage();
   const c = t.projectCatalog;
   const [active, setActive] = useState(c.categories[0].id);
+  // 묶음 소제목 디자인 시안 (비교용). 히봉이 고르면 하나만 남기고 이 선택 칸은 뺍니다.
+  const [gs, setGs] = useState("1");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   // 탭 줄이 넘칠 때, 아직 가려진 탭이 있는 쪽 끝만 흐리게 해서 더 있다는 걸 보여 줍니다.
   const rowRef = useRef<HTMLDivElement>(null);
@@ -370,7 +372,20 @@ export function ProjectCatalog({
             ))}
           </div>
         </Reveal>
-        <div id="cat-panel" role="tabpanel" aria-labelledby={`cat-tab-${active}`} className="cat-panel">
+        <div className="gs-picker" role="group" aria-label="묶음 디자인 시안">
+          <span className="gs-picker-label">묶음 디자인 시안</span>
+          {[
+            ["1", "1. 선 라벨"],
+            ["2", "2. 면으로 묶기"],
+            ["3", "3. 왼쪽 제목"],
+            ["4", "4. 칩"],
+          ].map(([id, label]) => (
+            <button key={id} type="button" className="chip" aria-pressed={gs === id} onClick={() => setGs(id)}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <div id="cat-panel" role="tabpanel" aria-labelledby={`cat-tab-${active}`} className="cat-panel" data-gs={gs}>
           {active === "personal" && <p className="cat-note">{c.personalNote}</p>}
           {/* 위계: 분야 탭 > 프로젝트 소제목 > 카드. 전체 탭에서는 분야 제목이 맨 위에 하나 더 붙습니다. */}
           <div key={active}>
