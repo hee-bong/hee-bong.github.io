@@ -5,6 +5,13 @@
  */
 import { Award, Check, Clap, Donate, FileText, Play, Upload } from "../mockups/icons";
 import { ease, pressed, type SceneDef, seg, typed } from "./Stage";
+import * as A from "./scenes-account";
+import * as G from "./scenes-global";
+import * as GR from "./scenes-growth";
+import * as L2 from "./scenes-learn";
+import * as MK from "./scenes-marketing";
+import * as O from "./scenes-other";
+import * as P from "./scenes-personal";
 
 /* ---------- exp-2-4: 이메일 입력 칸에서 @가 글자를 따라옵니다 ---------- */
 const EMAIL_USER = "sample";
@@ -171,77 +178,6 @@ export const FILTER_SCENE: SceneDef = {
   render: (p) => <FilterScene {...p} />,
 };
 
-/* ---------- exp-1-1: 작은 사이트 여섯 개가 가운데로 모여 하나의 사이트가 됩니다 ---------- */
-const MINIS = [
-  { name: "제품 A", x: 17, y: 28 },
-  { name: "제품 B", x: 50, y: 24 },
-  { name: "제품 C", x: 83, y: 28 },
-  { name: "국가 A", x: 17, y: 74 },
-  { name: "국가 B", x: 50, y: 78 },
-  { name: "국가 C", x: 83, y: 74 },
-];
-const S = { move: 900, moveEnd: 2300, show: 2100, showEnd: 2800 };
-
-function MergeScene({ t }: { t: number }) {
-  const m = ease(seg(t, S.move, S.moveEnd));
-  const u = ease(seg(t, S.show, S.showEnd));
-  return (
-    <div className="mm-merge">
-      {MINIS.map((s, i) => {
-        const x = s.x + (50 - s.x) * m;
-        const y = s.y + (52 - s.y) * m;
-        return (
-          <div
-            key={s.name}
-            className="mm-mini mk-card"
-            style={{
-              left: `${x}%`,
-              top: `${y}%`,
-              opacity: 1 - m,
-              transform: `translate(-50%, -50%) scale(${1 - 0.55 * m}) rotate(${(i % 2 ? 2 : -2) * (1 - m)}deg)`,
-            }}
-          >
-            <span className="mm-mini-bar" />
-            <span className="mk-meta mm-mini-name">{s.name}</span>
-            <span className="mm-mini-line" />
-            <span className="mm-mini-line mm-mini-line--short" />
-          </div>
-        );
-      })}
-      {u > 0 && (
-        <div
-          className="mm-site mk-card"
-          style={{ opacity: u, transform: `translate(-50%, -50%) scale(${0.85 + 0.15 * u})` }}
-        >
-          <div className="mm-site-bar mk-accent">
-            <span className="mk-meta mk-num">example.com</span>
-          </div>
-          <div className="mm-site-nav">
-            <span className="mk-body">제품 A</span>
-            <span className="mk-body">제품 B</span>
-            <span className="mk-body">제품 C</span>
-          </div>
-          <div className="mm-site-body">
-            <span className="mk-section">하나의 사이트</span>
-            <span className="mm-site-countries">
-              <span className="mk-tag">국가 A</span>
-              <span className="mk-tag">국가 B</span>
-              <span className="mk-tag">국가 C</span>
-            </span>
-          </div>
-        </div>
-      )}
-    </div>
-  );
-}
-
-export const MERGE_SCENE: SceneDef = {
-  loop: S.showEnd + 2400,
-  done: S.showEnd,
-  alt: "제품 A, 제품 B, 제품 C, 국가 A, 국가 B, 국가 C라고 적힌 작은 사이트 여섯 개가 가운데로 모여 하나의 사이트가 되는 예시 화면.",
-  render: (p) => <MergeScene {...p} />,
-};
-
 /* ---------- exp-3-8: 과제 시작, 파일 제출, 전문가 검토, 인증서 ---------- */
 const L = { start: 900, file: 1500, submit: 2300, review: 2400, reviewed: 3900, cert: 4100 };
 const L_DONE = L.cert + 400;
@@ -311,9 +247,59 @@ export const LEARN_SCENE: SceneDef = {
 
 /** slug별 장면. 아직 없는 slug는 움직이는 예시 화면 없이 글만 보여 줍니다. */
 export const SCENES: Record<string, SceneDef> = {
+  "exp-1-1": G.EXP_1_1,
+  "exp-1-2": G.EXP_1_2,
+  "exp-1-3": G.EXP_1_3,
+  "exp-1-4": G.EXP_1_4,
+  "exp-1-7": G.EXP_1_7,
+  "exp-2-1": A.EXP_2_1,
+  "exp-2-2": A.EXP_2_2,
+  "exp-2-3": A.EXP_2_3,
   "exp-2-4": EMAIL_SCENE,
-  "exp-4-5": CLAP_SCENE,
+  "exp-2-5": A.EXP_2_5,
+  "exp-2-6": A.EXP_2_6,
+  "exp-2-7": A.EXP_2_7,
+  "exp-2-8": A.EXP_2_8,
+  "exp-2-9": A.EXP_2_9,
+  "exp-2-10": A.EXP_2_10,
+  "exp-3-1": L2.EXP_3_1,
   "exp-3-2": FILTER_SCENE,
-  "exp-1-1": MERGE_SCENE,
+  "exp-3-3": L2.EXP_3_3,
+  "exp-3-4": L2.EXP_3_4,
+  "exp-3-5": L2.EXP_3_5,
+  "exp-3-6": L2.EXP_3_6,
+  "exp-3-7": L2.EXP_3_7,
   "exp-3-8": LEARN_SCENE,
+  "exp-3-9": L2.EXP_3_9,
+  "exp-3-10": L2.EXP_3_10,
+  "exp-3-11": L2.EXP_3_11,
+  "exp-3-12": L2.EXP_3_12,
+  "exp-3-13": L2.EXP_3_13,
+  "exp-4-1": GR.EXP_4_1,
+  "exp-4-2": GR.EXP_4_2,
+  "exp-4-3": GR.EXP_4_3,
+  "exp-4-4": GR.EXP_4_4,
+  "exp-4-5": CLAP_SCENE,
+  "exp-4-6": GR.EXP_4_6,
+  "exp-4-7": GR.EXP_4_7,
+  "exp-4-8": GR.EXP_4_8,
+  "exp-5-1": MK.EXP_5_1,
+  "exp-5-2": MK.EXP_5_2,
+  "exp-5-3": MK.EXP_5_3,
+  "exp-5-4": MK.EXP_5_4,
+  "exp-5-5": MK.EXP_5_5,
+  "exp-5-6": MK.EXP_5_6,
+  "exp-5-7": MK.EXP_5_7,
+  "exp-5-8": MK.EXP_5_8,
+  "exp-5-9": MK.EXP_5_9,
+  "exp-6-1": P.EXP_6_1,
+  "exp-6-2": P.EXP_6_2,
+  "exp-6-3": P.EXP_6_3,
+  "exp-6-4": P.EXP_6_4,
+  "exp-7-1": O.EXP_7_1,
+  "exp-7-2": O.EXP_7_2,
+  "exp-7-3": O.EXP_7_3,
+  "exp-7-6": O.EXP_7_6,
+  "exp-7-7": O.EXP_7_7,
+  // exp-7-8 영어 발표는 히봉 요청대로 글만 보여 줍니다.
 };
