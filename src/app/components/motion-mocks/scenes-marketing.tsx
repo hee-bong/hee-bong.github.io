@@ -55,7 +55,7 @@ export const EXP_5_2 = scene(
         </span>
         <span
           className="mm-lens mk-accent"
-          style={{ transform: `translate(-50%, calc(-50% + ${105 * m}px)) scale(${1 - 0.15 * m})` }}
+          style={{ transform: `translate(-50%, calc(-50% + ${88 * m}px)) scale(${1 - 0.15 * m})` }}
         >
           <Fx show={m > 0.4} as="span" className="mk-meta mm-strong">
             겹치는 사람
