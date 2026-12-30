@@ -265,17 +265,22 @@ export function ProjectCatalog({
     id === "all" ? c.items.length : c.items.filter((p) => p.category === id).length;
   const labelOf = (id: string) => c.categories.find((k) => k.id === id)?.label ?? "";
 
-  // 분야 안에서 이어지는 같은 프로젝트끼리 묶습니다. 프로젝트가 없는 일은 소제목 없이 둡니다.
+  // 분야 안에서 같은 프로젝트끼리 묶습니다.
   type Item = (typeof c.items)[number];
   const cats = active === "all" ? c.categories.filter((k) => k.id !== "all").map((k) => k.id) : [active];
   const groups = cats
     .map((cat) => {
+      // 같은 프로젝트끼리 묶고, 어느 프로젝트에도 속하지 않는 일은 맨 뒤 "단독 프로젝트" 묶음으로 모읍니다.
+      // 분야 전체가 단독 일뿐이면(개인 프로젝트) 소제목 없이 둡니다.
+      const inCat = c.items.filter((x) => x.category === cat);
       const projects: { project: string; items: Item[] }[] = [];
-      for (const it of c.items.filter((x) => x.category === cat)) {
-        const last = projects[projects.length - 1];
-        if (last && last.project === it.project) last.items.push(it);
+      for (const it of inCat.filter((x) => x.project)) {
+        const g = projects.find((p) => p.project === it.project);
+        if (g) g.items.push(it);
         else projects.push({ project: it.project, items: [it] });
       }
+      const solo = inCat.filter((x) => !x.project);
+      if (solo.length) projects.push({ project: projects.length ? c.soloLabel : "", items: solo });
       return { category: cat, projects };
     })
     .filter((g) => g.projects.length > 0);

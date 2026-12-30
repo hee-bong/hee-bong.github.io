@@ -234,6 +234,7 @@ export const ko = {
     open: "자세히 보기",
     tagsLabel: "해 본 일",
     pointsLabel: "맡은 일",
+    soloLabel: "단독 프로젝트",
     close: "닫기",
     categories: [
       { id: "all", label: "전체" },
