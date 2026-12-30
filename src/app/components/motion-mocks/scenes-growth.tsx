@@ -1,7 +1,7 @@
 /** 개선과 검증 분야의 움직이는 예시 화면 (exp-4-5는 scenes.tsx) */
 import { ArrowRight, Check, Info } from "../mockups/icons";
 import { ease, pressed, seg } from "./Stage";
-import { Btn, Fx, on, Phone, Pill, Sample, scene, Seg } from "./kit";
+import { Btn, Fx, on, Phone, Pill, scene, Seg } from "./kit";
 
 /* exp-4-1: 캘린더에서 날짜를 누르면 그날의 행사가 아래에 나옵니다. */
 const CAL = { press: 1300, list: 1500 };
@@ -165,7 +165,6 @@ export const EXP_4_6 = scene(
       <div className="mm-box mm-col mm-w-wide">
         <span className="mm-row-gap mm-between">
           <span className="mk-section">학습 플랫폼 리포트</span>
-          <Sample>막대는 예시</Sample>
         </span>
         {STAGES.map((s, i) => (
           <div key={s.n} className="mm-funnel-row">

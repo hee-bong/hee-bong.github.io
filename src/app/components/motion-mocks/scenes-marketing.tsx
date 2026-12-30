@@ -1,7 +1,7 @@
 /** 마케팅 분야의 움직이는 예시 화면 */
 import { ArrowRight, Check, Mail, X } from "../mockups/icons";
 import { ease, pressed, seg, typed } from "./Stage";
-import { Btn, Bubble, Fx, on, Pill, Sample, scene, Seg } from "./kit";
+import { Btn, Bubble, Fx, on, Pill, scene, Seg } from "./kit";
 
 /* exp-5-1: 지역과 관심 제품을 고르면 받을 사람이 좁혀지고 메일이 발송됩니다. */
 const SEGT = { region: 900, product: 1800, send: 2900, sent: 3100 };
@@ -21,7 +21,6 @@ export const EXP_5_1 = scene(
           </span>
           <span className="mm-row-gap mm-between mm-mt">
             <span className="mk-body">받을 사람</span>
-            <Sample>막대는 예시</Sample>
           </span>
           <span className="mm-bar-track">
             <span className="mm-bar-fill" style={{ transform: `scaleX(${w})` }} />
@@ -198,7 +197,7 @@ export const EXP_5_6 = scene(
         <div className="mm-box mm-kw mm-w-wide">
           <span className="mk-meta">키워드</span>
           <span className="mk-meta">노출 위치</span>
-          <span className="mk-meta">입찰가 (예시)</span>
+          <span className="mk-meta">입찰가</span>
           {KW.map((r, i) => {
             const checked = i <= cur;
             const adjusted = t >= KT[i] + 500;
@@ -235,7 +234,7 @@ export const EXP_5_7 = scene(
         <span className="mk-section">상품 A</span>
         <span className="mm-field-label">상품 정보</span>
         <span className="mm-field">{typed("Coque de protection A", t, PF.name, 55) || <span className="mm-sub">비어 있음</span>}</span>
-        <span className="mm-field-label">재고 (예시)</span>
+        <span className="mm-field-label">재고</span>
         <span className="mm-field mk-num">{typed("120", t, PF.stock, 150) || <span className="mm-sub">비어 있음</span>}</span>
         <span className="mm-field-label">프로모션</span>
         <span className={`mm-field${on(t, PF.promo + 500) ? " mk-accent" : ""}`}>

@@ -3,71 +3,111 @@ import { ArrowRight, Check, Info, Mail, Search } from "../mockups/icons";
 import { ease, pressed, seg, typed } from "./Stage";
 import { Btn, CheckLine, Fx, on, Pill, scene, Seg, Toggle, Win } from "./kit";
 
-/* exp-2-1: 사용자 유형을 바꿀 때마다 전환 단계가 달라집니다. */
+/* exp-2-1: 사용자 유형을 바꿀 때마다 전환 단계가 달라집니다. 단계는 상자와 화살표로 이은 흐름으로 보여 줍니다. */
 const TYPES = ["인증 완료", "국내, 인증 없음", "해외, 인증 없음"];
 const FLOWS = [
   ["새 로그인", "기존 정보 이전", "완료"],
   ["전환 안내", "기존 로그인", "인증과 전환", "완료"],
   ["새 로그인", "인증과 전환", "다시 로그인", "완료"],
 ];
-const UT = [0, 1700, 3400];
+const UT = [0, 1800, 3600];
 export const EXP_2_1 = scene(
-  UT[2] + 500,
+  UT[2] + 700,
   "사용자 유형을 인증을 마친 사용자, 인증 정보가 없는 국내 사용자, 인증 정보가 없는 해외 사용자로 바꿀 때마다 이메일 계정 전환 단계가 달라지는 예시 화면.",
   ({ t }) => {
     const i = UT.filter((x) => t >= x).length - 1;
-    const down = UT.findIndex((x) => x > 0 && pressed(t, x));
+    const moving = i > 0 ? ease(seg(t, UT[i], UT[i] + 320)) : 1;
+    const pos = i > 0 ? i - 1 + moving : 0;
+    const flow = FLOWS[i];
     return (
-      <div className="mm-pad mm-center-col">
-        <span className="mk-meta mm-mb4">사용자 유형</span>
-        <div className="mm-mb">
-          <Seg options={TYPES} sel={i} down={down} />
-        </div>
-        <ol className="mm-flow" key={i}>
-          {FLOWS[i].map((s, k) => (
-            <li key={s + k} className="mm-pop" style={{ animationDelay: `${k * 90}ms` }}>
-              <span className={`mm-flow-step${k === FLOWS[i].length - 1 ? " mk-accent" : ""}`}>
-                <span className="mk-meta mk-num">{k + 1}</span>
-                <span className="mk-body">{s}</span>
+      <div className="mm-center">
+        <div className="mm-lane-wrap">
+          <div className="mm-hseg mm-hseg-3" role="presentation">
+            <span className="mm-hseg-thumb" style={{ transform: `translateX(${pos * 100}%)` }} />
+            {TYPES.map((l, n) => (
+              <span key={l} className={`mm-hseg-item${n === i ? " is-on" : ""}`}>
+                {l}
               </span>
-              {k < FLOWS[i].length - 1 && (
-                <span className="mm-arrow">
-                  <ArrowRight size={16} aria-hidden />
-                </span>
-              )}
-            </li>
-          ))}
-        </ol>
+            ))}
+          </div>
+          <div className="mm-lane">
+            <span className="mm-lane-label">
+              <span className="mm-hig-name">이메일 계정 전환</span>
+              <span className="mm-hig-sub">{flow.length}단계</span>
+            </span>
+            <ol className="mm-lane-flow" key={i}>
+              {flow.map((s, k) => {
+                const last = k === flow.length - 1;
+                return (
+                  <li key={s + k} className="mm-rise" style={{ animationDelay: `${k * 110}ms` }}>
+                    <span className={`mm-node${last ? " mk-accent" : ""}`}>
+                      <span className="mm-node-title">{s}</span>
+                      <span className="mm-node-chip mk-num">{k + 1}단계</span>
+                    </span>
+                    {!last && <span className="mm-lane-arrow" aria-hidden />}
+                  </li>
+                );
+              })}
+            </ol>
+          </div>
+        </div>
       </div>
     );
   },
 );
 
-/* exp-2-2: 로그인 방식이 바뀐다는 안내가 메일, 팝업, 자주 묻는 질문 순서로 나타납니다. */
-const N = [700, 1900, 3100];
+/* exp-2-2: 로그인 방식이 바뀐다는 안내가 메일, 사이트 팝업, 자주 묻는 질문 화면에 차례로 나타납니다. */
+const N = [500, 1700, 2900];
 export const EXP_2_2 = scene(
-  N[2] + 400,
+  N[2] + 600,
   "로그인 방식이 이메일로 바뀐다는 안내가 메일, 사이트 팝업, 자주 묻는 질문 순서로 차례로 나타나는 예시 화면.",
   ({ t }) => (
-    <div className="mm-pad mm-notice-grid">
-      <Fx show={on(t, N[0])} className="mm-box mm-col">
-        <span className="mk-meta">1. 메일</span>
-        <span className="mm-row-gap">
-          <Mail size={16} aria-hidden />
-          <span className="mk-body mm-strong">로그인 방식이 이메일로 바뀝니다</span>
+    <div className="mm-pad mm-screens">
+      <Fx show={on(t, N[0])} className="mm-screen">
+        <span className="mm-screen-step">
+          <span className="mm-node-chip mk-num">1</span>메일
+        </span>
+        <span className="mm-screen-body mk-card">
+          <span className="mm-mail-from">
+            <i className="mm-avatar" aria-hidden />
+            <span className="mm-hig-sub">고객센터</span>
+          </span>
+          <span className="mm-hig-name">로그인 방식이 이메일로 바뀝니다</span>
+          <i className="mm-sk-line" />
+          <i className="mm-sk-line mm-sk-short" />
+          <span className="mm-mini-btn">자세히 보기</span>
         </span>
       </Fx>
-      <Fx show={on(t, N[1])} className="mm-box mm-col">
-        <span className="mk-meta">2. 팝업</span>
-        <span className="mk-body mm-strong">이제 이메일로 로그인해요</span>
-        <span>
-          <Btn kind="primary">확인</Btn>
+      <Fx show={on(t, N[1])} className="mm-screen">
+        <span className="mm-screen-step">
+          <span className="mm-node-chip mk-num">2</span>사이트 팝업
+        </span>
+        <span className="mm-screen-body mk-card mm-dimmed">
+          <i className="mm-sk-band" />
+          <i className="mm-sk-line" />
+          <i className="mm-sk-line mm-sk-short" />
+          <span className="mm-modal">
+            <span className="mm-hig-name">이제 이메일로 로그인해요</span>
+            <span className="mm-mini-btn is-primary">확인</span>
+          </span>
         </span>
       </Fx>
-      <Fx show={on(t, N[2])} className="mm-box mm-col mk-accent">
-        <span className="mk-meta">3. 자주 묻는 질문</span>
-        <span className="mk-body mm-strong">로그인 방식이 바뀌나요?</span>
-        <span className="mk-body">네, 이메일로 로그인합니다.</span>
+      <Fx show={on(t, N[2])} className="mm-screen">
+        <span className="mm-screen-step">
+          <span className="mm-node-chip mk-num">3</span>자주 묻는 질문
+        </span>
+        <span className="mm-screen-body mk-card">
+          <span className="mm-faq is-open">
+            <span className="mm-hig-name">로그인 방식이 바뀌나요?</span>
+            <span className="mm-hig-sub">네, 이메일로 로그인합니다.</span>
+          </span>
+          <span className="mm-faq">
+            <i className="mm-sk-line" />
+          </span>
+          <span className="mm-faq">
+            <i className="mm-sk-line mm-sk-short" />
+          </span>
+        </span>
       </Fx>
     </div>
   ),
@@ -76,64 +116,102 @@ export const EXP_2_2 = scene(
 /* exp-2-3: 국내를 고르면 이메일과 명의자 인증, 해외를 고르면 이메일과 휴대전화 인증이 나옵니다. */
 const SG = 2200;
 export const EXP_2_3 = scene(
-  SG + 500,
+  SG + 600,
   "회원가입 화면에서 국내를 고르면 이메일과 명의자 인증이, 해외로 바꾸면 이메일과 휴대전화 인증이 나오는 예시 화면.",
   ({ t }) => {
     const abroad = on(t, SG);
+    const pos = ease(seg(t, SG, SG + 300));
     return (
       <div className="mm-center">
-        <div className="mk-card mm-login">
-          <span className="mk-section">회원가입</span>
-          <Seg options={["국내", "해외"]} sel={abroad ? 1 : 0} down={pressed(t, SG) ? 1 : -1} />
-          <span className="mm-field-label">이메일</span>
-          <span className="mm-field mk-num">sample@example.com</span>
-          <span className="mm-field-label">인증</span>
-          <span className="mm-field mk-accent mm-pop" key={abroad ? "p" : "n"}>
-            <Check size={16} aria-hidden />
-            &nbsp;{abroad ? "휴대전화 인증" : "명의자 인증"}
-          </span>
+        <div className="mm-hig mm-signup mk-card">
+          <div className="mm-hig-head">
+            <span className="mm-hig-title">회원가입</span>
+            <div className="mm-hseg mm-hseg-2" role="presentation">
+              <span className="mm-hseg-thumb" style={{ transform: `translateX(${pos * 100}%)` }} />
+              {["국내", "해외"].map((l, n) => (
+                <span key={l} className={`mm-hseg-item${n === (abroad ? 1 : 0) ? " is-on" : ""}`}>
+                  {l}
+                </span>
+              ))}
+            </div>
+          </div>
+          <div className="mm-form-rows">
+            <span className="mm-form-row">
+              <span className="mm-form-label">이메일</span>
+              <span className="mm-hig-input mk-num">sample@example.com</span>
+            </span>
+            <span className="mm-form-row">
+              <span className="mm-form-label">인증</span>
+              <span className="mm-hig-input mm-verify mk-accent mm-rise" key={abroad ? "p" : "n"}>
+                <Check size={16} aria-hidden />
+                {abroad ? "휴대전화 인증" : "명의자 인증"}
+              </span>
+            </span>
+          </div>
+          <span className="mm-hig-cta">가입하기</span>
         </div>
       </div>
     );
   },
 );
 
-/* exp-2-5: 뒤섞인 상품 항목이 다섯 단계로 정리됩니다. */
-const LEVELS = ["프로그램", "모듈", "옵션", "제품", "상품"];
-const MIXED = [
-  { lv: 2, sx: 20, sy: 30 },
-  { lv: 0, sx: 74, sy: 22 },
-  { lv: 4, sx: 46, sy: 72 },
-  { lv: 1, sx: 82, sy: 66 },
-  { lv: 3, sx: 14, sy: 78 },
+/* exp-2-5: 기능끼리 얽혀 있던 상품이 판매 단위 두 묶음으로 정리됩니다. 내부 단계 이름은 쓰지 않습니다. */
+const FEATS = [
+  { n: "기능 A", x: 16, y: 30, to: 0, row: 0 },
+  { n: "기능 B", x: 52, y: 22, to: 0, row: 1 },
+  { n: "기능 C", x: 84, y: 40, to: 1, row: 0 },
+  { n: "기능 D", x: 30, y: 72, to: 0, row: 2 },
+  { n: "기능 E", x: 66, y: 64, to: 1, row: 1 },
+  { n: "기능 F", x: 86, y: 82, to: 1, row: 2 },
 ];
-const SO = { start: 900, each: 160, travel: 900 };
-const SO_DONE = SO.start + 4 * SO.each + SO.travel + 200;
+const TANGLE = [
+  [0, 2],
+  [0, 4],
+  [1, 3],
+  [1, 5],
+  [2, 3],
+  [3, 4],
+  [4, 5],
+  [0, 5],
+];
+const SO = { boxes: 1400, start: 1600, each: 120, travel: 900 };
+const SO_DONE = SO.start + 5 * SO.each + SO.travel + 200;
 export const EXP_2_5 = scene(
   SO_DONE,
-  "뒤섞여 있던 프로그램 A, 모듈 A, 옵션 A, 제품 A, 상품 A가 프로그램, 모듈, 옵션, 제품, 상품의 다섯 단계 자리로 차례로 정리되는 예시 화면.",
+  "기능 A부터 기능 F까지 서로 선으로 얽혀 있던 상품 구성이, 판매 단위 A와 판매 단위 B 두 묶음 안으로 차례로 정리되는 예시 화면.",
   ({ t }) => {
-    const lab = ease(seg(t, SO.start - 300, SO.start + 300));
+    const box = ease(seg(t, SO.boxes, SO.boxes + 400));
+    const untangle = ease(seg(t, SO.start, SO.start + 700));
     return (
       <div className="mm-merge">
-        {LEVELS.map((l, i) => (
-          <span key={l} className="mm-level" style={{ top: `${12 + i * 17}%`, opacity: lab }}>
-            <span className="mk-meta mk-num">{i + 1}</span>
-            <span className="mk-body mm-strong">{l}</span>
-          </span>
+        <svg className="mm-tangle" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden style={{ opacity: 1 - untangle }}>
+          {TANGLE.map(([a, b]) => (
+            <line key={`${a}-${b}`} x1={FEATS[a].x} y1={FEATS[a].y} x2={FEATS[b].x} y2={FEATS[b].y} />
+          ))}
+        </svg>
+        {[0, 1].map((b) => (
+          <div key={b} className="mm-unit" style={{ left: b ? "73%" : "27%", opacity: box, transform: `translate(-50%, -50%) scale(${0.96 + 0.04 * box})` }}>
+            <span className="mm-unit-head">
+              <span className="mm-hig-name">판매 단위 {b ? "B" : "A"}</span>
+              <span className="mm-node-chip">기능 3개</span>
+            </span>
+          </div>
         ))}
-        {MIXED.map((x, k) => {
+        {FEATS.map((f, k) => {
           const m = ease(seg(t, SO.start + k * SO.each, SO.start + k * SO.each + SO.travel));
+          const tx = f.to ? 73 : 27;
+          const ty = 44 + f.row * 15;
           return (
             <span
-              key={x.lv}
-              className={`mm-item-chip mm-pill${x.lv === 4 && m === 1 ? " mk-accent" : ""}`}
+              key={f.n}
+              className={`mm-feat${m === 1 ? " is-placed" : ""}`}
               style={{
-                left: `calc(${x.sx}% * ${1 - m} + 62% * ${m})`,
-                top: `calc(${x.sy}% * ${1 - m} + ${12 + x.lv * 17}% * ${m})`,
+                left: `calc(${f.x}% + ${(tx - f.x) * m}%)`,
+                top: `calc(${f.y}% + ${(ty - f.y) * m}%)`,
+                width: `calc(76px + (min(38%, 190px) - 104px) * ${m})`,
               }}
             >
-              {LEVELS[x.lv]} A
+              {f.n}
             </span>
           );
         })}

@@ -1,7 +1,7 @@
 /** 개인 프로젝트 분야의 움직이는 예시 화면. 금액과 칼로리, 점수는 모두 예시입니다. */
 
 import { pressed, typed } from "./Stage";
-import { Bubble, Fx, on, Pill, Sample, scene, Seg, Toggle } from "./kit";
+import { Bubble, Fx, on, Pill, scene, Seg, Toggle } from "./kit";
 
 /* exp-6-1: 출퇴근 시간과 자금 기준을 켜면 점수가 바뀌면서 단지 A, B, C의 순서가 다시 정해집니다. */
 const H = { commute: 1000, money: 2200 };
@@ -22,7 +22,6 @@ export const EXP_6_1 = scene(
           <span className="mk-section">판단 기준</span>
           <Toggle label="출퇴근 시간" value={step >= 1} />
           <Toggle label="자금 기준" value={step >= 2} />
-          <Sample>점수는 예시</Sample>
         </div>
         <div className="mm-rank">
           {SCORES.map((r) => {
@@ -65,7 +64,6 @@ export const EXP_6_2 = scene(
         <div className="mm-box mm-col">
           <span className="mm-row-gap mm-between">
             <span className="mk-meta">합계</span>
-            <Sample />
           </span>
           <span className="mk-title mk-num mm-pop" key={sent ? "a" : "b"}>
             {sent ? "15,200엔" : "12,000엔"}
@@ -94,7 +92,6 @@ export const EXP_6_3 = scene(
         <div className="mk-card mm-login">
           <span className="mm-row-gap mm-between">
             <span className="mk-section">오늘의 식단</span>
-            <Sample />
           </span>
           <span className="mm-field">{typed(FOOD, t, FT.type, FT.per) || <span className="mm-sub">먹은 것을 적어 주세요</span>}</span>
           <Fx show={done} className="mm-col mm-gap2">
@@ -140,7 +137,6 @@ export const EXP_6_4 = scene(
       <div className="mm-pad mm-center-col">
         <div className="mm-row-gap mm-mb">
           <Seg options={KINDS} sel={i} down={down} />
-          <Sample>막대는 예시</Sample>
         </div>
         <div className="mm-chart">
           {DATA[i].map((v, m) => (

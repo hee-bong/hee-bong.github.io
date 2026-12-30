@@ -112,8 +112,14 @@ export function Win({
 }) {
   return (
     <div className={`mm-win mk-card ${className}`} style={style}>
+      {/* 주소 없이 창 모양만. 이름이 필요한 장면만 label을 넘깁니다. */}
       <div className="mm-win-bar">
-        <span className="mk-meta mk-num">{label ?? "example.com"}</span>
+        <span className="mm-win-dots" aria-hidden>
+          <i />
+          <i />
+          <i />
+        </span>
+        {label && <span className="mk-meta mk-num">{label}</span>}
       </div>
       <div className="mm-win-body">{children}</div>
     </div>
