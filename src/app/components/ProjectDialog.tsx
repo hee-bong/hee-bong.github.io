@@ -36,7 +36,9 @@ function flipFrom(origin: HTMLElement, panel: HTMLElement) {
 
 export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed }: Props) {
   const { t } = useLanguage();
-  const p = t.projects.items.find((x) => x.slug === slug);
+  // 두 번째 시안(분야별 탭)에서는 모든 카드가 짧은 상세 창을 씁니다. 예시 화면이 있는 카드는 그림도 함께 보여 줍니다.
+  const c = t.projectCatalog.items.find((x) => x.slug === slug);
+  const p = c ? undefined : t.projects.items.find((x) => x.slug === slug);
   const panelRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -146,8 +148,6 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
     };
   }, [onRequestClose]);
 
-  // 두 번째 시안에서 대표 프로젝트가 아닌 카드: 같은 창에 회사, 기간, 설명, 해 본 일만 보여 줍니다.
-  const c = t.projectCatalog.items.find((x) => x.slug === slug);
   if (!p && !c) return null;
   if (!p && c) {
     const titleId = `dialog-title-${c.slug}`;
@@ -156,7 +156,7 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
         <div ref={backdropRef} className="dialog-backdrop" onClick={onRequestClose} aria-hidden="true" />
         <div
           ref={panelRef}
-          className="dialog-panel dialog-panel--short"
+          className={`dialog-panel${c.visual ? "" : " dialog-panel--short"}`}
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
@@ -173,17 +173,29 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
           <div className="dialog-content">
             <header className="dialog-head">
               <span className="project-period">
-                {c.company}
-                {c.period && `, ${c.period}`}
+                {[c.company, c.project, c.period].filter(Boolean).join(", ")}
               </span>
               <h2 id={titleId} className="dialog-title">
                 {c.title}
               </h2>
+              <p className="dialog-summary">{c.text}</p>
             </header>
+            {c.visual && DETAILS[c.visual] && (
+              <div className="dialog-visual">
+                <Scaled width={960} height={600} fluidBelow={640}>
+                  {DETAILS[c.visual]()}
+                </Scaled>
+              </div>
+            )}
             <div className="dialog-body">
               <div className="dialog-blocks">
                 <section className="dialog-block">
-                  <p>{c.text}</p>
+                  <h3>{t.projectCatalog.pointsLabel}</h3>
+                  <ul className="dialog-points">
+                    {c.points.map((pt) => (
+                      <li key={pt}>{pt}</li>
+                    ))}
+                  </ul>
                   {c.category === "personal" && <p className="dialog-note">{t.projectCatalog.personalNote}</p>}
                 </section>
                 <section className="dialog-block">
