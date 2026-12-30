@@ -3,6 +3,8 @@ import { FilledIcon } from "./FilledIcon";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { prefersReducedMotion } from "../lib/motion";
 import { AccountDetail, LearnDetail, Scaled, SiteDetail, WebinarDetail } from "./mockups";
+import { SCENES } from "./motion-mocks/scenes";
+import { Stage } from "./motion-mocks/Stage";
 
 /** 상세 화면의 예시 화면 (960x600). 예시라는 표시는 주소 칸의 example.com이 맡습니다. */
 const DETAILS: Record<string, () => ReactElement> = {
@@ -156,7 +158,7 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
         <div ref={backdropRef} className="dialog-backdrop" onClick={onRequestClose} aria-hidden="true" />
         <div
           ref={panelRef}
-          className={`dialog-panel${c.visual ? "" : " dialog-panel--short"}`}
+          className={`dialog-panel${c.visual || SCENES[c.slug] ? "" : " dialog-panel--short"}`}
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
@@ -182,7 +184,13 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
               </h2>
               <p className="dialog-summary">{c.text}</p>
             </header>
-            {c.visual && DETAILS[c.visual] && (
+            {/* 움직이는 예시 화면이 있으면 그것을, 없으면 예전 멈춘 그림을 보여 줍니다. */}
+            {SCENES[c.slug] && (
+              <div className="dialog-motion">
+                <Stage scene={SCENES[c.slug]} />
+              </div>
+            )}
+            {!SCENES[c.slug] && c.visual && DETAILS[c.visual] && (
               <div className="dialog-visual">
                 <Scaled width={960} height={600} fluidBelow={640}>
                   {DETAILS[c.visual]()}

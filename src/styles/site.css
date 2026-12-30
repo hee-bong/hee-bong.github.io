@@ -2513,3 +2513,14 @@ html.motion-ok .cat-item {
 .dialog-head .cat-project {
   display: block;
 }
+
+/* 상세 창의 움직이는 예시 화면: 제목과 한 줄 설명 아래, 직접 한 일 위 */
+.dialog-motion {
+  padding: 0 40px;
+}
+
+@media (max-width: 599px) {
+  .dialog-motion {
+    padding: 0 20px;
+  }
+}

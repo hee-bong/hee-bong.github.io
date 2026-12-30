@@ -22,6 +22,10 @@ import ArrowDownward from "@mui/icons-material/ArrowDownward";
 import MuiInfo from "@mui/icons-material/Info";
 import AccountCircle from "@mui/icons-material/AccountCircle";
 import MuiMail from "@mui/icons-material/Mail";
+import MuiPause from "@mui/icons-material/Pause";
+import SignLanguage from "@mui/icons-material/SignLanguage";
+import VolunteerActivism from "@mui/icons-material/VolunteerActivism";
+import UploadFile from "@mui/icons-material/UploadFile";
 
 export interface MockIconProps {
   size?: number;
@@ -72,3 +76,7 @@ export const ArrowDown = wrap(ArrowDownward);
 export const Info = wrap(MuiInfo);
 export const UserId = wrap(AccountCircle);
 export const Mail = wrap(MuiMail);
+export const Pause = wrap(MuiPause);
+export const Clap = wrap(SignLanguage);
+export const Donate = wrap(VolunteerActivism);
+export const Upload = wrap(UploadFile);

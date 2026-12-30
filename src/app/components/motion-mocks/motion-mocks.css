@@ -1,0 +1,507 @@
+/* 움직이는 예시 화면. 색은 mockups의 --mk-* 변수를 씁니다. */
+.mm-stage {
+  position: relative;
+  height: 340px;
+  margin: 0;
+  border-radius: 20px;
+  background: var(--mk-bg);
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+.mm-sample {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  z-index: 3;
+}
+
+.mm-pause {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid var(--mk-line);
+  border-radius: 999px;
+  background: var(--mk-win);
+  color: var(--mk-text);
+  cursor: pointer;
+}
+
+.mm-pause:focus-visible {
+  outline: 2px solid var(--mk-text);
+  outline-offset: 2px;
+}
+
+.mm-scene {
+  position: absolute;
+  inset: 40px 0 0;
+}
+
+.mm-center {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px 24px;
+}
+
+.mm-pad {
+  height: 100%;
+  padding: 4px 24px 24px;
+}
+
+/* 눌리는 버튼 */
+.mm-press {
+  transition: transform 0.12s ease;
+}
+
+.mm-press.is-down {
+  transform: scale(0.95);
+}
+
+.mm-full {
+  width: 100%;
+}
+
+.mm-sub {
+  color: var(--mk-sub);
+}
+
+/* ---------- 이메일 입력 ---------- */
+.mm-login {
+  width: min(360px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 24px;
+}
+
+.mm-label {
+  margin-bottom: -4px;
+  font-weight: 600;
+}
+
+.mm-input {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 40px 0 14px;
+  border: 1px solid var(--mk-line);
+  border-radius: 10px;
+  background: var(--mk-win);
+  font-size: 16px;
+}
+
+.mm-input.mk-accent {
+  border-color: var(--mk-on-lav);
+}
+
+.mm-ph {
+  color: var(--mk-sub);
+  font-size: 15px;
+}
+
+.mm-typed {
+  display: inline-flex;
+  align-items: center;
+  white-space: pre;
+  font-weight: 500;
+}
+
+.mm-at {
+  color: var(--mk-text);
+}
+
+/* 아직 입력하지 않은 @: 보조 글씨 색(대비 4.5:1 이상)으로 연하게 */
+.mm-at--ghost {
+  color: var(--mk-sub);
+  font-weight: 400;
+}
+
+.mm-caret {
+  display: inline-block;
+  width: 1.5px;
+  height: 20px;
+  margin: 0 1px;
+  background: var(--mk-text);
+  animation: mm-blink 1s steps(1) infinite;
+}
+
+@keyframes mm-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.mm-ok {
+  position: absolute;
+  right: 14px;
+  display: inline-flex;
+  color: var(--mk-on-lav);
+}
+
+/* ---------- 박수와 기부 참여 ---------- */
+.mm-winner {
+  width: min(300px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  text-align: center;
+}
+
+.mm-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: var(--mk-face);
+}
+
+.mm-winner .mk-btn {
+  margin-top: 8px;
+}
+
+.mm-winner .mk-btn[aria-pressed="true"] {
+  background: var(--mk-face);
+}
+
+.mm-timer {
+  width: 120px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--mk-face);
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.mm-timer[data-on] {
+  visibility: visible;
+}
+
+.mm-timer-bar {
+  display: block;
+  height: 100%;
+  background: var(--mk-text);
+  transform-origin: left center;
+}
+
+.mm-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20px;
+  width: min(320px, calc(100% - 32px));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px;
+  box-shadow: var(--mk-shadow);
+}
+
+.mm-sheet-icon {
+  display: inline-flex;
+  color: var(--mk-text);
+}
+
+.mm-accent-btn {
+  margin-top: 8px;
+  font-weight: 700;
+  border: 1px solid var(--mk-on-lav);
+}
+
+/* ---------- 웨비나 필터 ---------- */
+.mm-filter-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.mm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 12px;
+}
+
+.mm-rows {
+  display: grid;
+  gap: 6px;
+}
+
+.mm-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 12px;
+  animation: mm-in 0.3s ease both;
+}
+
+@keyframes mm-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+.mm-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  background: var(--mk-face);
+}
+
+.mm-row-title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 500;
+}
+
+/* ---------- 사이트 통합 ---------- */
+.mm-merge {
+  position: relative;
+  height: 100%;
+}
+
+.mm-mini {
+  position: absolute;
+  width: 26%;
+  max-width: 150px;
+  height: 96px;
+  padding: 0 0 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+}
+
+.mm-mini-bar {
+  height: 10px;
+  background: var(--mk-face);
+  border-bottom: 1px solid var(--mk-line);
+}
+
+.mm-mini-name {
+  padding: 0 10px;
+  color: var(--mk-text);
+  font-weight: 600;
+}
+
+.mm-mini-line {
+  height: 6px;
+  margin: 0 10px;
+  border-radius: 3px;
+  background: var(--mk-face);
+}
+
+.mm-mini-line--short {
+  width: 50%;
+}
+
+.mm-site {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(440px, calc(100% - 32px));
+  overflow: hidden;
+  box-shadow: var(--mk-shadow);
+}
+
+.mm-site-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+}
+
+.mm-site-nav {
+  display: flex;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--mk-line);
+  font-weight: 500;
+}
+
+.mm-site-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+}
+
+.mm-site-countries {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---------- 학습 흐름 ---------- */
+.mm-learn {
+  display: grid;
+  grid-template-columns: 1fr 200px;
+  gap: 16px;
+  align-items: start;
+}
+
+.mm-task {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px;
+}
+
+.mm-file {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px dashed var(--mk-line);
+  border-radius: 10px;
+  color: var(--mk-sub);
+}
+
+.mm-file[data-on] {
+  border-style: solid;
+  color: var(--mk-text);
+}
+
+.mm-side {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mm-steps {
+  display: grid;
+  gap: 10px;
+}
+
+.mm-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mm-dot {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  border: 1.5px solid var(--mk-line);
+  color: var(--mk-on-solid);
+}
+
+.mm-steps li[data-state="done"] .mm-dot {
+  background: var(--mk-text);
+  border-color: var(--mk-text);
+}
+
+.mm-steps li[data-state="now"] .mm-dot {
+  border-color: var(--mk-text);
+  border-style: dashed;
+  animation: mm-spin 2s linear infinite;
+}
+
+.mm-steps li[data-state="todo"] .mk-body {
+  color: var(--mk-sub);
+}
+
+@keyframes mm-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mm-dots {
+  margin-left: auto;
+}
+
+.mm-cert {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--mk-on-lav);
+}
+
+/* ---------- 좁은 폭: 통째로 줄이지 않고 다시 배치합니다 ---------- */
+@container (max-width: 520px) {
+  .mm-pad {
+    padding: 4px 16px 16px;
+  }
+
+  .mm-learn {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .mm-task {
+    padding: 14px 16px;
+    gap: 8px;
+  }
+
+  .mm-task .mk-section {
+    font-size: 15px;
+  }
+
+  .mm-side {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .mm-steps {
+    flex: 1;
+    gap: 6px;
+  }
+
+  .mm-cert {
+    flex: none;
+    width: 128px;
+    padding: 10px 12px;
+  }
+
+  .mm-cert .mk-meta {
+    display: none;
+  }
+
+  .mm-mini {
+    height: 80px;
+  }
+
+  .mm-row .mk-tag:last-child {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-caret,
+  .mm-steps li[data-state="now"] .mm-dot,
+  .mm-row {
+    animation: none;
+  }
+}
