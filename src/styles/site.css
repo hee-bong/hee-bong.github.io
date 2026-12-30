@@ -2727,3 +2727,54 @@ html.motion-ok .cat-item {
   font-weight: 700;
   color: var(--on-soft);
 }
+
+/* ===== 카드 안 프로젝트 표시 시안 (비교용) ===== */
+/* 1. 위쪽 칩: 카드 맨 위 연한 면의 둥근 칩 */
+.cat-panel[data-pv="1"] .cat-proj {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  background: var(--brand-soft);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--on-soft);
+}
+
+/* 2. 위쪽 라벨: 아이콘과 굵은 작은 글씨, 아래 가는 선으로 회사 줄과 나눔 */
+.cat-panel[data-pv="2"] .cat-proj {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-bottom: 10px;
+  margin-bottom: 2px;
+  border-bottom: 1px solid var(--hairline);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.cat-panel[data-pv="2"] .cat-proj svg {
+  color: var(--text-secondary);
+}
+
+/* 3. 아래 띠: 카드 맨 아래 꽉 찬 띠에 프로젝트 이름 */
+.cat-proj-band {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 28px;
+  border-top: 1px solid var(--hairline);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 599px) {
+  .cat-proj-band {
+    padding: 10px 22px;
+  }
+}

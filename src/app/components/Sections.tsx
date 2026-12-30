@@ -240,8 +240,8 @@ export function ProjectCatalog({
   const { t } = useLanguage();
   const c = t.projectCatalog;
   const [active, setActive] = useState(c.categories[0].id);
-  // 묶음 소제목 디자인 시안 (비교용). 히봉이 고르면 하나만 남기고 이 선택 칸은 뺍니다.
-  const [gs, setGs] = useState("1");
+  // 카드 안 프로젝트 표시 시안 (비교용). 히봉이 고르면 하나만 남기고 이 선택 칸은 뺍니다.
+  const [pv, setPv] = useState("1");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   // 탭 줄이 넘칠 때, 아직 가려진 탭이 있는 쪽 끝만 흐리게 해서 더 있다는 걸 보여 줍니다.
   const rowRef = useRef<HTMLDivElement>(null);
@@ -284,8 +284,10 @@ export function ProjectCatalog({
       return { category: cat, projects };
     })
     .filter((g) => g.projects.length > 0);
-  const order = groups.flatMap((g) => g.projects.flatMap((pg) => pg.items.map((x) => x.slug)));
-  const TitleTag = active === "all" ? "h5" : "h4";
+  // 프로젝트로 묶지 않고, 같은 프로젝트 카드끼리 이어지게 순서만 맞춘 뒤 한 격자에 놓습니다.
+  const flat = groups.map((g) => ({ category: g.category, items: g.projects.flatMap((pg) => pg.items) }));
+  const order = flat.flatMap((g) => g.items.map((x) => x.slug));
+  const TitleTag = active === "all" ? "h4" : "h3";
   const renderCard = (p: Item, i: number) => (
     <li key={p.slug} className="cat-item" style={{ ["--d" as string]: `${Math.min(i, 12) * 50}ms` }}>
       {/* 썸네일 그림 없이 글로만. 모든 카드가 상세 화면을 엽니다. */}
@@ -300,6 +302,12 @@ export function ProjectCatalog({
         }}
       >
         <div className="cat-body">
+          {p.project && pv !== "3" && (
+            <span className="cat-proj">
+              {pv === "2" && <FilledIcon name="layers" size={14} />}
+              {p.project}
+            </span>
+          )}
           <span className="cat-meta">
             <span>{p.company}</span>
             {p.period && <span className="cat-period">{p.period}</span>}
@@ -316,6 +324,12 @@ export function ProjectCatalog({
             <FilledIcon name="arrowRight" size={16} />
           </span>
         </div>
+        {p.project && pv === "3" && (
+          <span className="cat-proj-band">
+            <FilledIcon name="layers" size={14} />
+            {p.project}
+          </span>
+        )}
       </a>
     </li>
   );
@@ -377,42 +391,26 @@ export function ProjectCatalog({
             ))}
           </div>
         </Reveal>
-        <div className="gs-picker" role="group" aria-label="묶음 디자인 시안">
-          <span className="gs-picker-label">묶음 디자인 시안</span>
+        <div className="gs-picker" role="group" aria-label="카드 안 프로젝트 표시 시안">
+          <span className="gs-picker-label">프로젝트 표시 시안</span>
           {[
-            ["1", "1. 선 라벨"],
-            ["2", "2. 면으로 묶기"],
-            ["3", "3. 왼쪽 제목"],
-            ["4", "4. 칩"],
+            ["1", "1. 위쪽 칩"],
+            ["2", "2. 위쪽 라벨"],
+            ["3", "3. 아래 띠"],
           ].map(([id, label]) => (
-            <button key={id} type="button" className="chip" aria-pressed={gs === id} onClick={() => setGs(id)}>
+            <button key={id} type="button" className="chip" aria-pressed={pv === id} onClick={() => setPv(id)}>
               {label}
             </button>
           ))}
         </div>
-        <div id="cat-panel" role="tabpanel" aria-labelledby={`cat-tab-${active}`} className="cat-panel" data-gs={gs}>
+        <div id="cat-panel" role="tabpanel" aria-labelledby={`cat-tab-${active}`} className="cat-panel" data-pv={pv}>
           {active === "personal" && <p className="cat-note">{c.personalNote}</p>}
-          {/* 위계: 분야 탭 > 프로젝트 소제목 > 카드. 전체 탭에서는 분야 제목이 맨 위에 하나 더 붙습니다. */}
+          {/* 위계: 분야 탭 > 카드. 프로젝트 이름은 카드 안에 따로 표시합니다. 전체 탭에서는 분야 제목이 붙습니다. */}
           <div key={active}>
-            {groups.map((g) => (
+            {flat.map((g) => (
               <div key={g.category} className="cat-group">
                 {active === "all" && <h3 className="cat-group-title">{labelOf(g.category)}</h3>}
-                {g.projects.map((pg, gi) => {
-                  const SubTag = active === "all" ? "h4" : "h3";
-                  return (
-                    <div key={`${pg.project}-${gi}`} className="cat-sub-group">
-                      {pg.project && (
-                        <SubTag className="cat-sub">
-                          {pg.project}
-                          <span className="cat-sub-count">{pg.items.length}</span>
-                        </SubTag>
-                      )}
-                      <ul className="cat-grid">
-                        {pg.items.map((p) => renderCard(p, order.indexOf(p.slug)))}
-                      </ul>
-                    </div>
-                  );
-                })}
+                <ul className="cat-grid">{g.items.map((p) => renderCard(p, order.indexOf(p.slug)))}</ul>
               </div>
             ))}
           </div>
