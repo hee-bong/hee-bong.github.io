@@ -342,9 +342,10 @@ export function ProjectCatalog({
                       <span className="cat-meta">
                         {active === "all" && <span className="cat-kind">{labelOf(p.category)}</span>}
                         <span>{p.company}</span>
-                        {p.project && <span>{p.project}</span>}
                         {p.period && <span className="cat-period">{p.period}</span>}
                       </span>
+                      {/* 프로젝트 이름은 회사와 붙어 보이지 않게, 제목 바로 위에 따로 둡니다. */}
+                      {p.project && <span className="cat-project">{p.project}</span>}
                       <h3 className="cat-title">{p.title}</h3>
                       <p className="cat-text">{p.text}</p>
                       <ul className="cat-tags">

@@ -2487,3 +2487,29 @@ html.motion-ok .cat-item {
   padding-left: 20px;
   list-style: disc;
 }
+
+/* 회사, 기간 사이에 세로선. 프로젝트 이름은 다음 줄에 진하게. */
+.cat-meta > span + span::before {
+  content: "";
+  display: inline-block;
+  width: 1px;
+  height: 0.9em;
+  margin-right: 12px;
+  vertical-align: -0.1em;
+  background: var(--hairline);
+}
+
+.cat-meta {
+  gap: 4px 12px;
+}
+
+.cat-project {
+  margin-top: 4px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.dialog-head .cat-project {
+  display: block;
+}

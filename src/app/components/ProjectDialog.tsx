@@ -172,9 +172,11 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
           </button>
           <div className="dialog-content">
             <header className="dialog-head">
-              <span className="project-period">
-                {[c.company, c.project, c.period].filter(Boolean).join(", ")}
+              <span className="cat-meta">
+                <span>{c.company}</span>
+                {c.period && <span className="cat-period">{c.period}</span>}
               </span>
+              {c.project && <span className="cat-project">{c.project}</span>}
               <h2 id={titleId} className="dialog-title">
                 {c.title}
               </h2>
