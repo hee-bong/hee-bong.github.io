@@ -240,8 +240,6 @@ export function ProjectCatalog({
   const { t } = useLanguage();
   const c = t.projectCatalog;
   const [active, setActive] = useState(c.categories[0].id);
-  // 카드 안 프로젝트 표시 시안 (비교용). 히봉이 고르면 하나만 남기고 이 선택 칸은 뺍니다.
-  const [pv, setPv] = useState("1");
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
   // 탭 줄이 넘칠 때, 아직 가려진 탭이 있는 쪽 끝만 흐리게 해서 더 있다는 걸 보여 줍니다.
   const rowRef = useRef<HTMLDivElement>(null);
@@ -302,12 +300,6 @@ export function ProjectCatalog({
         }}
       >
         <div className="cat-body">
-          {p.project && pv !== "3" && (
-            <span className="cat-proj">
-              {pv === "2" && <FilledIcon name="layers" size={14} />}
-              {p.project}
-            </span>
-          )}
           <span className="cat-meta">
             <span>{p.company}</span>
             {p.period && <span className="cat-period">{p.period}</span>}
@@ -324,12 +316,6 @@ export function ProjectCatalog({
             <FilledIcon name="arrowRight" size={16} />
           </span>
         </div>
-        {p.project && pv === "3" && (
-          <span className="cat-proj-band">
-            <FilledIcon name="layers" size={14} />
-            {p.project}
-          </span>
-        )}
       </a>
     </li>
   );
@@ -391,21 +377,9 @@ export function ProjectCatalog({
             ))}
           </div>
         </Reveal>
-        <div className="gs-picker" role="group" aria-label="카드 안 프로젝트 표시 시안">
-          <span className="gs-picker-label">프로젝트 표시 시안</span>
-          {[
-            ["1", "1. 위쪽 칩"],
-            ["2", "2. 위쪽 라벨"],
-            ["3", "3. 아래 띠"],
-          ].map(([id, label]) => (
-            <button key={id} type="button" className="chip" aria-pressed={pv === id} onClick={() => setPv(id)}>
-              {label}
-            </button>
-          ))}
-        </div>
-        <div id="cat-panel" role="tabpanel" aria-labelledby={`cat-tab-${active}`} className="cat-panel" data-pv={pv}>
+        <div id="cat-panel" role="tabpanel" aria-labelledby={`cat-tab-${active}`} className="cat-panel">
           {active === "personal" && <p className="cat-note">{c.personalNote}</p>}
-          {/* 위계: 분야 탭 > 카드. 프로젝트 이름은 카드 안에 따로 표시합니다. 전체 탭에서는 분야 제목이 붙습니다. */}
+          {/* 위계: 분야 탭 > 카드. 프로젝트 이름은 상세 창에서만 보여 줍니다. 전체 탭에서는 분야 제목이 붙습니다. */}
           <div key={active}>
             {flat.map((g) => (
               <div key={g.category} className="cat-group">
