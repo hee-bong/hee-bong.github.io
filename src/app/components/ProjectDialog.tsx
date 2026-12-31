@@ -3,7 +3,11 @@ import { FilledIcon } from "./FilledIcon";
 import { useLanguage } from "../../contexts/LanguageContext";
 import { prefersReducedMotion } from "../lib/motion";
 import { AccountDetail, LearnDetail, Scaled, SiteDetail, WebinarDetail } from "./mockups";
-import { SCENES } from "./motion-mocks/scenes";
+import { SCENES as ALL_SCENES } from "./motion-mocks/scenes";
+
+// 비교용: VITE_NO_VISUALS=1로 만들면 상세 창에 예시 화면 없이 글만 보여 줍니다.
+const NO_VISUALS = import.meta.env.VITE_NO_VISUALS === "1";
+const SCENES: typeof ALL_SCENES = NO_VISUALS ? {} : ALL_SCENES;
 import { Stage } from "./motion-mocks/Stage";
 
 /** 상세 화면의 예시 화면 (960x600). 예시라는 표시는 주소 칸의 example.com이 맡습니다. */
@@ -158,7 +162,7 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
         <div ref={backdropRef} className="dialog-backdrop" onClick={onRequestClose} aria-hidden="true" />
         <div
           ref={panelRef}
-          className={`dialog-panel${c.visual || SCENES[c.slug] ? "" : " dialog-panel--short"}`}
+          className={`dialog-panel${(c.visual && !NO_VISUALS) || SCENES[c.slug] ? "" : " dialog-panel--short"}`}
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
@@ -190,7 +194,7 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
                 <Stage scene={SCENES[c.slug]} />
               </div>
             )}
-            {!SCENES[c.slug] && c.visual && DETAILS[c.visual] && (
+            {!NO_VISUALS && !SCENES[c.slug] && c.visual && DETAILS[c.visual] && (
               <div className="dialog-visual">
                 <Scaled width={960} height={600} fluidBelow={640}>
                   {DETAILS[c.visual]()}
