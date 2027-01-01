@@ -177,16 +177,30 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
             <FilledIcon name="close" size={22} />
           </button>
           <div className="dialog-content">
+            {/* 제목과 요약을 먼저 두고, 회사, 기간, 프로젝트는 아래 한 줄 정보 칸으로 나눠 보여 줍니다. */}
             <header className="dialog-head">
-              <span className="cat-meta">
-                <span>{c.company}</span>
-                {c.period && <span className="cat-period">{c.period}</span>}
-              </span>
-              {c.project && <span className="cat-project">{c.project}</span>}
               <h2 id={titleId} className="dialog-title">
                 {c.title}
               </h2>
               <p className="dialog-summary">{c.text}</p>
+              <dl className="dialog-facts">
+                <div>
+                  <dt>{t.projectCatalog.factLabels.company}</dt>
+                  <dd>{c.company}</dd>
+                </div>
+                {c.period && (
+                  <div>
+                    <dt>{t.projectCatalog.factLabels.period}</dt>
+                    <dd className="mk-num">{c.period}</dd>
+                  </div>
+                )}
+                {c.project && (
+                  <div>
+                    <dt>{t.projectCatalog.factLabels.project}</dt>
+                    <dd>{c.project}</dd>
+                  </div>
+                )}
+              </dl>
             </header>
             {/* 움직이는 예시 화면이 있으면 그것을, 없으면 예전 멈춘 그림을 보여 줍니다. */}
             {SCENES[c.slug] && (
