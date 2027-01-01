@@ -7,7 +7,14 @@ import { SCENES as ALL_SCENES } from "./motion-mocks/scenes";
 
 // 비교용: VITE_NO_VISUALS=1로 만들면 상세 창에 예시 화면 없이 글만 보여 줍니다.
 const NO_VISUALS = import.meta.env.VITE_NO_VISUALS === "1";
-const SCENES: typeof ALL_SCENES = NO_VISUALS ? {} : ALL_SCENES;
+// VITE_VISUALS=selected로 만들면, 화면이 꼭 있어야 와닿는 경험만 예시 화면을 남깁니다.
+const SELECTED = ["exp-2-4", "exp-4-5", "exp-3-2", "exp-4-1", "exp-1-2", "exp-6-1", "exp-6-2", "exp-6-3", "exp-6-4"];
+const ONLY_SELECTED = import.meta.env.VITE_VISUALS === "selected";
+const SCENES: typeof ALL_SCENES = NO_VISUALS
+  ? {}
+  : ONLY_SELECTED
+    ? Object.fromEntries(Object.entries(ALL_SCENES).filter(([k]) => SELECTED.includes(k)))
+    : ALL_SCENES;
 import { Stage } from "./motion-mocks/Stage";
 
 /** 상세 화면의 예시 화면 (960x600). 예시라는 표시는 주소 칸의 example.com이 맡습니다. */
@@ -162,7 +169,7 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
         <div ref={backdropRef} className="dialog-backdrop" onClick={onRequestClose} aria-hidden="true" />
         <div
           ref={panelRef}
-          className={`dialog-panel${(c.visual && !NO_VISUALS) || SCENES[c.slug] ? "" : " dialog-panel--short"}`}
+          className={`dialog-panel${(c.visual && !NO_VISUALS && !ONLY_SELECTED) || SCENES[c.slug] ? "" : " dialog-panel--short"}`}
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
@@ -208,7 +215,7 @@ export function ProjectDialog({ slug, origin, closing, onRequestClose, onClosed 
                 <Stage scene={SCENES[c.slug]} />
               </div>
             )}
-            {!NO_VISUALS && !SCENES[c.slug] && c.visual && DETAILS[c.visual] && (
+            {!NO_VISUALS && !ONLY_SELECTED && !SCENES[c.slug] && c.visual && DETAILS[c.visual] && (
               <div className="dialog-visual">
                 <Scaled width={960} height={600} fluidBelow={640}>
                   {DETAILS[c.visual]()}
