@@ -2876,3 +2876,18 @@ html.motion-ok .cat-item {
     font-size: 15px;
   }
 }
+
+/* LinkedIn: 이름표 바로 옆, 같은 줄에 화살표 아이콘 */
+.contact-list li.contact-inline {
+  flex-direction: row;
+  align-items: center;
+  gap: 6px;
+}
+
+.contact-list li.contact-inline .link {
+  width: 28px;
+  height: 28px;
+  justify-content: center;
+  margin: -4px 0;
+  border-radius: 50%;
+}

@@ -715,7 +715,8 @@ export function Career() {
               {c.contactTitle}
             </h3>
             <ul className="contact-list">
-              <li>
+              {/* 글자 없이 아이콘만 남은 링크라 이름표와 같은 줄에 붙여 둡니다. */}
+              <li className="contact-inline">
                 <span className="muted">{c.contact}</span>
                 <a
                   className="link"
