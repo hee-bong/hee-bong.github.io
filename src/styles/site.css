@@ -2778,3 +2778,57 @@ html.motion-ok .cat-item {
     padding: 10px 22px;
   }
 }
+
+/* 카드 오른쪽 위 화살표: "자세히 보기" 글자를 대신합니다 */
+.cat-card {
+  position: relative;
+}
+
+.cat-card .cat-meta {
+  padding-right: 36px;
+}
+
+.cat-arrow {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--page);
+  color: var(--text-secondary);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (hover: hover) {
+  .cat-card:hover .cat-arrow {
+    background: var(--brand);
+    color: var(--on-brand);
+    transform: translate(2px, -2px);
+  }
+}
+
+.cat-card:focus-visible .cat-arrow {
+  background: var(--brand);
+  color: var(--on-brand);
+}
+
+@media (max-width: 599px) {
+  .cat-arrow {
+    top: 16px;
+    right: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cat-arrow {
+    transition: none;
+  }
+
+  .cat-card:hover .cat-arrow {
+    transform: none;
+  }
+}

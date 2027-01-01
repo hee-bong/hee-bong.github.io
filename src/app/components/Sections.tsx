@@ -311,11 +311,12 @@ export function ProjectCatalog({
               <li key={tag}>{tag}</li>
             ))}
           </ul>
-          <span className="project-more">
-            {c.open}
-            <FilledIcon name="arrowRight" size={16} />
-          </span>
+          {/* "자세히 보기" 글자 대신 오른쪽 위 작은 화살표로 누를 수 있다는 것만 알립니다. 화면 읽기 프로그램에는 글자로 읽힙니다. */}
+          <span className="sr-only">{c.open}</span>
         </div>
+        <span className="cat-arrow" aria-hidden="true">
+          <FilledIcon name="arrowOut" size={16} />
+        </span>
       </a>
     </li>
   );
