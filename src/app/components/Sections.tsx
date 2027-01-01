@@ -619,7 +619,6 @@ function toYear(ym: string) {
 }
 
 export function Career() {
-  const [cv, setCv] = useState("1");
   const { t } = useLanguage();
   const c = t.career;
   const now = new Date();
@@ -712,80 +711,21 @@ export function Career() {
           </Reveal>
           <Reveal className="card career-cell" index={2}>
             <h3 className="cell-head">
-              <FilledIcon name="email" size={18} />
+              <FilledIcon name="phone" size={18} />
               {c.contactTitle}
             </h3>
-            {/* 연락처 디자인 시안 (비교용). 히봉이 고르면 하나만 남기고 선택 칸은 뺍니다. */}
-            <div className="cv-picker" role="group" aria-label="연락처 디자인 시안">
-              {["1", "2", "3", "4"].map((id) => (
-                <button key={id} type="button" className="chip" aria-pressed={cv === id} onClick={() => setCv(id)}>
-                  {id}
-                </button>
-              ))}
+            {/* 연락처: 둥근 버튼 두 개 */}
+            <div className="cv-buttons">
+              <a className="cv-btn" href={t.hero.linkedInUrl} target="_blank" rel="noopener noreferrer">
+                <FilledIcon name="linkedin" size={18} />
+                {c.contact}
+                <FilledIcon name="arrowOut" size={16} />
+              </a>
+              <a className="cv-btn" href={`mailto:${c.email}`}>
+                <FilledIcon name="email" size={18} />
+                {c.email}
+              </a>
             </div>
-            {cv === "1" && (
-              <ul className="contact-list cv-rows">
-                <li>
-                  <a className="cv-row" href={t.hero.linkedInUrl} target="_blank" rel="noopener noreferrer" title={c.linkedInLabel}>
-                    <span className="cv-key">{c.contact}</span>
-                    <span className="cv-val">
-                      {c.linkedInLabel}
-                      <FilledIcon name="arrowOut" size={16} />
-                    </span>
-                  </a>
-                </li>
-                <li>
-                  <a className="cv-row" href={`mailto:${c.email}`}>
-                    <span className="cv-key">{c.emailLabel}</span>
-                    <span className="cv-val">{c.email}</span>
-                  </a>
-                </li>
-              </ul>
-            )}
-            {cv === "2" && (
-              <div className="cv-buttons">
-                <a className="cv-btn" href={t.hero.linkedInUrl} target="_blank" rel="noopener noreferrer">
-                  <FilledIcon name="linkedin" size={18} />
-                  {c.contact}
-                  <FilledIcon name="arrowOut" size={16} />
-                </a>
-                <a className="cv-btn" href={`mailto:${c.email}`}>
-                  <FilledIcon name="email" size={18} />
-                  {c.email}
-                </a>
-              </div>
-            )}
-            {cv === "3" && (
-              <div className="cv-tiles">
-                <a className="cv-tile" href={t.hero.linkedInUrl} target="_blank" rel="noopener noreferrer">
-                  <span className="cv-tile-top">
-                    <FilledIcon name="linkedin" size={22} />
-                    <FilledIcon name="arrowOut" size={16} />
-                  </span>
-                  <span className="cv-key">{c.contact}</span>
-                  <span className="cv-val">{c.linkedInLabel}</span>
-                </a>
-                <a className="cv-tile" href={`mailto:${c.email}`}>
-                  <span className="cv-tile-top">
-                    <FilledIcon name="email" size={22} />
-                    <FilledIcon name="arrowOut" size={16} />
-                  </span>
-                  <span className="cv-key">{c.emailLabel}</span>
-                  <span className="cv-val">{c.email}</span>
-                </a>
-              </div>
-            )}
-            {cv === "4" && (
-              <p className="cv-inline">
-                <a className="link" href={t.hero.linkedInUrl} target="_blank" rel="noopener noreferrer">
-                  {c.contact}
-                  <FilledIcon name="arrowOut" size={15} />
-                </a>
-                <a className="link" href={`mailto:${c.email}`}>
-                  {c.email}
-                </a>
-              </p>
-            )}
           </Reveal>
         </div>
       </div>

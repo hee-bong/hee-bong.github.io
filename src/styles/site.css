@@ -2892,60 +2892,7 @@ html.motion-ok .cat-item {
   border-radius: 50%;
 }
 
-/* ===== 연락처 디자인 시안 (비교용) ===== */
-.cv-picker {
-  display: flex;
-  gap: 6px;
-  margin: 0 6px 10px;
-  padding: 6px 8px;
-  border: 1px dashed var(--hairline);
-  border-radius: 12px;
-}
-
-.cv-picker .chip {
-  min-width: 32px;
-}
-
-/* 1. 한 줄에 이름표와 값: 이름표는 왼쪽, 값과 화살표는 오른쪽 끝 */
-.cv-rows li {
-  padding: 0 !important;
-}
-
-.cv-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 48px;
-  padding: 10px 14px;
-  border-radius: 14px;
-  color: var(--text);
-  text-decoration: none;
-}
-
-.cv-key {
-  font-size: 14px;
-  color: var(--text-secondary);
-}
-
-.cv-val {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  min-width: 0;
-  font-size: 15px;
-  font-weight: 600;
-  overflow-wrap: anywhere;
-  text-align: right;
-}
-
-@media (hover: hover) {
-  .cv-row:hover .cv-val {
-    color: var(--brand);
-  }
-}
-
-/* 2. 둥근 버튼 두 개 */
+/* 연락처: 둥근 버튼 두 개 */
 .cv-buttons {
   display: flex;
   flex-direction: column;
@@ -2976,65 +2923,4 @@ html.motion-ok .cat-item {
   .cv-btn:hover {
     background: var(--brand-soft);
   }
-}
-
-/* 3. 네모 칸 두 개 */
-.cv-tiles {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 8px;
-}
-
-.cv-tile {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-  padding: 14px;
-  border-radius: 14px;
-  background: var(--page);
-  color: var(--text);
-  text-decoration: none;
-}
-
-.cv-tile-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 10px;
-  color: var(--text-secondary);
-}
-
-.cv-tile-top svg:first-child {
-  color: var(--brand);
-}
-
-.cv-tile .cv-val {
-  justify-content: flex-start;
-  text-align: left;
-  font-size: 14px;
-}
-
-@media (hover: hover) {
-  .cv-tile:hover {
-    background: var(--brand-soft);
-  }
-}
-
-/* 4. 상자 없이 글자 링크만 한 줄로 */
-.cv-inline {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 20px;
-  margin: 0;
-  padding: 4px 6px;
-  font-size: 16px;
-  font-weight: 600;
-}
-
-.cv-inline .link {
-  display: inline-flex;
-  align-items: center;
-  gap: 2px;
-  overflow-wrap: anywhere;
 }

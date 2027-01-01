@@ -7,6 +7,7 @@ import AlternateEmail from "@mui/icons-material/AlternateEmail";
 import ArrowForward from "@mui/icons-material/ArrowForward";
 import ArrowOutward from "@mui/icons-material/ArrowOutward";
 import ArrowUpward from "@mui/icons-material/ArrowUpward";
+import Call from "@mui/icons-material/Call";
 import CalendarMonth from "@mui/icons-material/CalendarMonth";
 import Close from "@mui/icons-material/Close";
 import Dashboard from "@mui/icons-material/Dashboard";
@@ -30,6 +31,7 @@ const SET = {
   arrowOut: ArrowOutward,
   arrowUp: ArrowUpward,
   calendar: CalendarMonth,
+  phone: Call,
   close: Close,
   layers: Layers,
   play: PlayCircle,
