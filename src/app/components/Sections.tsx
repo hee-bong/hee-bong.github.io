@@ -717,9 +717,15 @@ export function Career() {
             <ul className="contact-list">
               <li>
                 <span className="muted">{c.contact}</span>
-                <a className="link" href={t.hero.linkedInUrl} target="_blank" rel="noopener noreferrer">
-                  {c.linkedInLabel}
-                  <FilledIcon name="arrowOut" size={15} />
+                <a
+                  className="link"
+                  href={t.hero.linkedInUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={c.linkedInLabel}
+                  title={c.linkedInLabel}
+                >
+                  <FilledIcon name="arrowOut" size={18} />
                 </a>
               </li>
               <li>
