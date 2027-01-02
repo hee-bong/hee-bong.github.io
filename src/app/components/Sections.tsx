@@ -641,13 +641,6 @@ export function Career() {
 
         <Reveal className="card timeline">
           <h3 className="sr-only">{c.experienceTitle}</h3>
-          <div className="timeline-axis" aria-hidden="true">
-            {years.map((y, i) => (
-              <span key={y} className={i % 2 ? "is-odd" : undefined} style={{ left: `${pos(y)}%` }}>
-                {y}
-              </span>
-            ))}
-          </div>
           <ol className="timeline-rows">
             {rows.map((r) => {
               const s = toYear(r.start);
@@ -673,6 +666,18 @@ export function Career() {
               );
             })}
           </ol>
+          {/* 연도 축: 막대 아래에 두고, 각 연도를 그 해 구간의 가운데에 놓습니다 */}
+          <div className="timeline-axis" aria-hidden="true">
+            {years.map((y) => (
+              <i key={`t${y}`} className="timeline-tick" style={{ left: `${pos(y)}%` }} />
+            ))}
+            <i className="timeline-tick" style={{ left: "100%" }} />
+            {years.map((y, i) => (
+              <span key={y} className={i % 2 ? "is-odd" : undefined} style={{ left: `${pos(y + 0.5)}%` }}>
+                {y}
+              </span>
+            ))}
+          </div>
         </Reveal>
 
         <div className="career-grid">

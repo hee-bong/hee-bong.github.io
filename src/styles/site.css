@@ -1282,8 +1282,9 @@ main {
 
 .timeline-axis {
   position: relative;
-  height: 20px;
-  margin-bottom: 12px;
+  height: 30px;
+  margin-top: 16px;
+  border-top: 1px solid var(--hairline);
   font-size: 13px;
   color: var(--text-secondary);
   font-variant-numeric: tabular-nums;
@@ -1291,13 +1292,18 @@ main {
 
 .timeline-axis span {
   position: absolute;
-  top: 0;
+  top: 10px;
   transform: translateX(-50%);
   white-space: nowrap;
 }
 
-.timeline-axis span:first-child {
-  transform: none;
+.timeline-tick {
+  position: absolute;
+  top: -1px;
+  width: 1px;
+  height: 6px;
+  background: var(--hairline);
+  transform: translateX(-50%);
 }
 
 .timeline-rows {
