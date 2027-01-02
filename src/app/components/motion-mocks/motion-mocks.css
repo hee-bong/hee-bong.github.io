@@ -3008,3 +3008,101 @@
   font-weight: 600;
   white-space: nowrap;
 }
+
+/* ===== 크기와 여백 정리: 가로로 늘어지지 않게 폭을 줄이고, 위아래 여백을 넉넉히 ===== */
+.mm-stage {
+  width: 100%;
+  max-width: 600px;
+  height: 340px;
+  margin-inline: auto;
+}
+
+.mm-scene {
+  inset: 44px 0 32px;
+}
+
+.mm-pad {
+  padding: 0 28px;
+}
+
+.mm-center {
+  padding: 0 24px;
+}
+
+.mm-stage .mm-box {
+  padding: 14px 16px;
+}
+
+.mm-stage .mm-tight-row {
+  padding: 12px 14px;
+}
+
+.mm-stage .mm-row {
+  height: 40px;
+  padding: 0 14px;
+}
+
+.mm-stage .mm-rows {
+  gap: 8px;
+}
+
+.mm-stage .mm-field {
+  height: 40px;
+}
+
+.mm-stage .mm-win-body {
+  padding: 16px 18px;
+  gap: 10px;
+}
+
+.mm-stage .mk-btn {
+  height: 36px;
+}
+
+.mm-stage .mm-login {
+  gap: 14px;
+  padding: 28px;
+}
+
+.mm-stage .mm-winner {
+  gap: 10px;
+  padding: 28px;
+}
+
+.mm-stage .mm-cal {
+  padding: 16px;
+  gap: 6px;
+}
+
+.mm-stage .mm-chips {
+  margin: 14px 0 16px;
+}
+
+.mm-stage .mm-hig {
+  padding: 22px;
+  gap: 16px;
+}
+
+.mm-stage .mm-hig-item {
+  padding: 14px;
+}
+
+@container (max-width: 520px) {
+  .mm-pad {
+    padding: 0 16px;
+  }
+
+  .mm-stage .mm-login,
+  .mm-stage .mm-winner {
+    padding: 20px;
+  }
+
+  .mm-stage .mm-hig {
+    padding: 16px;
+    gap: 12px;
+  }
+}
+
+.mm-stage .mm-cal-day {
+  height: 28px;
+}
