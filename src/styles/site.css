@@ -2981,3 +2981,18 @@ html.motion-ok .cat-item {
   line-height: 1.5;
   color: var(--text-secondary);
 }
+
+/* 경력 막대의 회사 이름 옆 소개 툴팁 */
+.timeline-name {
+  position: relative;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+}
+
+.timeline-name .tip-btn {
+  width: 24px;
+  height: 24px;
+  margin-left: -2px;
+}

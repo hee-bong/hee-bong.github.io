@@ -397,9 +397,9 @@ export function ProjectCatalog({
 
 /* ===== 4. 그 밖의 프로젝트 ===== */
 /** 회사 이름 옆 정보 아이콘: 마우스를 올리거나, 누르거나, Tab으로 오면 한 줄 설명이 뜹니다. */
-function CompanyTip({ label, text }: { label: string; text: string }) {
+function CompanyTip({ label, text, idPrefix = "tip" }: { label: string; text: string; idPrefix?: string }) {
   const [open, setOpen] = useState(false);
-  const id = `tip-${label.replace(/\s+/g, "-")}`;
+  const id = `${idPrefix}-${label.replace(/\s+/g, "-")}`;
   return (
     <span className={`tip${open ? " is-open" : ""}`} onMouseLeave={() => setOpen(false)}>
       <button
@@ -649,7 +649,15 @@ export function Career() {
                 <li key={r.company}>
                   <div className="timeline-label">
                     <span className="timeline-name">
-                      <strong>{r.company}</strong>{" "}
+                      <strong>{r.company}</strong>
+                      {/* 배포된 사이트와 같은 회사 소개 툴팁 */}
+                      {t.otherProjects.companyAbout[r.company] && (
+                        <CompanyTip
+                          idPrefix="cv-tip"
+                          label={`${r.company} ${t.otherProjects.aboutLabel}`}
+                          text={t.otherProjects.companyAbout[r.company]}
+                        />
+                      )}
                       <span className="timeline-role font-en">{r.role}</span>
                     </span>
                     <span className="muted">
