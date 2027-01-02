@@ -61,16 +61,22 @@ export const EXP_6_2 = scene(
           </Bubble>
           <span className="mm-field mm-chat-input">{draft || <span className="mm-sub">지출을 한 줄로 적어 주세요</span>}</span>
         </div>
-        <div className="mm-box mm-col">
-          <span className="mm-row-gap mm-between">
-            <span className="mk-meta">합계</span>
-          </span>
+        {/* 장부 카드: 합계를 크게, 다음에 낼 사람은 칸 대신 동그란 얼굴 표시와 이름으로 */}
+        <div className="mk-card mm-ledger">
+          <span className="mk-meta">도쿄 여행 합계</span>
           <span className="mk-title mk-num mm-pop" key={sent ? "a" : "b"}>
             {sent ? "15,200엔" : "12,000엔"}
           </span>
-          <span className="mk-meta">다음에 낼 사람</span>
-          <span className="mm-pop" key={sent ? "c" : "d"}>
-            <Pill accent={sent}>{sent ? "친구 A" : "나"}</Pill>
+          <span className="mm-ledger-next">
+            <span className={`mm-ledger-face mm-pop${sent ? " mk-accent" : ""}`} key={sent ? "c" : "d"} aria-hidden>
+              {sent ? "A" : "나"}
+            </span>
+            <span className="mm-ledger-who">
+              <span className="mk-meta">다음에 낼 사람</span>
+              <span className="mm-ledger-name mm-pop" key={sent ? "e" : "f"}>
+                {sent ? "친구 A" : "나"}
+              </span>
+            </span>
           </span>
         </div>
       </div>
@@ -141,7 +147,9 @@ export const EXP_6_4 = scene(
         <div className="mm-chart">
           {DATA[i].map((v, m) => (
             <span key={m} className="mm-chart-col">
-              <span className="mm-chart-bar" style={{ height: `${v * 12}px` }} />
+              <span className="mm-chart-track">
+                <span className="mm-chart-bar" style={{ height: `${v * 10}%` }} />
+              </span>
               <span className="mk-meta mk-num">{m + 1}월</span>
             </span>
           ))}

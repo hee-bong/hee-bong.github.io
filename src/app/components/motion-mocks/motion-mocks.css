@@ -3106,3 +3106,522 @@
 .mm-stage .mm-cal-day {
   height: 28px;
 }
+
+/* 기부 참여 창 (exp-4-5): 화면 전체를 어둡게 덮고 창은 가운데에 또렷하게 */
+.mm-scrim {
+  position: absolute;
+  inset: -44px 0 -32px;
+  z-index: 1;
+  background: rgba(17, 24, 39, 0.52);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.mm-stage .mm-sheet {
+  top: 50%;
+  bottom: auto;
+  z-index: 2;
+  width: min(300px, calc(100% - 48px));
+  align-items: center;
+  gap: 8px;
+  padding: 24px;
+  border: 0;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+}
+
+.mm-stage .mm-sheet .mk-btn {
+  align-self: stretch;
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.mm-stage .mm-winner {
+  transform-origin: 50% 50%;
+}
+
+/* 캘린더 선택 날짜 (exp-4-1): 칸 전체를 칠하지 않고, 숫자 뒤에 동그란 진한 점 하나 */
+.mm-stage .mm-cal-day {
+  isolation: isolate;
+}
+
+.mm-stage .mm-cal-day.is-sel {
+  background: transparent !important;
+  box-shadow: none;
+  color: var(--mk-on-lav) !important;
+  font-weight: 700;
+}
+
+.mm-stage .mm-cal-day.is-sel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--mk-lav);
+  transform: translate(-50%, -50%);
+  animation: mm-cal-pick 0.28s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.mm-stage .mm-cal-day.is-sel .mm-cal-dot {
+  background: var(--mk-on-lav);
+}
+
+@keyframes mm-cal-pick {
+  from {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-stage .mm-cal-day.is-sel::before {
+    animation: none;
+  }
+}
+
+/* 웨비나 조건 검색 (exp-3-2) */
+.mm-wf {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.mm-wf-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.mm-wf-filters {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.mm-wf-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: var(--mk-win);
+  border: 1px solid var(--mk-line);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mm-wf-filter.mk-accent {
+  border-color: transparent;
+}
+
+.mm-wf-fk {
+  font-size: 12px;
+  font-weight: 500;
+  opacity: 0.75;
+}
+
+.mm-wf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 148px;
+  align-content: start;
+}
+
+.mm-wf-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  min-width: 0;
+}
+
+.mm-wf-thumb {
+  position: relative;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 48px;
+  border-radius: 8px;
+  background: var(--mk-face);
+  color: var(--mk-sub);
+}
+
+.mm-wf-thumb.is-guest {
+  background: var(--mk-lav);
+  color: var(--mk-on-lav);
+}
+
+.mm-wf-badge {
+  position: absolute;
+  left: 4px;
+  bottom: 4px;
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--mk-win);
+  color: var(--mk-text);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.mm-wf-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mm-wf-title {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.mm-wf-tags {
+  display: flex;
+  gap: 4px;
+}
+
+.mm-wf-tag {
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--mk-face);
+  color: var(--mk-sub);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.mm-wf-tag.is-hit {
+  background: var(--mk-lav);
+  color: var(--mk-on-lav);
+}
+
+@container (max-width: 520px) {
+  .mm-wf-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .mm-wf-grid {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .mm-wf-card:nth-child(n + 3) {
+    display: none;
+  }
+
+  .mm-wf-thumb {
+    width: 52px;
+    height: 40px;
+  }
+}
+
+/* 여행 지출 장부 (exp-6-2) */
+.mm-ledger {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px;
+}
+
+.mm-ledger-next {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--mk-line);
+}
+
+.mm-ledger-face {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--mk-face);
+  color: var(--mk-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mm-ledger-who {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.mm-ledger-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* 생활 기록 막대 (exp-6-4): 아래 선 없이, 둥근 칸 안에 막대가 차오르게 */
+.mm-stage .mm-chart {
+  gap: 14px;
+  height: auto;
+  padding: 16px 18px 12px;
+  border: 1px solid var(--mk-line);
+  border-radius: 12px;
+  background: var(--mk-win);
+}
+
+.mm-stage .mm-chart-col {
+  height: auto;
+  gap: 8px;
+  padding-bottom: 0;
+}
+
+.mm-stage .mm-chart-col .mk-meta {
+  position: static;
+}
+
+.mm-chart-track {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  width: 26px;
+  height: 120px;
+  border-radius: 999px;
+  background: var(--mk-face);
+  overflow: hidden;
+}
+
+.mm-stage .mm-chart-bar {
+  width: 100%;
+  border-radius: 999px;
+}
+
+@container (max-width: 520px) {
+  .mm-stage .mm-chart {
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .mm-chart-track {
+    width: 20px;
+    height: 100px;
+  }
+}
+
+/* 국가별 콘텐츠 (exp-1-2): 같은 영어 사이트를 두 나라에서 연 화면 나란히 */
+.mm-geo {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.mm-geo-head {
+  display: flex;
+  justify-content: center;
+}
+
+.mm-geo-same {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 999px;
+  background: var(--mk-face);
+  color: var(--mk-text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.mm-geo-sides {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.mm-geo-side {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.mm-geo-where {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--mk-text);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.mm-geo-win {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+}
+
+.mm-geo-title {
+  margin-bottom: 2px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.mm-geo-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--mk-face);
+  color: var(--mk-text);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.mm-geo-item.is-diff {
+  background: var(--mk-lav);
+  color: var(--mk-on-lav);
+}
+
+.mm-geo-cap {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mk-sub);
+  transition: opacity 0.3s ease;
+}
+
+/* 개편 전후 (exp-4-1) */
+.mm-ab {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mm-ab-tabs {
+  position: relative;
+  align-self: center;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 200px;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--mk-face);
+}
+
+.mm-ab-thumb {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc((100% - 6px) / 2);
+  border-radius: 8px;
+  background: var(--mk-win);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+.mm-ab-tab {
+  position: relative;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--mk-sub);
+}
+
+.mm-ab-tab.is-on {
+  font-weight: 700;
+  color: var(--mk-text);
+}
+
+.mm-ab-before {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+}
+
+.mm-ab-banner {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 2px;
+  height: 104px;
+  padding: 14px;
+  border-radius: 8px;
+  background: var(--mk-face);
+}
+
+.mm-ab-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 28px;
+  padding: 0 4px;
+  border-bottom: 1px solid var(--mk-line);
+}
+
+.mm-ab-row .mm-sk-line {
+  display: block;
+  width: 30%;
+  height: 6px;
+  border-radius: 3px;
+  background: var(--mk-face);
+}
+
+.mm-ab .mm-cal-wrap {
+  grid-template-columns: 260px 1fr;
+}
+
+.mm-ab .mm-cal-title {
+  display: none;
+}
+
+.mm-stage .mm-ab .mm-cal-day {
+  height: 24px;
+}
+
+@container (max-width: 520px) {
+  .mm-geo-sides {
+    gap: 8px;
+  }
+
+  .mm-geo-win {
+    padding: 10px;
+  }
+
+  .mm-ab .mm-cal-wrap {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* 강조 칸의 배경이 일반 칸 배경에 덮여 흰 글씨만 남던 문제 */
+.mm-stage .mm-hig-pill.mk-accent,
+.mm-stage .mm-wf-filter.mk-accent,
+.mm-stage .mm-node.mk-accent {
+  background: var(--mk-lav);
+  color: var(--mk-on-lav);
+}

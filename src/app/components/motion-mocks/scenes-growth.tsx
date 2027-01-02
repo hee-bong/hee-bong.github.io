@@ -3,44 +3,69 @@ import { ArrowRight, Check, Info } from "../mockups/icons";
 import { ease, pressed, seg } from "./Stage";
 import { Btn, Fx, on, Phone, Pill, scene, Seg } from "./kit";
 
-/* exp-4-1: 캘린더에서 날짜를 누르면 그날의 행사가 아래에 나옵니다. */
-const CAL = { press: 1300, list: 1500 };
+/* exp-4-1: 개편 전 행사 페이지(큰 배너와 긴 목록)에서 개편 후 페이지(캘린더와 그날 행사)로 바뀌고,
+   캘린더에서 18일을 누르면 그날 행사가 나옵니다. 필터는 그리지 않습니다. */
+const CAL = { after: 1800, press: 3000, list: 3200 };
 const EVENT_DAYS = [4, 11, 18, 24];
 export const EXP_4_1 = scene(
   CAL.list + 500,
-  "6월 캘린더에서 18일을 누르면 캘린더 아래에 6월 18일의 행사 A와 행사 B가 나오는 예시 화면.",
+  "개편 전 행사 페이지는 큰 배너 아래에 행사가 길게 이어지고, 개편 후 페이지는 6월 캘린더가 중심이 되어 18일을 누르면 그날의 행사 A와 행사 B가 나오는 예시 화면.",
   ({ t }) => {
+    const after = on(t, CAL.after);
+    const x = ease(seg(t, CAL.after, CAL.after + 450));
     const picked = on(t, CAL.press);
     return (
-      <div className="mm-pad mm-cal-wrap">
-        <div className="mm-cal">
-          <span className="mk-section mm-cal-title">6월</span>
-          {["월", "화", "수", "목", "금", "토", "일"].map((d) => (
-            <span key={d} className="mk-meta mm-cal-dow">
-              {d}
-            </span>
-          ))}
-          {Array.from({ length: 30 }, (_, i) => i + 1).map((d) => (
-            <span
-              key={d}
-              className={`mm-cal-day mk-num mm-press${d === 18 && picked ? " mk-accent is-sel" : ""}${d === 18 && pressed(t, CAL.press) ? " is-down" : ""}`}
-            >
-              {d}
-              {EVENT_DAYS.includes(d) && <i className="mm-cal-dot" />}
-            </span>
-          ))}
+      <div className="mm-pad mm-ab">
+        <div className="mm-ab-tabs" role="presentation">
+          <span className="mm-ab-thumb" style={{ transform: `translateX(${x * 100}%)` }} />
+          <span className={`mm-ab-tab${after ? "" : " is-on"}`}>개편 전</span>
+          <span className={`mm-ab-tab${after ? " is-on" : ""}`}>개편 후</span>
         </div>
-        <Fx show={on(t, CAL.list)} className="mm-col mm-cal-list">
-          <span className="mk-body mm-strong">6월 18일 행사</span>
-          <span className="mm-box mm-row-gap mm-tight-row">
-            <span className="mk-body mm-grow">행사 A</span>
-            <span className="mk-meta">지역 A</span>
-          </span>
-          <span className="mm-box mm-row-gap mm-tight-row">
-            <span className="mk-body mm-grow">행사 B</span>
-            <span className="mk-meta">지역 B</span>
-          </span>
-        </Fx>
+        {!after ? (
+          <div className="mm-ab-before mk-card" key="before">
+            <span className="mm-ab-banner">
+              <span className="mm-hig-name">행사 안내</span>
+              <span className="mm-hig-sub">큰 배너가 화면 대부분을 차지해요</span>
+            </span>
+            {["행사 A", "행사 B", "행사 C"].map((n) => (
+              <span key={n} className="mm-ab-row">
+                <span className="mk-body">{n}</span>
+                <i className="mm-sk-line mm-sk-short" />
+              </span>
+            ))}
+          </div>
+        ) : (
+          <div className="mm-cal-wrap mm-rise" key="after">
+            <div className="mm-cal">
+              <span className="mk-section mm-cal-title">6월</span>
+              {["월", "화", "수", "목", "금", "토", "일"].map((d) => (
+                <span key={d} className="mk-meta mm-cal-dow">
+                  {d}
+                </span>
+              ))}
+              {Array.from({ length: 30 }, (_, i) => i + 1).map((d) => (
+                <span
+                  key={d}
+                  className={`mm-cal-day mk-num mm-press${d === 18 && picked ? " is-sel" : ""}${d === 18 && pressed(t, CAL.press) ? " is-down" : ""}`}
+                >
+                  {d}
+                  {EVENT_DAYS.includes(d) && <i className="mm-cal-dot" />}
+                </span>
+              ))}
+            </div>
+            <Fx show={on(t, CAL.list)} className="mm-col mm-cal-list">
+              <span className="mk-body mm-strong">6월 18일 행사</span>
+              <span className="mm-box mm-row-gap mm-tight-row">
+                <span className="mk-body mm-grow">행사 A</span>
+                <span className="mk-meta">지역 A</span>
+              </span>
+              <span className="mm-box mm-row-gap mm-tight-row">
+                <span className="mk-body mm-grow">행사 B</span>
+                <span className="mk-meta">지역 B</span>
+              </span>
+            </Fx>
+          </div>
+        )}
       </div>
     );
   },

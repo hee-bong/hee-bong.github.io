@@ -3,7 +3,7 @@
  * 회사, 실제 서비스, 성과 수치는 넣지 않고 제품 A, 수상자 A, sample@example.com 같은 예시만 씁니다.
  * 강조색(연한 면, --mk-lav)은 장면마다 한 곳에만 씁니다.
  */
-import { Award, Check, Clap, Donate, FileText, Play, Upload } from "../mockups/icons";
+import { Award, Check, Clap, Donate, FileText, Play, Upload, UserId } from "../mockups/icons";
 import { ease, pressed, type SceneDef, seg, typed } from "./Stage";
 import * as A from "./scenes-account";
 import * as G from "./scenes-global";
@@ -81,7 +81,8 @@ function ClapScene({ t }: { t: number }) {
   const pop = ease(seg(t, C_OPEN, C_OPEN + 300));
   return (
     <div className="mm-center">
-      <div className="mk-card mm-winner">
+      {/* 기부 창이 뜨면 뒤 카드는 살짝 작아지며 뒤로 물러나고, 화면 전체를 어둡게 덮어 앞 창만 또렷하게 보이게 합니다. */}
+      <div className="mk-card mm-winner" style={{ transform: `scale(${1 - 0.06 * pop})` }}>
         <span className="mm-avatar" />
         <span className="mk-section">수상자 A</span>
         <span className="mk-meta">올해의 수상자</span>
@@ -97,8 +98,9 @@ function ClapScene({ t }: { t: number }) {
         </span>
         <span className="mk-meta mk-num mm-timer-text">{clapped && !open ? "2초 뒤 기부 참여 창" : "\u00a0"}</span>
       </div>
+      {open && <div className="mm-scrim" style={{ opacity: pop }} aria-hidden />}
       {open && (
-        <div className="mm-sheet mk-card" style={{ opacity: pop, transform: `translateY(${(1 - pop) * 24}px)` }}>
+        <div className="mm-sheet mk-card" style={{ opacity: pop, transform: `translateY(calc(-50% + ${(1 - pop) * 16}px)) scale(${0.96 + 0.04 * pop})` }}>
           <span className="mm-sheet-icon">
             <Donate size={20} aria-hidden />
           </span>
@@ -118,52 +120,63 @@ export const CLAP_SCENE: SceneDef = {
   render: (p) => <ClapScene {...p} />,
 };
 
-/* ---------- exp-3-2: 교량과 입문 필터로 웨비나 목록이 다섯 개에서 두 개로 ---------- */
+/* ---------- exp-3-2: 분야와 난이도 필터를 차례로 고르면 목록이 좁혀지고, 카드의 같은 태그가 함께 표시됩니다 ----------
+   보여 줄 것: 필터와 카드 태그가 같은 기준이라 카드만 보고도 맞는 영상인지 알 수 있고, 외부 연사 영상은 썸네일로 구분됩니다. */
 const VIDEOS = [
-  { title: "교량 모델링 시작하기", field: "교량", level: "입문" },
-  { title: "건물 하중 기초", field: "건축", level: "입문" },
-  { title: "교량 해석 결과 읽기", field: "교량", level: "중급" },
-  { title: "지반 해석 개요", field: "지반", level: "중급" },
-  { title: "교량에 작용하는 하중", field: "교량", level: "입문" },
+  { title: "교량 모델링 시작하기", field: "교량", level: "입문", guest: false, fresh: true },
+  { title: "교량 해석 결과 읽기", field: "교량", level: "중급", guest: false, fresh: false },
+  { title: "건물 하중 기초", field: "건축", level: "입문", guest: false, fresh: false },
+  { title: "교량에 작용하는 하중", field: "교량", level: "입문", guest: true, fresh: false },
 ];
-const W = { bridge: 1100, beginner: 2600 };
-const W_DONE = W.beginner + 400;
+const W = { bridge: 1100, beginner: 2700 };
+const W_DONE = W.beginner + 500;
 
 function FilterScene({ t }: { t: number }) {
   const bridge = t >= W.bridge;
   const beginner = t >= W.beginner;
   const shown = VIDEOS.filter((v) => (!bridge || v.field === "교량") && (!beginner || v.level === "입문"));
+  const filters = [
+    { k: "분야", v: bridge ? "교량" : "전체", on: bridge, at: W.bridge },
+    { k: "제품", v: "전체", on: false, at: -1 },
+    { k: "지역", v: "전체", on: false, at: -1 },
+    { k: "난이도", v: beginner ? "입문" : "전체", on: beginner, at: W.beginner },
+  ];
   return (
-    <div className="mm-pad">
-      <div className="mm-filter-head">
-        <span className="mk-section">웨비나</span>
-        <span className="mk-meta mk-num">영상 {shown.length}개</span>
-      </div>
-      <div className="mm-chips">
-        <span
-          className={`mk-chip mk-chip--accent mm-press${pressed(t, W.bridge) ? " is-down" : ""}`}
-          aria-pressed={bridge}
-        >
-          {bridge && <Check size={16} aria-hidden />}교량
+    <div className="mm-pad mm-wf">
+      <div className="mm-wf-head">
+        <span className="mm-hig-title">웨비나</span>
+        <span className="mk-meta mk-num mm-pop" key={shown.length}>
+          영상 {shown.length}개
         </span>
-        <span
-          className={`mk-chip mk-chip--accent mm-press${pressed(t, W.beginner) ? " is-down" : ""}`}
-          aria-pressed={beginner}
-        >
-          {beginner && <Check size={16} aria-hidden />}입문
-        </span>
-        <span className="mk-chip">건축</span>
-        <span className="mk-chip">중급</span>
       </div>
-      <ul className="mm-rows">
-        {shown.map((v) => (
-          <li key={v.title} className="mk-card mm-row">
-            <span className="mm-play">
-              <Play size={16} aria-hidden />
+      <div className="mm-wf-filters">
+        {filters.map((f) => (
+          <span
+            key={f.k}
+            className={`mm-wf-filter${f.on ? " mk-accent" : ""} mm-press${f.at > 0 && pressed(t, f.at) ? " is-down" : ""}`}
+          >
+            <span className="mm-wf-fk">{f.k}</span>
+            <span className="mm-pop" key={f.v}>
+              {f.v}
             </span>
-            <span className="mk-body mm-row-title">{v.title}</span>
-            <span className="mk-tag">{v.field}</span>
-            <span className="mk-tag">{v.level}</span>
+          </span>
+        ))}
+      </div>
+      <ul className="mm-wf-grid">
+        {shown.map((v) => (
+          <li key={v.title} className="mm-wf-card mk-card mm-pop">
+            <span className={`mm-wf-thumb${v.guest ? " is-guest" : ""}`}>
+              {v.guest ? <UserId size={18} aria-hidden /> : <Play size={16} aria-hidden />}
+              {v.guest && <span className="mm-wf-badge">외부 연사</span>}
+              {v.fresh && <span className="mm-wf-badge">NEW</span>}
+            </span>
+            <span className="mm-wf-body">
+              <span className="mm-wf-title">{v.title}</span>
+              <span className="mm-wf-tags">
+                <span className={`mm-wf-tag${bridge && v.field === "교량" ? " is-hit" : ""}`}>{v.field}</span>
+                <span className={`mm-wf-tag${beginner && v.level === "입문" ? " is-hit" : ""}`}>{v.level}</span>
+              </span>
+            </span>
           </li>
         ))}
       </ul>
@@ -174,7 +187,7 @@ function FilterScene({ t }: { t: number }) {
 export const FILTER_SCENE: SceneDef = {
   loop: W_DONE + 2400,
   done: W_DONE,
-  alt: "웨비나 목록 다섯 개에서 교량 필터를 누르면 세 개로, 이어서 입문 필터를 누르면 두 개로 좁혀지는 예시 화면.",
+  alt: "웨비나 목록 네 개에서 분야 필터로 교량을 고르면 세 개로, 난이도 필터로 입문을 고르면 두 개로 좁혀지고, 남은 카드의 교량, 입문 태그가 필터와 같이 표시되는 예시 화면. 외부 연사가 나오는 영상은 썸네일에 외부 연사 표시가 있습니다.",
   render: (p) => <FilterScene {...p} />,
 };
 

@@ -149,60 +149,59 @@ export const EXP_1_1 = scene(
   },
 );
 
-/* exp-1-2: 같은 영어 사이트에서 접속 국가만 A에서 B로 바뀝니다. */
-const CB = 2200;
-const CB_PRODUCTS = {
-  a: [
-    { n: "Product A", d: "Available in Country A" },
-    { n: "Product B", d: "Available in Country A" },
-  ],
-  b: [
-    { n: "Product A", d: "Available in Country B" },
-    { n: "Product C", d: "Available in Country B" },
-  ],
-};
+/* exp-1-2: 같은 영어 사이트를 국가 A와 국가 B에서 열면, 보이는 제품과 안내가 나라에 맞게 달라집니다.
+   두 화면을 나란히 두고, 나라마다 다른 부분만 진하게 표시합니다. */
+const CB = { fill: 900, diff: 2000 };
+const CB_SIDES = [
+  { country: "국가 A", products: ["Product A", "Product B"], notice: "Contact for Country A" },
+  { country: "국가 B", products: ["Product A", "Product C"], notice: "Contact for Country B" },
+];
 export const EXP_1_2 = scene(
-  CB + 700,
-  "언어는 English 그대로인 같은 사이트에서 접속 국가가 국가 A에서 국가 B로 바뀌자, 보이는 제품과 안내가 국가 B에 맞게 바뀌는 예시 화면.",
+  CB.diff + 800,
+  "언어는 English로 같은 사이트를 국가 A와 국가 B에서 연 두 화면이 나란히 있습니다. 두 화면 모두 Product A는 같고, 국가 A에는 Product B와 국가 A 문의 창구가, 국가 B에는 Product C와 국가 B 문의 창구가 보이며, 나라마다 다른 부분이 진하게 표시되는 예시 화면.",
   ({ t }) => {
-    const b = on(t, CB);
-    const k = b ? "b" : "a";
+    const fill = ease(seg(t, CB.fill, CB.fill + 500));
+    const diff = on(t, CB.diff);
     return (
-      <div className="mm-center">
-        <div className="mm-hig mk-card">
-          <div className="mm-hig-head">
-            <span className="mm-hig-title">Products</span>
-            <span className="mm-hig-tools">
-              <span className="mm-hig-pill">
-                <Languages size={14} aria-hidden />
-                English
-              </span>
-              <span className={`mm-hig-pill mk-accent mm-press${pressed(t, CB) ? " is-down" : ""}`}>
+      <div className="mm-pad mm-geo">
+        <div className="mm-geo-head">
+          <span className="mm-geo-same">
+            <Languages size={14} aria-hidden />
+            두 화면 모두 English
+          </span>
+        </div>
+        <div className="mm-geo-sides">
+          {CB_SIDES.map((side, n) => (
+            <div key={side.country} className="mm-geo-side">
+              <span className="mm-geo-where">
                 <MapPin size={14} aria-hidden />
-                <span className="mm-pop" key={k}>
-                  {b ? "국가 B" : "국가 A"}
-                </span>
-                <ChevronDown size={14} aria-hidden />
+                {side.country}에서 접속
               </span>
-            </span>
-          </div>
-          <div className="mm-hig-list">
-            {CB_PRODUCTS[k].map((p, n) => (
-              <span key={`${k}-${p.n}`} className="mm-hig-item mm-pop" style={{ animationDelay: `${n * 80}ms` }}>
-                <span className="mm-hig-icon">
-                  <Layers size={18} aria-hidden />
+              <div className="mm-geo-win mk-card">
+                <span className="mm-geo-title">Products</span>
+                {side.products.map((pr, k) => (
+                  <span
+                    key={pr}
+                    className={`mm-geo-item${k > 0 && diff ? " is-diff" : ""}`}
+                    style={{ opacity: fill, transform: `translateY(${6 * (1 - fill)}px)` }}
+                  >
+                    <Layers size={14} aria-hidden />
+                    {pr}
+                  </span>
+                ))}
+                <span
+                  className={`mm-geo-item mm-geo-note${diff ? " is-diff" : ""}`}
+                  style={{ opacity: fill, transform: `translateY(${6 * (1 - fill)}px)` }}
+                >
+                  <Info size={14} aria-hidden />
+                  {side.notice}
                 </span>
-                <span className="mm-hig-text">
-                  <span className="mm-hig-name">{p.n}</span>
-                  <span className="mm-hig-sub">{p.d}</span>
-                </span>
+              </div>
+              <span className="mm-geo-cap" style={{ opacity: diff ? 1 : 0 }}>
+                {n === 0 ? "국가 A에만 Product B" : "국가 B에만 Product C"}
               </span>
-            ))}
-          </div>
-          <div className="mm-hig-note mm-pop" key={`n-${k}`}>
-            <Info size={16} aria-hidden />
-            <span>{b ? "Notice for visitors in Country B" : "Notice for visitors in Country A"}</span>
-          </div>
+            </div>
+          ))}
         </div>
       </div>
     );
