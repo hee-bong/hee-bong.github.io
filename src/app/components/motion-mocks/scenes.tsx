@@ -30,7 +30,7 @@ function EmailScene({ t }: { t: number }) {
       <div className="mk-card mm-login">
         <span className="mk-section">로그인</span>
         <label className="mm-label mk-body">이메일</label>
-        <div className={`mm-input${done ? " mk-accent" : ""}`}>
+        <div className={`mm-input${done ? " is-done" : ""}`}>
           {empty ? (
             <span className="mm-ph">이메일을 입력해 주세요</span>
           ) : (

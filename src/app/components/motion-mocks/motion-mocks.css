@@ -3625,3 +3625,22 @@
   background: var(--mk-lav);
   color: var(--mk-on-lav);
 }
+
+/* 로그인 입력 (exp-2-4): 다 입력하면 칸을 칠하지 않고 테두리와 확인 표시만 바꿉니다. @는 앞뒤 글자와 같은 색, 같은 줄에 */
+.mm-stage .mm-input.is-done {
+  border-color: var(--mk-lav);
+  box-shadow: 0 0 0 1px var(--mk-lav);
+}
+
+.mm-stage .mm-input.is-done .mm-ok {
+  color: var(--mk-lav);
+}
+
+.mm-stage .mm-typed .mm-at {
+  color: inherit;
+  line-height: inherit;
+}
+
+.mm-stage .mm-typed .mm-at--ghost {
+  color: var(--mk-sub);
+}
