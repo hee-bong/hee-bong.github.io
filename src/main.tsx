@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import App from "./app/App.tsx";
+import VisualGallery from "./app/VisualGallery.tsx";
 import { LanguageProvider } from "./contexts/LanguageContext.tsx";
 import "./styles/index.css";
 
@@ -12,6 +13,6 @@ if (!reduce && typeof IntersectionObserver !== "undefined") {
 
 createRoot(document.getElementById("root")!).render(
   <LanguageProvider>
-    <App />
+    {import.meta.env.VITE_GALLERY === "1" ? <VisualGallery /> : <App />}
   </LanguageProvider>
 );
